@@ -13,6 +13,7 @@
     '#afslg-cur.on{display:block;}' +
     '#afslg-cur.touch{margin:-44px 0 0 -14px;width:28px;height:28px;}' +
     '#afslg-cur i{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(50,80,42,0.22);border-top-color:#32502A;border-right-color:#AACC4A;box-sizing:border-box;animation:afslgSpin .7s linear infinite;}' +
+    '#afslg-cur.dark i{border-color:rgba(255,255,255,0.25);border-top-color:#FFFFFF;border-right-color:#AACC4A;}' +
     '@keyframes afslgSpin{to{transform:rotate(360deg)}}' +
     'html.afslg-boot main{opacity:0!important;} html.afslg-boot body{background:#FDFCF8!important;} main{transition:opacity .35s ease;}' +
     '[style*="border-radius: 50%"]:has(> i[class*="ph-arrow"]){transition:box-shadow .35s cubic-bezier(.22,1,.36,1),transform .35s cubic-bezier(.22,1,.36,1)!important;}' +
@@ -45,8 +46,18 @@
   function place() { cur.style.left = mx + 'px'; cur.style.top = my + 'px'; }
   function mountCur() { (document.body || root).appendChild(cur); place(); }
   document.body ? mountCur() : document.addEventListener('DOMContentLoaded', mountCur);
-  addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; mx = e.clientX; my = e.clientY; root.classList.add('afslg-mouse'); cur.classList.remove('touch'); place(); if (root.classList.contains('afslg-busy')) cur.classList.add('on'); }, { passive: true });
-  function busy(on) { root.classList.toggle('afslg-busy', on); cur.classList.toggle('on', on && mx > -50); }
+  addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; mx = e.clientX; my = e.clientY; root.classList.add('afslg-mouse'); cur.classList.remove('touch'); place(); if (root.classList.contains('afslg-busy')) { cur.classList.add('on'); tone(); } }, { passive: true });
+  function bgDark(x, y) {
+    var els = document.elementsFromPoint ? document.elementsFromPoint(x, y) : [];
+    for (var i = 0; i < els.length; i++) { if (els[i] === cur || cur.contains(els[i])) continue; var cs = getComputedStyle(els[i]);
+      var m = cs.backgroundColor.match(/[\d.]+/g); if (m && (m[3] === undefined || +m[3] > 0.5)) return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) < 140;
+      if (cs.backgroundImage && cs.backgroundImage !== 'none') { var g = cs.backgroundImage.match(/rgba?\(([^)]+)\)|#([0-9a-f]{6})/i); if (g) { var r, gg, b; if (g[2]) { r = parseInt(g[2].slice(0, 2), 16); gg = parseInt(g[2].slice(2, 4), 16); b = parseInt(g[2].slice(4), 16); } else { var p = g[1].split(','); r = +p[0]; gg = +p[1]; b = +p[2]; } return (0.2126 * r + 0.7152 * gg + 0.0722 * b) < 140; }
+        if (els[i].tagName !== 'IMG' && /url\(/.test(cs.backgroundImage)) continue; }
+      if (els[i].tagName === 'IMG' || els[i].tagName === 'VIDEO') return true; }
+    return false;
+  }
+  var lastTone = 0; function tone() { var t = Date.now(); if (t - lastTone < 120) return; lastTone = t; try { cur.classList.toggle('dark', bgDark(mx, cur.classList.contains('touch') ? my - 30 : my)); } catch (e) {} }
+  function busy(on) { root.classList.toggle('afslg-busy', on); cur.classList.toggle('on', on && mx > -50); if (on && mx > -50) { lastTone = 0; tone(); } }
 
   busy(true);
   root.classList.add('afslg-boot');
@@ -54,7 +65,8 @@
   var settled = false;
   function done() {
     if (ready) return; ready = true; window.__afslgReady = true;
-    if (!RM) { var hasHero = !!document.querySelector('[data-rv-skip]'); setTimeout(function () { Array.prototype.forEach.call(document.querySelectorAll('[data-nav-badge]'), function (b) { b.animate && b.animate([{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(1.35)', opacity: 1, offset: 0.55 }, { transform: 'scale(0.9)', offset: 0.78 }, { transform: 'scale(1)' }], { duration: 750, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'backwards' }); }); }, hasHero ? 1700 : 500); Array.prototype.forEach.call(document.querySelectorAll('[data-nav-badge]'), function (b) { b.animate && b.animate([{ opacity: 0 }, { opacity: 0 }], { duration: hasHero ? 1700 : 500 }); }); } try { dispatchEvent(new Event('afslg:ready')); } catch (e) {} busy(false); root.classList.remove('afslg-boot'); requestAnimationFrame(function () { root.classList.add('afslg-done'); }); warm();
+    var SEEN = false; try { SEEN = sessionStorage.getItem('afslg-seen') === '1'; sessionStorage.setItem('afslg-seen', '1'); } catch (e) {}
+    if (!RM && !SEEN) { var hasHero = !!document.querySelector('[data-rv-skip]'); setTimeout(function () { Array.prototype.forEach.call(document.querySelectorAll('[data-nav-badge]'), function (b) { b.animate && b.animate([{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(1.35)', opacity: 1, offset: 0.55 }, { transform: 'scale(0.9)', offset: 0.78 }, { transform: 'scale(1)' }], { duration: 750, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'backwards' }); }); }, hasHero ? 1700 : 500); Array.prototype.forEach.call(document.querySelectorAll('[data-nav-badge]'), function (b) { b.animate && b.animate([{ opacity: 0 }, { opacity: 0 }], { duration: hasHero ? 1700 : 500 }); }); } try { dispatchEvent(new Event('afslg:ready')); } catch (e) {} busy(false); root.classList.remove('afslg-boot'); requestAnimationFrame(function () { root.classList.add('afslg-done'); }); warm();
     Array.prototype.forEach.call(document.querySelectorAll('[data-rv]'), function (p) { p.removeAttribute('data-rv'); });
     seen = new WeakSet(); queue = [];
     scan(); settled = true; flush();
@@ -165,7 +177,7 @@
   addEventListener('pointerdown', function (e) {
     if (e.pointerType !== 'touch') return;
     var a = e.target.closest && e.target.closest('a[href],button'); if (!a) return;
-    mx = e.clientX; my = e.clientY; cur.classList.add('touch'); place();
+    mx = e.clientX; my = e.clientY; cur.classList.add('touch'); place(); lastTone = 0; tone();
   }, { passive: true, capture: true });
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

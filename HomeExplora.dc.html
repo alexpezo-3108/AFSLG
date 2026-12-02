@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
-<style>a{color:#AACC4A} a:hover{color:#ECC725} a:focus:not(:focus-visible){outline:none !important}</style>
+<style>a{color:#AACC4A} a:hover{color:#ECC725} a:focus:not(:focus-visible){outline:none !important} [data-xl]:hover [data-xa],[data-xl]:focus-visible [data-xa]{transform:translateX(5px)}</style>
 </helmet>
 <section ref="{{ rootRef }}" aria-labelledby="explora-titulo" style="position:relative; width:100%; overflow:hidden; background:linear-gradient(150deg, #122818 0%, #2A4A2F 45%, #6E7F30 100%); isolation:isolate;">
   <dc-import name="Patron" tone="dark" style="position:absolute; inset:0;" hint-size="100%,100%"></dc-import>
@@ -27,8 +27,8 @@
     </header>
     <div style="display:grid; grid-template-columns:{{ cols }}; gap:16px;">
       <sc-for list="{{ cards }}" as="c" hint-placeholder-count="3">
-        <a href="{{ c.href }}" style="position:relative; display:flex; flex-direction:column; justify-content:flex-end; height:{{ cardH }}px; border-radius:20px; overflow:hidden; background:#1F3A26; text-decoration:none; isolation:isolate; transition:box-shadow .15s;" style-hover="box-shadow:0 0 0 2px #AACC4A;" style-focus="outline:3px solid #ECC725; outline-offset:3px;">
-          <sc-if value="{{ c.hasImage }}" hint-placeholder-val="{{ false }}"><img src="{{ c.image }}" alt="{{ c.imageAlt }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; z-index:-2;"></sc-if>
+        <a data-xl="" href="{{ c.href }}" style="position:relative; display:flex; flex-direction:column; justify-content:flex-end; height:{{ cardH }}px; border-radius:20px; overflow:hidden; background:#1F3A26; text-decoration:none; isolation:isolate; transition:box-shadow .15s;" style-hover="box-shadow:0 0 0 2px #AACC4A;" style-focus="outline:3px solid #ECC725; outline-offset:3px;">
+          <sc-if value="{{ c.hasImage }}" hint-placeholder-val="{{ false }}"><img src="{{ c.image }}" alt="{{ c.imageAlt }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; z-index:-2;" loading="lazy" decoding="async"></sc-if>
           <sc-if value="{{ c.noImage }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position:absolute; inset:0; z-index:-2; display:flex; align-items:center; justify-content:center; padding-bottom:30%; color:rgba(255,255,255,0.28); font-size:44px;"><i class="ph ph-image"></i></span></sc-if>
           <span aria-hidden="true" style="position:absolute; inset:0; z-index:-1; background:linear-gradient(to bottom, rgba(10,22,14,0) 35%, rgba(10,22,14,0.55) 62%, rgba(10,22,14,0.92) 100%);"></span>
           <sc-if value="{{ c.hasBadge }}" hint-placeholder-val="{{ false }}">
@@ -37,7 +37,7 @@
           <span style="display:flex; flex-direction:column; gap:14px; padding:{{ cardPad }};">
             <span style="font-family:Poppins, sans-serif; font-weight:600; font-size:{{ cardTitle }}px; line-height:1.2; color:#FFFFFF;">{{ c.title }}</span>
             <span style="font-family:Montserrat, sans-serif; font-weight:500; font-size:16px; line-height:1.65; color:rgba(255,255,255,0.85); text-wrap:pretty;">{{ c.text }}</span>
-            <span style="display:flex; align-items:center; gap:8px; margin-top:14px; font-family:Montserrat, sans-serif; font-weight:700; font-size:13px; letter-spacing:0.02em; text-transform:uppercase; color:#AACC4A;">{{ c.linkLabel }}<i class="ph-bold ph-arrow-right" aria-hidden="true" style="font-size:14px;"></i></span>
+            <span style="display:flex; align-items:center; gap:8px; margin-top:14px; font-family:Montserrat, sans-serif; font-weight:700; font-size:13px; letter-spacing:0.02em; text-transform:uppercase; color:#AACC4A;">{{ c.linkLabel }}<i data-xa="" class="ph-bold ph-arrow-right" aria-hidden="true" style="font-size:14px; transition:transform .25s cubic-bezier(.22,1,.36,1);"></i></span>
           </span>
         </a>
       </sc-for>
@@ -45,7 +45,7 @@
   </div>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Variante&quot;},&quot;showWaves&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Variante&quot;},&quot;openCalls&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:2,&quot;min&quot;:0,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;titleStart&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Explora más de&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;titleHighlight&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;AFSLG&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;subtitle&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;El Fondo Social La Granja canaliza recursos hacia proyectos que priorizan el bienestar de la comunidad.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;cards&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{title,text,linkLabel,href,image?,imageAlt?,badge?}[]&quot;,&quot;section&quot;:&quot;Tarjetas&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:null,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Variante&quot;},&quot;showWaves&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Variante&quot;},&quot;openCalls&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:2,&quot;min&quot;:0,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;titleStart&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Explora más de&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;titleHighlight&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;AFSLG&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;subtitle&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;El Fondo Social La Granja canaliza recursos hacia proyectos que priorizan el bienestar de la comunidad.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;cards&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{title,text,linkLabel,href,image?,imageAlt?,badge?}[]&quot;,&quot;section&quot;:&quot;Tarjetas&quot;}}">
 class Component extends DCLogic {
   state = { auto: 'laptop' };
   rootRef = React.createRef();
@@ -75,9 +75,9 @@ class Component extends DCLogic {
     const stack = m || ((!p.device || p.device === 'auto') && this.state.stack);
     const open = p.openCalls ?? 2;
     const cards = (p.cards ?? [
-      { title: 'Proyectos', text: 'Iniciativas con enfoque territorial y participativo para la comunidad.', linkLabel: 'Ver proyectos', href: 'Proyectos.dc.html' },
-      { title: 'Convocatorias', text: 'Procesos de selección y licitaciones transparentes y basados en méritos.', linkLabel: 'Ver convocatorias', href: 'Convocatorias.dc.html', badge: open > 0 ? open + (open === 1 ? ' abierta' : ' abiertas') : '' },
-      { title: 'Documentos', text: 'Reglamento de contrataciones, políticas y marco normativo.', linkLabel: 'Ver documentos', href: 'Documentos.dc.html' }
+      { title: 'Proyectos', text: 'Iniciativas con enfoque territorial y participativo para la comunidad.', linkLabel: 'Ver proyectos', href: 'Proyectos.dc.html', image: 'assets/explora/proyectos.webp', imageAlt: 'Obreros instalando el techo de una nueva edificación' },
+      { title: 'Convocatorias', text: 'Procesos de selección y licitaciones transparentes y basados en méritos.', linkLabel: 'Ver convocatorias', href: 'Convocatorias.dc.html', image: 'assets/explora/documentos.webp', imageAlt: 'Documentos firmados sobre un escritorio', badge: open > 0 ? open + (open === 1 ? ' abierta' : ' abiertas') : '' },
+      { title: 'Documentos', text: 'Reglamento de contrataciones, políticas y marco normativo.', linkLabel: 'Ver documentos', href: 'Documentos.dc.html', image: 'assets/explora/convocatorias.webp', imageAlt: 'Dos personas revisan planos en un terreno de obra' }
     ]).map(c => ({ image: '', imageAlt: '', badge: '', ...c, hasImage: !!c.image, noImage: !c.image, hasBadge: !!c.badge }));
     return {
       rootRef: this.rootRef, cards,

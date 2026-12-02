@@ -37,7 +37,7 @@ class Component extends DCLogic {
     return {
       label: p.label ?? 'Compartir', dir: m ? 'column' : 'row', align: m ? 'flex-start' : 'center', gap: m ? 14 : 24,
       shares: [
-        { label: 'Compartir en WhatsApp', icon: 'whatsapp-logo', svg: 'assets/social/whatsapp.svg', sz: 20, bg: '#25D366', href: 'https://wa.me/?text=' + txt + '%20' + url },
+        // oculto por ahora: { label: 'Compartir en WhatsApp', icon: 'whatsapp-logo', svg: 'assets/social/whatsapp.svg', sz: 20, bg: '#25D366', href: 'https://wa.me/?text=' + txt + '%20' + url },
         { label: 'Compartir en Facebook', icon: 'facebook-logo', svg: 'assets/social/facebook.svg', sz: 22, bg: '#1877F2', href: 'https://www.facebook.com/sharer/sharer.php?u=' + url },
         { label: 'Compartir en LinkedIn', icon: 'linkedin-logo', svg: 'assets/social/linkedin.svg', sz: 20, bg: '#0A66C2', href: 'https://www.linkedin.com/sharing/share-offsite/?url=' + url },
         { label: 'Compartir en X', icon: 'x-logo', svg: 'assets/social/x.svg', sz: 16, bg: '#000000', href: 'https://twitter.com/intent/tweet?url=' + url + '&text=' + txt },

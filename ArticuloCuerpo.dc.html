@@ -59,7 +59,7 @@
   </div>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;hero&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;heroAlt&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;blocks&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;({type:'p'|'h2',text}|{type:'img',src,alt,caption}|{type:'dato',value,label,text}|{type:'gallery',photos})[]&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:null,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;hero&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;heroAlt&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;blocks&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;({type:'p'|'h2',text}|{type:'img',src,alt,caption}|{type:'dato',value,label,text}|{type:'gallery',photos})[]&quot;}}">
 class Component extends DCLogic {
   state = { auto: 'laptop' };
   rootRef = React.createRef();
@@ -93,7 +93,7 @@ class Component extends DCLogic {
       { type: 'img', caption: 'Estudiantes y docentes durante la jornada en la I.E. de La Granja.' },
       { type: 'dato', value: '+600', label: 'Dato clave', text: 'estudiantes de inicial, primaria y secundaria recibieron su kit escolar este año.' },
       { type: 'h2', text: 'Próximos pasos' },
-      { type: 'p', text: 'En las próximas semanas continuaremos con la entrega en los colegios que aún no han recibido sus materiales. Si tienes alguna consulta, puedes escribirnos por WhatsApp o acercarte a nuestra oficina en Querocoto.' },
+      { type: 'p', text: 'En las próximas semanas continuaremos con la entrega en los colegios que aún no han recibido sus materiales. Si tienes alguna consulta, puedes acercarte a nuestra oficina en Querocoto.' },
       { type: 'h2', text: 'Galería de fotos' },
       { type: 'gallery', photos: [{}, {}, {}] }
     ]).map(b => ({

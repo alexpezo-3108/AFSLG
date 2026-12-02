@@ -20,14 +20,14 @@
 </helmet>
 <div style="display:flex; justify-content:center; width:100%;">
   <main style="width:{{ frameW }}; flex:none; zoom:{{ scale }}; background:#FDFCF8;">
-    <dc-import name="EncabezadoInterno" device="{{ device }}" active="Contacto" show-filters="false" breadcrumb="{{ breadcrumb }}" title="Contacto" subtitle="Escríbenos, llámanos o visítanos. Estamos para escucharte." hint-size="100%,480px"></dc-import>
+    <dc-import name="EncabezadoInterno" device="{{ device }}" active="Contacto" show-filters="false" breadcrumb="{{ breadcrumb }}" title="Contacto" subtitle="Escríbenos o visítanos. Estamos para escucharte." hint-size="100%,480px"></dc-import>
     <dc-import name="ContactoContenido" device="{{ device }}" hint-size="100%,1400px"></dc-import>
     <dc-import name="Footer" device="{{ device }}" hint-size="100%,804px"></dc-import>
   </main>
   <dc-import name="CookieBanner" style="position:absolute; width:0; height:0;" hint-size="0px,0px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:null,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
   state = { vw: window.innerWidth };
   componentDidMount() {
