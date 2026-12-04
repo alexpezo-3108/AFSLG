@@ -200,6 +200,35 @@
   function curtainOut() { var on = false; try { on = sessionStorage.getItem('afslg-curtain') === '1'; sessionStorage.removeItem('afslg-curtain'); } catch (e) {} if (!on || RM) return; var c = curtainEl(), img = c.firstChild; c.style.transform = 'translateY(0)'; img.style.opacity = '1'; var run = function () { img.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }); var a = c.animate([{ transform: 'translateY(0)', borderRadius: '0' }, { transform: 'translateY(-100%)', borderRadius: '0 0 50% 50% / 0 0 12% 12%' }], { duration: 620, delay: 120, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' }); a.onfinish = function () { c.style.pointerEvents = 'none'; }; }; if (document.prerendering) document.addEventListener('prerenderingchange', function () { setTimeout(run, 60); }, { once: true }); else addEventListener('afslg:ready', run, { once: true }); setTimeout(function () { if (!a2) run(); }, 2500); var a2 = false; addEventListener('afslg:ready', function () { a2 = true; }, { once: true }); }
   try { sessionStorage.removeItem('afslg-curtain'); } catch (e) {}
   addEventListener('pageshow', function (e) { if (e.persisted && CUR) { CUR.getAnimations().forEach(function (x) { x.cancel(); }); CUR.style.transform = 'translateY(100%)'; CUR.style.pointerEvents = 'none'; } });
+
+  // ---- Opciones para enlaces de correo (mailto) ----
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || a.closest('#afslg-mail')) return;
+    e.preventDefault();
+    var addr = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
+    var old = document.getElementById('afslg-mail'); if (old) old.remove();
+    var r = a.getBoundingClientRect(), pop = document.createElement('div'); pop.id = 'afslg-mail'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Escribir a ' + addr);
+    var narrow = innerWidth < 640, W = 300;
+    pop.style.cssText = 'position:fixed;z-index:9600;box-sizing:border-box;width:' + W + 'px;padding:10px;border-radius:14px;background:#FFFFFF;border:1px solid #E4E6DA;box-shadow:0 14px 40px rgba(17,38,23,0.22);font-family:Montserrat,sans-serif;opacity:0;transform:translateY(6px);transition:opacity .16s ease,transform .2s cubic-bezier(.22,1,.36,1);';
+    if (narrow) { pop.style.left = '12px'; pop.style.right = '12px'; pop.style.width = 'auto'; pop.style.bottom = '12px'; }
+    else { var left = Math.min(Math.max(12, r.left + r.width / 2 - W / 2), innerWidth - W - 12); var below = r.bottom + 8 + 250 < innerHeight; pop.style.left = left + 'px'; pop.style[below ? 'top' : 'bottom'] = (below ? r.bottom + 8 : innerHeight - r.top + 8) + 'px'; }
+    var row = 'display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:10px;background:transparent;color:#1C1C1B;font-family:Montserrat,sans-serif;font-weight:600;font-size:14px;text-align:left;text-decoration:none;cursor:pointer;box-sizing:border-box;';
+    var enc = encodeURIComponent(addr);
+    pop.innerHTML = '<div style="padding:4px 10px 10px;border-bottom:1px solid #ECECE8;margin-bottom:6px;display:flex;flex-direction:column;gap:2px;"><span style="font-weight:600;font-size:12px;color:#707070;">Escribir a</span><span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15px;color:#17331F;word-break:break-all;">' + addr + '</span></div>' +
+      '<a data-o href="https://mail.google.com/mail/?view=cm&fs=1&to=' + enc + '" target="_blank" rel="noopener" style="' + row + '"><i class="ph-fill ph-envelope-simple" style="font-size:18px;color:#D63A32;"></i>Abrir en Gmail</a>' +
+      '<a data-o href="https://outlook.live.com/mail/0/deeplink/compose?to=' + enc + '" target="_blank" rel="noopener" style="' + row + '"><i class="ph-fill ph-envelope-simple" style="font-size:18px;color:#2557B0;"></i>Abrir en Outlook</a>' +
+      '<a data-o data-app href="mailto:' + addr + '" style="' + row + '"><i class="ph-fill ph-paper-plane-tilt" style="font-size:18px;color:#32502A;"></i>Abrir mi app de correo</a>' +
+      '<button data-o data-copy type="button" style="' + row + '"><i class="ph-fill ph-copy" style="font-size:18px;color:#758434;"></i><span>Copiar correo</span></button>';
+    document.body.appendChild(pop); requestAnimationFrame(function () { pop.style.opacity = '1'; pop.style.transform = 'none'; });
+    pop.querySelectorAll('[data-o]').forEach(function (b) { b.onmouseenter = function () { b.style.background = '#F3F4EC'; }; b.onmouseleave = function () { b.style.background = 'transparent'; }; });
+    var close = function () { document.removeEventListener('pointerdown', out, true); document.removeEventListener('keydown', key); pop.remove(); };
+    var out = function (ev) { if (!pop.contains(ev.target)) close(); }, key = function (ev) { if (ev.key === 'Escape') close(); };
+    setTimeout(function () { document.addEventListener('pointerdown', out, true); document.addEventListener('keydown', key); }, 0);
+    pop.querySelector('[data-app]').addEventListener('click', function (ev) { ev.stopPropagation(); setTimeout(close, 50); }, true);
+    pop.querySelectorAll('a[target]').forEach(function (l) { l.addEventListener('click', function () { setTimeout(close, 50); }); });
+    var cp = pop.querySelector('[data-copy]'); cp.onclick = function () { var done = function () { cp.querySelector('span').textContent = '¡Correo copiado!'; cp.querySelector('i').className = 'ph-fill ph-check-circle'; setTimeout(close, 1200); }; if (navigator.clipboard) navigator.clipboard.writeText(addr).then(done, done); else { var t = document.createElement('textarea'); t.value = addr; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (er) {} t.remove(); done(); } };
+    pop.querySelector('[data-o]').focus({ preventScroll: true });
+  }, true);
   // ---- Internal navigation: spinner at cursor / tap point ----
   addEventListener('pointerdown', function (e) {
     if (e.pointerType !== 'touch') return;
