@@ -165,7 +165,7 @@ class Component extends DCLogic {
       onBefore: e => { const t = e.target, d = e.data; if (!t || !d) return; if (t.name === 'nombre' && /[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]/.test(d)) e.preventDefault(); else if (t.name === 'celular' && (/\D/.test(d) || (t.value || '').replace(/\D/g, '').length >= 9)) e.preventDefault(); },
       onPasteField: e => { const t = e.target; if (!t || (t.name !== 'nombre' && t.name !== 'celular')) return; e.preventDefault(); const txt = (e.clipboardData && e.clipboardData.getData('text')) || ''; const clean = t.name === 'nombre' ? txt.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]/g, '').replace(/ {2,}/g, ' ') : txt.replace(/\D/g, ''); const s = t.selectionStart || 0, en = t.selectionEnd || 0; let v = t.value.slice(0, s) + clean + t.value.slice(en); if (t.name === 'celular') v = v.slice(0, 9); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(t, v); t.dispatchEvent(new Event('input', { bubbles: true })); },
       okTop: '0px', okSize: m ? 88 : 112, okTitle: m ? 22 : 26, okPad: m ? '36px 20px' : '56px 32px', rootRef: this.rootRef, isMobile: m, info, formPos: stack ? 'relative' : 'sticky', btnW: m ? '100%' : '320px',
-      mx: { mobile: 20, laptop: 56, desktop: 160 }[dev], padT: m ? 24 : 56, padB: m ? 72 : 120,
+      mx: { mobile: 20, laptop: 56, desktop: 160 }[dev], padT: m ? 8 : 56, padB: m ? 72 : 120,
       cols: stack ? '1fr' : (d ? 'minmax(0, 578fr) minmax(0, 966fr)' : 'minmax(0, 480fr) minmax(0, 792fr)'),
       areas: stack ? '"f" "t" "r"' : '"t f" "r f"', rows: stack ? 'auto' : 'auto 1fr',
       colGap: d ? 56 : 56, rowGap: m ? 32 : 24,
