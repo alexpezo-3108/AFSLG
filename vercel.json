@@ -41,6 +41,10 @@
     {
       "source": "/terminos",
       "destination": "/Terminos.dc.html"
+    },
+    {
+      "source": "/antisoborno",
+      "destination": "/Antisoborno.dc.html"
     }
   ],
   "headers": [

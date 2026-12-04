@@ -10,11 +10,12 @@
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<style>@keyframes afSheetUp{from{transform:translateY(100%)}to{transform:none}}</style>
 </helmet>
 <section ref="{{ rootRef }}" aria-label="Contenido legal" style="position:relative; width:100%; background:#FDFCF8; isolation:isolate;">
   <dc-import name="Patron" tone="light" style="position:absolute; inset:0; z-index:-1;" hint-size="100%,100%"></dc-import>
-  <div style="box-sizing:border-box; padding:{{ padT }}px {{ mx }}px {{ padB }}px; display:grid; grid-template-columns:{{ cols }}; column-gap:{{ colGap }}px; row-gap:24px; align-items:start;">
-    <nav aria-label="Contenido" style="position:{{ navPos }}; top:{{ navTop }}px; z-index:5; padding:{{ navPad }}; border-radius:16px; background:#FFFFFF; box-shadow:0 2px 12px rgba(17,38,23,0.06);">
+  <div style="box-sizing:border-box; padding:{{ padT }}px {{ mx }}px {{ padB }}px; display:grid; grid-template-columns:{{ gridCols }}; column-gap:{{ colGap }}px; row-gap:24px; align-items:start;">
+    <sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}"><nav aria-label="Contenido" style="position:{{ navPos }}; top:{{ navTop }}px; z-index:5; padding:{{ navPad }}; border-radius:16px; background:#FFFFFF; box-shadow:0 2px 12px rgba(17,38,23,0.06);">
       <sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
         <span style="display:block; padding:0 0 12px; font-family:Montserrat, sans-serif; font-weight:600; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#758434;">Contenido</span>
         <ol style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px;">
@@ -32,27 +33,57 @@
           <i class="ph ph-caret-down" aria-hidden="true" style="position:absolute; right:0; bottom:2px; font-size:16px; color:#17331F; pointer-events:none;"></i>
         </label>
       </sc-if>
-    </nav>
-    <article style="min-width:0; max-width:1120px;">
+    </nav></sc-if>
+    <article style="min-width:0; max-width:{{ artMax }}; margin:{{ artMargin }};">
       <p style="margin:0; font-family:Montserrat, sans-serif; font-weight:500; font-size:{{ introSize }}px; line-height:1.6; color:#17331F;">{{ intro }}</p>
       <sc-for list="{{ sections }}" as="s" hint-placeholder-count="10">
         <section id="{{ s.id }}" style="scroll-margin-top:{{ scrollM }}px; margin-top:{{ secGap }}px;">
           <h2 style="margin:0 0 16px; font-family:Poppins, sans-serif; font-weight:600; font-size:{{ h2 }}px; line-height:1.3; color:#17331F;">{{ s.title }}</h2>
-          <p style="margin:0; font-family:Montserrat, sans-serif; font-weight:500; font-size:{{ pSize }}px; line-height:1.65; color:#4D4D4A; text-wrap:pretty;">{{ s.text }}</p>
+          <sc-if value="{{ s.hasText }}" hint-placeholder-val="{{ true }}"><p style="margin:0; font-family:Montserrat, sans-serif; font-weight:500; font-size:{{ pSize }}px; line-height:1.65; color:#4D4D4A; text-wrap:pretty;">{{ s.text }}</p></sc-if>
           <sc-if value="{{ s.hasList }}" hint-placeholder-val="{{ false }}">
             <ul style="margin:16px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px;">
               <sc-for list="{{ s.list }}" as="li" hint-placeholder-count="3"><li style="display:flex; gap:12px; font-family:Montserrat, sans-serif; font-weight:500; font-size:{{ pSize }}px; line-height:1.55; color:#4D4D4A;"><span aria-hidden="true" style="flex:none; width:6px; height:6px; margin-top:9px; border-radius:50%; background:#AACC4A;"></span>{{ li }}</li></sc-for>
             </ul>
           </sc-if>
+          <sc-for list="{{ s.groups }}" as="g" hint-placeholder-count="0">
+            <div style="margin-top:24px;">
+              <h3 style="margin:0 0 10px; font-family:Poppins, sans-serif; font-weight:600; font-size:{{ h3 }}px; line-height:1.35; color:#17331F;">{{ g.title }}</h3>
+              <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px;">
+                <sc-for list="{{ g.list }}" as="li" hint-placeholder-count="2"><li style="display:flex; gap:12px; font-family:Montserrat, sans-serif; font-weight:500; font-size:{{ pSize }}px; line-height:1.55; color:#4D4D4A;"><span aria-hidden="true" style="flex:none; width:6px; height:6px; margin-top:9px; border-radius:50%; background:#AACC4A;"></span>{{ li }}</li></sc-for>
+              </ul>
+            </div>
+          </sc-for>
+          <sc-for list="{{ s.after }}" as="t" hint-placeholder-count="0">
+            <p style="margin:16px 0 0; font-family:Montserrat, sans-serif; font-weight:500; font-size:{{ pSize }}px; line-height:1.65; color:#4D4D4A; text-wrap:pretty;">{{ t }}</p>
+          </sc-for>
         </section>
       </sc-for>
     </article>
   </div>
+  <sc-if value="{{ showFab }}" hint-placeholder-val="{{ false }}">
+    <button type="button" onClick="{{ openSheet }}" aria-haspopup="dialog" aria-expanded="{{ sheetOpenStr }}" style="position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:900; display:flex; align-items:center; gap:10px; height:48px; max-width:calc(100vw - 40px); box-sizing:border-box; padding:0 20px 0 16px; border:0; border-radius:999px; background:linear-gradient(150deg, #32502A 0%, #17331F 100%); color:#FFFFFF; font-family:Montserrat, sans-serif; font-weight:600; font-size:14px; box-shadow:0 8px 24px rgba(17,38,23,0.28); cursor:pointer;" style-focus="outline:3px solid #ECC725; outline-offset:2px;"><i class="ph ph-list-bullets" aria-hidden="true" style="font-size:18px; flex:none;"></i><span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ activeLabel }}</span></button>
+  </sc-if>
+  <sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeSheet }}" data-lenis-prevent="true" style="position:fixed; inset:0; z-index:3000; background:rgba(17,38,23,0.45); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); display:flex; align-items:flex-end;">
+      <div role="dialog" aria-modal="true" aria-label="Índice" onClick="{{ stop }}" style="width:100%; max-height:80vh; box-sizing:border-box; display:flex; flex-direction:column; border-radius:20px 20px 0 0; background:#FFFFFF; padding:8px 0 calc(16px + env(safe-area-inset-bottom)); animation:afSheetUp .28s cubic-bezier(.22,1,.36,1) both;">
+        <span aria-hidden="true" style="align-self:center; width:40px; height:4px; border-radius:2px; background:#D9DBD0; margin:4px 0 8px;"></span>
+        <div style="display:flex; align-items:center; justify-content:space-between; padding:4px 12px 8px 20px;">
+          <span style="font-family:Poppins, sans-serif; font-weight:600; font-size:18px; color:#17331F;">Índice</span>
+          <button type="button" onClick="{{ closeSheet }}" aria-label="Cerrar índice" style="width:44px; height:44px; border:0; border-radius:50%; background:transparent; color:#17331F; font-size:22px; display:flex; align-items:center; justify-content:center; cursor:pointer;"><i class="ph ph-x" aria-hidden="true"></i></button>
+        </div>
+        <ol style="list-style:none; margin:0; padding:0 12px; overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:2px;">
+          <sc-for list="{{ toc }}" as="t" hint-placeholder-count="10">
+            <li><a href="{{ t.href }}" onClick="{{ t.goSheet }}" aria-current="{{ t.current }}" style="display:flex; align-items:center; min-height:48px; box-sizing:border-box; padding:10px 12px; border-radius:10px; background:{{ t.bg }}; font-family:Montserrat, sans-serif; font-weight:500; font-size:15px; line-height:1.4; color:{{ t.fg }}; text-decoration:none;">{{ t.label }}</a></li>
+          </sc-for>
+        </ol>
+      </div>
+    </div>
+  </sc-if>
 </section>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:null,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;tipo&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;privacidad&quot;,&quot;terminos&quot;],&quot;default&quot;:&quot;privacidad&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;intro&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;sections&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{title,text?,list?}[]&quot;}}">
 class Component extends DCLogic {
-  state = { auto: 'laptop', active: 's1' };
+  state = { auto: 'laptop', active: 's1', sheet: false };
   rootRef = React.createRef();
   componentDidMount() {
     const el = this.rootRef.current;
@@ -73,17 +104,26 @@ class Component extends DCLogic {
     const stack = m || (isAuto && (this.state.w || window.innerWidth) < 1024);
     const T = 'Colocar aquí texto de ejemplo. Este párrafo será reemplazado por el texto legal definitivo que entregue la Asociación, redactado conforme a la Ley N.° 29733, Ley de Protección de Datos Personales, y su reglamento.';
     const tipo = p.tipo ?? 'privacidad';
-    const raw = p.sections ?? (tipo === 'terminos'
+    const AS = tipo === 'antisoborno' ? [
+      { title: 'Nuestros compromisos', text: 'Con el fin de prevenir, detectar y enfrentar el soborno, en la AFSLG nos comprometemos a:', list: ['Prohibir cualquier intento o acto de soborno.', 'Cumplir con las leyes, reglamentos y normas antisoborno vigentes aplicables a la organización.', 'Reducir hasta eliminar los riesgos de soborno en nuestras actividades, operaciones y/o servicios.', 'Cumplir con los requisitos del Sistema de Gestión Antisoborno y promover la mejora continua.', 'Promover el planteamiento de inquietudes de buena fe (consultas, quejas y denuncias) ante un hecho o conducta sospechosa, y garantizar la confidencialidad, así como la protección ante cualquier tipo de represalia, amenaza o coacción.'] },
+      { title: 'Incumplimiento', text: 'El incumplimiento de nuestra Política Antisoborno conlleva sanciones disciplinarias de acuerdo con nuestros reglamentos internos y la legislación vigente aplicable.' },
+      { title: 'Función de Cumplimiento', text: 'La Gerencia General ha designado a un responsable de la Función de Cumplimiento, quien tiene la autoridad e independencia en la lucha preventiva contra el soborno, y cuya función principal es supervisar la implementación y el mantenimiento del Sistema de Gestión Antisoborno.' }
+    ] : null;
+    const PRIV = [{"title":"¿Quién es responsable de tus datos?","list":["Responsable: Asociación Fondo Social La Granja.","RUC: 20491601788.","Domicilio: Pasaje José Olaya Cuadra 01 N.º 100, Querocoto, Chota – Cajamarca, Perú.","Contacto para temas de datos personales: mesadepartes@afslg.org."]},{"title":"¿Qué datos recogemos y para qué?","text":"Solo pedimos los datos necesarios para atenderte.","groups":[{"title":"Formulario de contacto","list":["Datos: nombres y apellidos, celular, correo electrónico (opcional), asunto y mensaje.","Finalidad: responder tu consulta."]},{"title":"Buzón de quejas y sugerencias","list":["Datos: tipo de mensaje, nombres y apellidos, celular, correo (opcional), comunidad o centro poblado (opcional), mensaje y archivos adjuntos (opcional).","Finalidad: registrar, atender y dar seguimiento a tu queja, reclamo, sugerencia o felicitación."]},{"title":"Mesa de partes virtual (correo)","list":["Datos: los que incluyas en tu correo y en los documentos que adjuntes.","Finalidad: recibir y tramitar solicitudes, cartas y documentos dirigidos a la Asociación."]},{"title":"Registro y actualización de proveedores","list":["Datos: RUC, razón social, dirección fiscal, correos, celulares, actividades económicas, datos del representante legal (nombre y DNI), personas de contacto y cuentas bancarias.","Finalidad: evaluar la inscripción de proveedores, mantener actualizados sus datos y gestionar contrataciones y pagos."]},{"title":"Navegación en la web","list":["Datos técnicos básicos, como dirección IP, tipo de navegador y páginas visitadas. Ver la sección 8 (Cookies)."]}],"after":["No usamos tus datos para fines distintos a los indicados ni para enviarte publicidad."]},{"title":"¿Por qué podemos tratar tus datos?","list":["Tu consentimiento, que das al marcar la casilla de aceptación antes de enviar un formulario o al escribirnos por iniciativa propia.","La relación con proveedores, cuando los datos son necesarios para evaluar o ejecutar una contratación.","El cumplimiento de obligaciones legales que correspondan a la Asociación."],"after":["Puedes retirar tu consentimiento en cualquier momento escribiendo a mesadepartes@afslg.org."]},{"title":"¿Con quién compartimos tus datos?","text":"No vendemos ni cedemos tus datos. Solo los comparten, cuando es necesario, estos proveedores que trabajan por encargo de la Asociación:","list":["[SiteGround], donde están alojados la web y el correo mesadepartes@afslg.org.","[SISNAPP], sistema que gestiona el registro y la actualización de proveedores."],"after":["También podremos entregarlos a autoridades cuando una norma o un mandato lo exija.","[Algunos de estos servicios pueden guardar los datos en servidores fuera del Perú, por ejemplo en Estados Unidos o Europa. En ese caso, la transferencia se hace con las garantías que exige la ley.]"]},{"title":"¿Por cuánto tiempo guardamos tus datos?","text":"Conservamos tus datos mientras sean necesarios para atender tu consulta, queja o relación como proveedor, y luego el tiempo que exijan nuestras obligaciones legales. Después los eliminamos o anonimizamos."},{"title":"¿Cómo protegemos tus datos?","text":"Aplicamos medidas técnicas y organizativas razonables: conexión segura (HTTPS), acceso limitado a personal autorizado y revisión interna antes de actualizar los datos de proveedores. Nunca te pediremos contraseñas, claves bancarias ni códigos de seguridad."},{"title":"¿Cuáles son tus derechos y cómo ejercerlos?","text":"Puedes pedir en cualquier momento acceder a tus datos, corregirlos, eliminarlos u oponerte a su uso.","after":["Cómo hacerlo: escribe a mesadepartes@afslg.org con el asunto \"Datos personales\", indicando tu nombre, tu pedido y una copia de tu DNI (o el documento que acredite tu representación). Te responderemos dentro de los plazos que establece la ley.","Si consideras que no atendimos tu pedido, puedes presentar una reclamación ante la Autoridad Nacional de Protección de Datos Personales del Ministerio de Justicia y Derechos Humanos."]},{"title":"Cookies y contenido de terceros","text":"La web usa cookies técnicas necesarias para funcionar. [Por ahora no usamos herramientas de analítica. Si se activan, solo funcionarán con tu aceptación en el banner de cookies.]","after":["Algunas páginas muestran contenido de otros servicios, como videos de YouTube (en modo de privacidad mejorada) y nuestro feed de Instagram. Al verlos, esos servicios pueden recoger datos según sus propias políticas.","Puedes borrar o bloquear las cookies desde la configuración de tu navegador."]},{"title":"Menores de edad","text":"Los formularios de la web están dirigidos a personas mayores de edad. Si eres menor, pide a tu madre, padre o apoderado que nos escriba por ti."},{"title":"Cambios a esta política","text":"Podemos actualizar esta política. Publicaremos la versión vigente en esta página con su fecha de actualización."},{"title":"Contacto","text":"Para cualquier consulta sobre tus datos personales: mesadepartes@afslg.org · Pasaje José Olaya Cuadra 01 N.º 100, Querocoto, Chota – Cajamarca."}];
+    const raw = p.sections ?? AS ?? (tipo === 'privacidad' ? PRIV : null) ?? (tipo === 'terminos'
       ? ['Aceptación de los términos', 'Uso del sitio web', 'Propiedad intelectual', 'Enlaces a sitios de terceros', 'Limitación de responsabilidad', 'Modificaciones', 'Ley aplicable', 'Contacto'].map(t => ({ title: t, text: 'Colocar aquí texto de ejemplo. Este párrafo será reemplazado por el texto legal definitivo que entregue la Asociación.' }))
       : [{ title: 'Responsable del tratamiento' }, { title: 'Datos personales que recopilamos', list: ['Colocar aquí ejemplo de dato (nombres y apellidos).', 'Colocar aquí ejemplo de dato (celular y correo).', 'Colocar aquí ejemplo de dato (mensaje enviado).'] }, { title: 'Finalidad del tratamiento' }, { title: 'Base legal' }, { title: 'Plazo de conservación' }, { title: 'Derechos de los titulares (ARCO)', list: ['Acceso', 'Rectificación', 'Cancelación', 'Oposición'] }, { title: 'Seguridad de la información' }, { title: 'Uso de cookies' }, { title: 'Cambios a esta política' }, { title: 'Contacto' }]);
-    const sections = raw.map((s, i) => ({ id: 's' + (i + 1), title: (i + 1) + '. ' + s.title, text: s.text || T, list: s.list || [], hasList: !!(s.list && s.list.length) }));
-    const toc = sections.map(s => { const a = s.id === this.state.active; return { id: s.id, href: '#' + s.id, label: s.title, current: a ? 'true' : undefined, bg: a ? '#F1F5E4' : 'transparent', fg: a ? '#17331F' : '#4D4D4A', go: e => { e.preventDefault(); this.goTo(s.id); } }; });
+    const sections = raw.map((s, i) => ({ id: 's' + (i + 1), title: (i + 1) + '. ' + s.title, text: s.text || (s.list || s.groups ? '' : T), hasText: !!(s.text || !(s.list || s.groups)), list: s.list || [], hasList: !!(s.list && s.list.length), groups: s.groups || [], after: s.after || [] }));
+    const toc = sections.map(s => { const a = s.id === this.state.active; return { id: s.id, href: '#' + s.id, label: s.title, current: a ? 'true' : undefined, bg: a ? '#F1F5E4' : 'transparent', fg: a ? '#17331F' : '#4D4D4A', go: e => { e.preventDefault(); this.goTo(s.id); }, goSheet: e => { e.preventDefault(); this.setState({ sheet: false }); setTimeout(() => this.goTo(s.id), 30); } }; });
     return {
-      rootRef: this.rootRef, toc, sections, isWide: !m, isMobile: m, activeId: this.state.active, pick: e => this.goTo(e.target.value),
-      mx: { mobile: 16, laptop: 56, desktop: 160 }[dev], padT: m ? 16 : 40, padB: m ? 72 : 120,
+      rootRef: this.rootRef, toc, sections, showNav: tipo !== 'antisoborno' && !m, showFab: tipo !== 'antisoborno' && m && !this.state.sheet, sheetOpen: !!this.state.sheet && m, sheetOpenStr: this.state.sheet ? 'true' : 'false', activeLabel: (sections.find(s => s.id === this.state.active) || sections[0] || {}).title || 'Índice', openSheet: () => this.setState({ sheet: true }), closeSheet: () => this.setState({ sheet: false }), stop: e => e.stopPropagation(), isWide: !m, isMobile: m, activeId: this.state.active, pick: e => this.goTo(e.target.value),
+      mx: { mobile: 16, laptop: 56, desktop: 160 }[dev], padT: m ? 16 : 40, padB: m ? 112 : 120,
+      hasToc: tipo !== 'antisoborno', artMax: tipo === 'antisoborno' ? '760px' : '1120px', artMargin: tipo === 'antisoborno' ? '0 auto' : '0',
+      gridCols: (stack || tipo === 'antisoborno') ? 'minmax(0,1fr)' : (d ? '352px minmax(0,1fr)' : '320px minmax(0,1fr)'),
+      h3: m ? 17 : 19,
       cols: stack ? '1fr' : (d ? '352px minmax(0,1fr)' : '320px minmax(0,1fr)'), colGap: d ? 68 : 78,
-      navPos: 'sticky', navTop: m ? 12 : 24, navPad: m ? '12px 16px' : '16px 16px 20px',
-      introSize: m ? 16 : 17, secGap: m ? 36 : 48, h2: m ? 18 : 26, pSize: m ? 14 : 16, scrollM: m ? 100 : 32,
+      navPos: 'sticky', navTop: stack ? 84 : 112, padBm: 0, navPad: m ? '12px 16px' : '16px 16px 20px',
+      introSize: m ? 16 : 17, secGap: m ? 36 : 48, h2: m ? 18 : 26, pSize: m ? 14 : 16, scrollM: stack ? 160 : 112,
       intro: p.intro ?? 'Colocar aquí texto de ejemplo. Introducción breve: quién es la Asociación Fondo Social La Granja, por qué recopila datos personales a través de este sitio web y el compromiso de protegerlos.'
     };
   }

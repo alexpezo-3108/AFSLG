@@ -86,11 +86,11 @@
       </div>
     </sc-if>
   </div>
-  <div role="contentinfo" aria-label="Barra legal" style="position:relative; z-index:2; box-sizing:border-box; background:#17331F; border-top:1px solid rgba(255,255,255,0.12); padding:{{ barPad }}; display:flex; flex-direction:{{ barDir }}; align-items:{{ barAlign }}; justify-content:space-between; gap:{{ barGap }}px;">
-    <span style="font-weight:500; font-size:13px; color:rgba(255,255,255,0.72); order:{{ copyOrder }};">{{ copyright }}</span>
+  <div role="contentinfo" aria-label="Barra legal" data-rv-no="" style="position:relative; z-index:2; box-sizing:border-box; background:transparent; border-top:{{ barBorder }}; padding:{{ barPad }}; display:flex; flex-direction:{{ barDir }}; align-items:{{ barAlign }}; justify-content:space-between; gap:{{ barGap }}px;">
+    <span style="font-weight:500; font-size:13px; color:rgba(255,255,255,0.85); order:{{ copyOrder }};">{{ copyright }}</span>
     <nav aria-label="Legal" style="display:flex; flex-direction:{{ legalDir }}; gap:{{ legalGap }}px;">
       <sc-for list="{{ legal }}" as="l" hint-placeholder-count="3">
-        <a href="{{ l.href }}" style="font-weight:500; font-size:13px; color:rgba(255,255,255,0.75); text-decoration:none;" style-hover="color:#FFFFFF; text-decoration:underline;" style-focus="outline:3px solid #ECC725; outline-offset:2px;">{{ l.label }}</a>
+        <a href="{{ l.href }}" style="font-weight:500; font-size:13px; color:rgba(255,255,255,0.9); text-decoration:none;" style-hover="color:#FFFFFF; text-decoration:underline;" style-focus="outline:3px solid #ECC725; outline-offset:2px;">{{ l.label }}</a>
       </sc-for>
     </nav>
   </div>
@@ -146,7 +146,7 @@ class Component extends DCLogic {
       linkCols: m ? 'minmax(0,0.8fr) minmax(0,1.2fr)' : mid ? 'repeat(3, minmax(0,1fr))' : 'auto auto auto',
       colGap: m ? 20 : mid ? 32 : (d ? 84 : 66), colsJustify: (m || mid) ? 'stretch' : 'end',
       attnCol: m ? '1 / -1' : 'auto', attnBorder: m ? '1px solid rgba(255,255,255,0.14)' : 'none', attnPadT: m ? 32 : 0,
-      barPad: m ? '28px ' + mx + 'px 36px' : '24px ' + mx + 'px 28px',
+      barPad: m ? '28px ' + mx + 'px 36px' : '8px ' + mx + 'px 24px', barBorder: m ? '1px solid rgba(255,255,255,0.12)' : '0',
       barDir: m ? 'column' : 'row', barAlign: m ? 'flex-start' : 'center', barGap: m ? 20 : 24,
       copyOrder: m ? 2 : 0, legalDir: m ? 'column' : 'row', legalGap: m ? 14 : 24,
       description: p.description ?? 'Asociación civil sin fines de lucro que impulsa el desarrollo de Querocoto, Chota – Cajamarca.',
@@ -167,7 +167,7 @@ class Component extends DCLogic {
         { label: 'Horario', value: 'Lunes a viernes\n8:00 a. m. – 5:00 p. m.', href: undefined }
       ].filter(c => !c.hidden),
       external: [{ label: 'MINEM', href: 'https://www.gob.pe/minem' }, { label: 'SUNAT', href: 'https://www.sunat.gob.pe' }],
-      legal: ['Política de privacidad'].map(L), // ocultos por ahora: 'Términos y condiciones', 'Política antisoborno'
+      legal: [L('Política de privacidad'), { label: 'Política antisoborno', href: 'Antisoborno.dc.html' }], // oculto por ahora: 'Términos y condiciones'
       copyright: p.copyright ?? '© 2026 Asociación Fondo Social La Granja · RUC 20491601788'
     };
   }

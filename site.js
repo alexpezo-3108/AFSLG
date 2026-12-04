@@ -129,7 +129,7 @@
       if (i === 1 && main.children[0] && !main.children[0].querySelector('[data-rv-skip]') && !main.children[0].hasAttribute('data-rv-skip')) { Array.prototype.forEach.call(k.querySelectorAll('[data-rv]'), function (p) { p.removeAttribute('data-rv'); p.style.opacity = ''; p.style.transform = ''; }); return; } // first block after an internal header (listing grids) shows immediately
       var ps = parts(sec); if (!ps.length) return;
       ps.forEach(function (p, j) {
-        if (seen.has(p) || p.hasAttribute('data-rv')) return;
+        if (seen.has(p) || p.hasAttribute('data-rv') || p.hasAttribute('data-rv-no') || p.querySelector('[data-rv-no]')) return;
         for (var a = p.parentElement; a && a !== sec; a = a.parentElement) if (seen.has(a)) return;
         var sub = p.querySelectorAll('*'); for (var q = 0; q < sub.length && q < 400; q++) if (seen.has(sub[q])) return;
         seen.add(p);

@@ -22,7 +22,7 @@
         <div style="margin-top:{{ btnTop }}px; display:flex; flex-direction:{{ btnDir }}; align-items:{{ btnAlign }}; gap:{{ btnGap }}px; width:{{ btnW }}; position:relative; z-index:1;">
           <dc-import name="Button" variant="secundario-claro" label="{{ primaryLabel }}" href="{{ primaryHref }}" size="{{ btnSize }}" full-width="{{ isMobile }}" hint-size="228px,44px"></dc-import>
           <sc-if value="{{ hasSecondary }}" hint-placeholder-val="{{ true }}">
-            <a href="{{ secondaryHref }}" style="display:flex; align-items:center; justify-content:center; gap:8px; min-height:44px; font-family:Montserrat, sans-serif; font-weight:700; font-size:13px; letter-spacing:0.02em; text-transform:uppercase; color:#17331F; text-decoration:none;" style-hover="text-decoration:underline;" style-focus="outline:3px solid #17331F; outline-offset:3px;">{{ secondaryLabel }}<i class="ph ph-arrow-up-right" aria-hidden="true" style="font-size:14px;"></i></a>
+            <a href="{{ secondaryHref }}" style="display:flex; align-items:center; justify-content:center; gap:8px; min-height:44px; font-family:Montserrat, sans-serif; font-weight:700; font-size:13px; letter-spacing:0.02em; text-transform:uppercase; color:#17331F; text-decoration:none; align-self:{{ secAlign }};" style-hover="text-decoration:underline;" style-focus="outline:3px solid #17331F; outline-offset:3px;"><span style="position:relative; display:inline-flex; align-items:center;">{{ secondaryLabel }}<i class="ph ph-arrow-up-right" aria-hidden="true" style="position:absolute; left:100%; margin-left:6px; font-size:14px;"></i></span></a>
           </sc-if>
         </div>
         <sc-if value="{{ showLeaves }}" hint-placeholder-val="{{ true }}">
@@ -99,7 +99,7 @@ class Component extends DCLogic {
     const m = dev === 'mobile', d = dev === 'desktop';
     const stack = m || (isAuto && this.state.stack);
     const image = p.image || '';
-    return {
+    return { secAlign: 'center',
       leafL: this.leafL, leafR: this.leafR, waveRef: this.waveRef, rootRef: this.rootRef, isMobile: m,
       mx: { mobile: 16, laptop: 56, desktop: 160 }[dev], padT: m ? 24 : 40, padB: m ? 64 : 120,
       cols: stack ? '1fr' : 'minmax(0, 1.3fr) minmax(0, 1fr)',
