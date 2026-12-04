@@ -13,7 +13,7 @@
   addEventListener('storage', function (e) { if (e.key === 'afslg-conv-estado') window.dispatchEvent(new CustomEvent('afslg-conv', { detail: e.newValue })); });
   (function () {
     var pth = decodeURIComponent(location.pathname);
-    if (!/(Home|Convocatoria|index|inicio|\/$)/i.test(pth) || /Contacto|Buzon/i.test(pth) || window.name === 'afslg-pre' || document.prerendering) return;
+    if (!/(Home|Convocatoria|index|inicio|\/$)/i.test(pth) || /Contacto|Buzon/i.test(pth) || window.name === 'afslg-pre') return;
     var panel = null, mount = function (keepOpen) {
       if (!window.afslgDemoPanel) return;
       panel && panel.destroy();
@@ -21,7 +21,8 @@
       panel = window.afslgDemoPanel({ title: 'Modo demo', sub: 'Estado de la convocatoria', confetti: false, startOpen: keepOpen, actions: [mk('abierta', 'Abierta', 'circle', '#AACC4A'), mk('en-evaluacion', 'En evaluación', 'circle', '#ECC725'), mk('finalizada', 'Finalizada', 'circle', '#A9A9A6')] });
     };
     var load = function () { if (window.afslgDemoPanel) return mount(false); var s = document.createElement('script'); s.src = './form-tools.js'; s.onload = function () { mount(false); }; document.head.appendChild(s); };
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else setTimeout(load, 0);
+    var go = function () { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else setTimeout(load, 0); };
+    if (document.prerendering) document.addEventListener('prerenderingchange', go, { once: true }); else go();
   })();
  var NAVBC = window.BroadcastChannel ? new BroadcastChannel('afslg-nav') : null, NAVREADY = {}; var SPEC = !!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')); if (document.prerendering) { root.classList.add('afslg-pre'); document.addEventListener('prerenderingchange', function () { root.classList.remove('afslg-pre'); }, { once: true }); }
   var css = document.createElement('style');
@@ -78,8 +79,7 @@
   var lastTone = 0; function tone() { var t = Date.now(); if (t - lastTone < 120) return; lastTone = t; try { cur.classList.toggle('dark', bgDark(mx, cur.classList.contains('touch') ? my - 30 : my)); } catch (e) {} }
   function busy(on) { root.classList.toggle('afslg-busy', on); cur.classList.toggle('on', on && mx > -50); if (on && mx > -50) { lastTone = 0; tone(); } }
 
-  busy(true);
-  root.classList.add('afslg-boot');
+  // Sin pantalla de carga inicial: el contenido se muestra de inmediato.
   var ready = false;
   var settled = false;
   function done() {
