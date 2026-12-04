@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html,body{background:#FDFCF8;margin:0}</style>
+<script type="speculationrules">{"prerender":[{"source":"document","where":{"and":[{"href_matches":"/*.dc.html"},{"not":{"href_matches":["/Home.dc.html","/index.html"]}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}],"prefetch":[{"source":"document","where":{"href_matches":"/*.dc.html"},"eagerness":"moderate"}]}</script>
 <title>Documentos · Fondo Social La Granja</title>
-<meta name="description" content="Reglamentos, marco normativo, actas y auditorías.">
+<meta name="description" content="Reglamentos, políticas, marco normativo y organigrama del Fondo Social La Granja.">
 <meta name="theme-color" content="#17331F">
 <link rel="icon" type="image/png" href="assets/isotipo-orquidea.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +22,7 @@
 </helmet>
 <div style="display:flex; justify-content:center; width:100%;">
   <main style="width:{{ frameW }}; flex:none; zoom:{{ scale }}; background:#FDFCF8;">
-    <dc-import name="EncabezadoInterno" device="{{ device }}" active="Documentos" show-filters="true" filter-layout="docs" sheet-title="Filtrar documentos" sheet-status-title="Tipo de documento" result-label="{{ resultLabel }}" chip-labels="{{ chipLabels }}" summary="{{ summary }}" updated="15 nov 2026" filters="{{ tipos }}" status-prefix="Tipo" initial-status="{{ initialStatus }}" status-nonce="{{ statusNonce }}" status-all-label="Todos" years="{{ years }}" filter-label="Busca o filtra por tipo y año" search-placeholder="Buscar documentos" on-filter-change="{{ onFilter }}" breadcrumb="{{ breadcrumb }}" title="Documentos" subtitle="Reglamentos, políticas, marco normativo y actas del Consejo Directivo del Fondo Social La Granja." hint-size="100%,520px"></dc-import>
+    <dc-import name="EncabezadoInterno" device="{{ device }}" active="Documentos" show-filters="true" filter-layout="docs" sheet-title="Filtrar documentos" sheet-status-title="Tipo de documento" result-label="{{ resultLabel }}" chip-labels="{{ chipLabels }}" summary="{{ summary }}" filters="{{ tipos }}" status-prefix="Tipo" initial-status="{{ initialStatus }}" status-nonce="{{ statusNonce }}" status-all-label="Todos" years="{{ years }}" filter-label="Busca o filtra por tipo" search-placeholder="Buscar documentos" on-filter-change="{{ onFilter }}" breadcrumb="{{ breadcrumb }}" title="Documentos" subtitle="Reglamentos, políticas, marco normativo y organigrama del Fondo Social La Granja." hint-size="100%,520px"></dc-import>
     <dc-import name="DocumentosListado" device="{{ device }}" filter="{{ filter }}" on-summary="{{ onSummary }}" hint-size="100%,2200px"></dc-import>
     <dc-import name="CtaCierre" device="{{ device }}" image="assets/fotos/documentos-cta.webp" image-alt="Equipo del Fondo Social La Granja con la comunidad" hint-size="100%,574px"></dc-import>
     <dc-import name="Footer" device="{{ device }}" hint-size="100%,804px"></dc-import>
@@ -28,13 +30,13 @@
   <dc-import name="CookieBanner" style="position:absolute; width:0; height:0;" hint-size="0px,0px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:null,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
   state = { vw: window.innerWidth };
   componentDidMount() {
     this.onR = () => this.setState({ vw: window.innerWidth }); window.addEventListener('resize', this.onR);
     this.initLenis();
-    const T = { reglamentos: 'Reglamentos y políticas', marco: 'Marco normativo', actas: 'Actas del Consejo Directivo', auditorias: 'Auditorías' };
+    const T = { reglamentos: 'Reglamentos y políticas', marco: 'Marco normativo', actas: 'Actas del Consejo Directivo', auditorias: 'Auditorías', memorias: 'Memorias de gestión', organigrama: 'Organigrama' };
     const t = T[new URLSearchParams(location.search).get('tipo')];
     this.T = T;
     if (t) this.applyTipo(t, 500);
@@ -60,7 +62,7 @@ class Component extends DCLogic {
     return {
       device, frameW: F ? F + 'px' : '100%', scale: F ? Math.min(1, this.state.vw / F) : 1,
       blocks: [{ type: 'p', text: 'Compartimos el comunicado oficial del Consejo Directivo de la Asociación Fondo Social La Granja. Puedes leerlo completo o descargarlo en PDF.' }, { type: 'p', text: 'Texto del comunicado (opcional): el equipo puede pegar aquí el contenido del documento para que se pueda leer, buscar y escuchar con lectores de pantalla.' }],
-      breadcrumb: [{ label: 'Documentos' }], tipos: ['Todos', 'Reglamentos y políticas', 'Marco normativo', 'Actas del Consejo Directivo', 'Auditorías'], years: ['2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018', '2017', '2016'], filter: this.state.filter || {}, initialStatus: this.state.initialStatus || '', statusNonce: this.state.nonce || 0, onFilter: f => this.setState({ filter: f }), chipLabels: { 'Actas del Consejo Directivo': 'Actas' }, summary: this.state.summary || { docs: '33 documentos', cats: '4 categorías' }, resultLabel: 'Ver ' + ((this.state.summary || {}).docs || '33 documentos'), onSummary: s => this.setState({ summary: s })
+      breadcrumb: [{ label: 'Documentos' }], tipos: (this.state.summary && this.state.summary.tipos) || ['Todos', 'Reglamentos y políticas', 'Marco normativo', 'Organigrama'], years: [], filter: this.state.filter || {}, initialStatus: this.state.initialStatus || '', statusNonce: this.state.nonce || 0, onFilter: f => this.setState({ filter: f }), chipLabels: { 'Actas del Consejo Directivo': 'Actas' }, summary: this.state.summary || { docs: '12 documentos', cats: '3 categorías' }, resultLabel: 'Ver ' + ((this.state.summary || {}).docs || '12 documentos'), onSummary: s => this.setState({ summary: s })
     };
   }
 }

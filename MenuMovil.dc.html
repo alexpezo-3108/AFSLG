@@ -43,8 +43,8 @@
       <dc-import name="Button" variant="primario" label="Contacto" href="Contacto.dc.html" size="lg" full-width="true" style="width:100%;" hint-size="100%,48px"></dc-import>
     </div>
     <div style="margin-top:20px; display:flex; justify-content:space-evenly; gap:16px; flex-wrap:wrap;">
-      <a href="Contacto.dc.html" style="display:flex; align-items:center; gap:8px; min-height:44px; font-weight:500; font-size:15px; color:#FFFFFF; text-decoration:none;" style-hover="text-decoration:underline;" style-focus="outline:3px solid #ECC725; outline-offset:2px;"><i class="ph ph-envelope-simple" aria-hidden="true" style="font-size:18px;"></i>Mesa de partes virtual</a>
-      <a href="Convocatorias.dc.html" style="display:flex; align-items:center; gap:8px; min-height:44px; font-weight:500; font-size:15px; color:#FFFFFF; text-decoration:none;" style-hover="text-decoration:underline;" style-focus="outline:3px solid #ECC725; outline-offset:2px;"><i class="ph ph-handshake" aria-hidden="true" style="font-size:19px;"></i>Proveedores</a>
+      <a href="Contacto.dc.html#mesa-de-partes" style="display:flex; align-items:center; gap:8px; min-height:44px; font-weight:500; font-size:15px; color:#FFFFFF; text-decoration:none;" style-hover="text-decoration:underline;" style-focus="outline:3px solid #ECC725; outline-offset:2px;"><i class="ph ph-envelope-simple" aria-hidden="true" style="font-size:18px;"></i>Mesa de partes virtual</a>
+      <a href="https://proveedores.afslg.org/" target="_blank" rel="noopener" style="display:flex; align-items:center; gap:8px; min-height:44px; font-weight:500; font-size:15px; color:#FFFFFF; text-decoration:none;" style-hover="text-decoration:underline;" style-focus="outline:3px solid #ECC725; outline-offset:2px;"><i class="ph ph-handshake" aria-hidden="true" style="font-size:19px;"></i>Proveedores</a>
     </div>
     <a href="Buzon.dc.html" style="align-self:center; display:flex; align-items:center; min-height:44px; font-weight:500; font-size:15px; color:#FFFFFF; text-decoration:underline; text-underline-offset:3px;" style-hover="color:#AACC4A;" style-focus="outline:3px solid #ECC725; outline-offset:2px;">Buzón de quejas y sugerencias</a>
     <div style="margin-top:12px; display:flex; justify-content:center; gap:12px;">
@@ -77,14 +77,14 @@ class Component extends DCLogic {
   }
   close() { this.props.onClose && this.props.onClose(); }
   renderVals() {
-    const n = this.props.openCalls ?? 2;
+    const n = this.props.openCalls ?? (window.afslgConv ? (window.afslgConv.get() === 'abierta' ? 1 : 0) : 1);
     return {
       onClose: () => this.close(),
       onSearch: e => e.preventDefault(),
       hasOpen: n > 0, openLabel: n + (n == 1 ? ' abierta' : ' abiertas'),
       docsOpen: this.state.docs, caret: this.state.docs ? 'up' : 'down', docsColor: this.state.docs ? '#AACC4A' : '#FFFFFF',
       toggleDocs: () => this.setState(s => ({ docs: !s.docs })),
-      docs: [['Reglamentos y políticas', 'reglamentos'], ['Marco normativo', 'marco'], ['Actas', 'actas'], ['Auditorías', 'auditorias']].map(([l, k]) => ({ label: l, href: 'Documentos.dc.html' + (k ? '?tipo=' + k : '') })),
+      docs: [['Reglamentos y políticas', 'reglamentos'], ['Marco normativo', 'marco'], ['Organigrama', 'organigrama']].map(([l, k]) => ({ label: l, href: 'Documentos.dc.html' + (k ? '?tipo=' + k : '') })),
       socials: [
         { label: 'Facebook', href: 'https://www.facebook.com/p/Fondo-Social-La-Granja-61586837956879/', icon: 'assets/icono-facebook.svg' },
         { label: 'Instagram', href: 'https://www.instagram.com/fs.lagranja/', icon: 'assets/icono-instagram.svg' },

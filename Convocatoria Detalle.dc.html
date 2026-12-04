@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html,body{background:#FDFCF8;margin:0}</style>
+<script type="speculationrules">{"prerender":[{"source":"document","where":{"and":[{"href_matches":"/*.dc.html"},{"not":{"href_matches":["/Home.dc.html","/index.html"]}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}],"prefetch":[{"source":"document","where":{"href_matches":"/*.dc.html"},"eagerness":"moderate"}]}</script>
 <title>Convocatoria · Fondo Social La Granja</title>
 <meta name="description" content="Detalle de la convocatoria.">
 <meta name="theme-color" content="#17331F">
@@ -14,25 +16,25 @@
 <body>
 <x-dc>
 <helmet>
-<script src="./site.js?v=14"></script>
+<script src="./site.js?v=15"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <style>html{scrollbar-gutter:stable} html.lenis,html.lenis body{height:auto} .lenis.lenis-smooth{scroll-behavior:auto !important} body{margin:0;background:#E2E2E2;overflow-x:clip} a{color:#32502A} a:hover{color:#17331F}</style>
 </helmet>
 <div style="display:flex; justify-content:center; width:100%;">
   <main style="width:{{ frameW }}; flex:none; zoom:{{ scale }}; background:#FDFCF8;">
-    <dc-import name="EncabezadoInterno" device="{{ device }}" variant="detalle" active="Convocatorias" show-filters="false" breadcrumb="{{ breadcrumb }}" title="Comparativo de precios – 3.ª convocatoria – Creación de cobertura metálica sobre losa deportiva de la I.E. El Sauce" status="finalizada" date="24 set 2026" subtitle="Proceso de selección para la creación de la cobertura metálica sobre la losa deportiva de la I.E. del centro poblado El Sauce, en Querocoto." hint-size="100%,600px"></dc-import>
-    <dc-import name="ConvocatoriaContenido" device="{{ device }}" hint-size="100%,1000px"></dc-import>
-    <dc-import name="OtrasConvocatorias" device="{{ device }}" hint-size="100%,990px"></dc-import>
+    <dc-import name="EncabezadoInterno" device="{{ device }}" variant="detalle" active="Convocatorias" show-filters="false" breadcrumb="{{ breadcrumb }}" title="Comparativo de precios – 3.ª convocatoria – Creación de cobertura metálica sobre losa deportiva de la I.E. El Sauce" status="{{ convStatus }}" date="24 set 2026" subtitle="Proceso de selección para la creación de la cobertura metálica sobre la losa deportiva de la I.E. del centro poblado El Sauce, en Querocoto." hint-size="100%,600px"></dc-import>
+    <dc-import name="ConvocatoriaContenido" device="{{ device }}" poster="assets/convocatorias/flyer-el-sauce.webp" poster-alt="Afiche de la convocatoria: cobertura metálica sobre losa deportiva de la I.E. El Sauce" hint-size="100%,1000px"></dc-import>
     <dc-import name="CtaCierre" device="{{ device }}" image="assets/fotos/convocatorias-cta.webp" image-alt="Equipo del Fondo Social La Granja con la comunidad" hint-size="100%,574px"></dc-import>
     <dc-import name="Footer" device="{{ device }}" hint-size="100%,804px"></dc-import>
   </main>
   <dc-import name="CookieBanner" style="position:absolute; width:0; height:0;" hint-size="0px,0px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:null,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
   state = { vw: window.innerWidth };
   componentDidMount() {
+    this._cv = () => this.forceUpdate(); window.addEventListener('afslg-conv', this._cv);
     this.onR = () => this.setState({ vw: window.innerWidth }); window.addEventListener('resize', this.onR);
     this.initLenis();
   }
@@ -43,12 +45,12 @@ class Component extends DCLogic {
     const loop = t => { this.lenis && this.lenis.raf(t); this.raf = requestAnimationFrame(loop); };
     this.raf = requestAnimationFrame(loop);
   }
-  componentWillUnmount() { window.removeEventListener('resize', this.onR); clearTimeout(this.t); cancelAnimationFrame(this.raf); this.lenis && this.lenis.destroy(); window.__lenis = null; }
+  componentWillUnmount() { window.removeEventListener('afslg-conv', this._cv); window.removeEventListener('resize', this.onR); clearTimeout(this.t); cancelAnimationFrame(this.raf); this.lenis && this.lenis.destroy(); window.__lenis = null; }
   renderVals() {
     const device = this.props.device ?? 'auto';
     const F = { mobile: 390, laptop: 1440, desktop: 1920 }[device];
     return {
-      device, frameW: F ? F + 'px' : '100%', scale: F ? Math.min(1, this.state.vw / F) : 1,
+      device, convStatus: (window.afslgConv ? window.afslgConv.get() : 'abierta'), frameW: F ? F + 'px' : '100%', scale: F ? Math.min(1, this.state.vw / F) : 1,
       breadcrumb: [{ label: 'Convocatorias', href: 'Convocatorias.dc.html' }, { label: 'Comparativo de precios – 3.ª convocatoria' }]
     };
   }

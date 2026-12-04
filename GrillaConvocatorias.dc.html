@@ -39,11 +39,12 @@
   </div>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;perPage&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:6,&quot;min&quot;:1,&quot;tsType&quot;:&quot;number&quot;},&quot;filter&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{status,year,query}&quot;},&quot;items&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{status,title,date,year,image?,cover?,kind?,number?,href}[]&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:null,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;perPage&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:6,&quot;min&quot;:1,&quot;tsType&quot;:&quot;number&quot;},&quot;filter&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{status,year,query}&quot;},&quot;items&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{status,title,date,year,image?,cover?,kind?,number?,href}[]&quot;}}">
 class Component extends DCLogic {
   state = { auto: 'laptop', page: 1, key: '' };
   rootRef = React.createRef();
   componentDidMount() {
+    this._cv = () => this.forceUpdate(); window.addEventListener('afslg-conv', this._cv);
     const el = this.rootRef.current;
     if (!window.ResizeObserver) return;
     if (!this._iv) this._iv = setInterval(() => { const n = this.rootRef.current; if (n && n !== this._obsEl) this.componentDidMount(); else if (n && this._measure) this._measure(n.offsetWidth); }, 400);
@@ -61,7 +62,7 @@ class Component extends DCLogic {
     this._measure(el.offsetWidth);
     if (!this._onWin) { this._onWin = () => { const n = this.rootRef.current; if (n && this._measure) this._measure(n.offsetWidth); }; window.addEventListener('resize', this._onWin); }
   }
-  componentWillUnmount() { clearInterval(this._iv); this._onWin && window.removeEventListener('resize', this._onWin); this.ro && this.ro.disconnect(); }
+  componentWillUnmount() { window.removeEventListener('afslg-conv', this._cv); clearInterval(this._iv); this._onWin && window.removeEventListener('resize', this._onWin); this.ro && this.ro.disconnect(); }
   renderVals() {
     const p = this.props;
     const isAuto = !p.device || p.device === 'auto';
@@ -69,18 +70,7 @@ class Component extends DCLogic {
     const m = dev === 'mobile';
     const cols = isAuto ? (this.state.cols ?? 3) : (m ? 1 : 3);
     const all = p.items ?? [
-      { status: 'abierta', title: 'Licitación pública N.° 013-2026 – Mejoramiento del camino vecinal La Granja – Checos', date: '18 oct 2026', year: '2026' },
-      { status: 'abierta', title: 'Comparativo de precios N.° 004-2026 – Materiales para invernaderos comunales', date: '15 oct 2026', year: '2026' },
-      { status: 'en-evaluacion', title: 'Licitación pública N.° 012-2026 – Tuberías PVC-U para 29 canales de regadío', date: '18 ago 2026', year: '2026' },
-      { status: 'finalizada', title: 'Comparativo de precios – Tercera convocatoria: Creación de cobertura metálica sobre losa deportiva de la I.E. N.° 10851', date: '24 set 2026', year: '2026' },
-      { status: 'finalizada', title: 'Licitación pública N.° 010-2026 – 2.ª convocatoria – Expediente técnico I.E. N.° 10851', date: '24 jul 2026', year: '2026', cover: true, kind: 'Licitación pública', number: 'N.° 010-2026' },
-      { status: 'finalizada', title: 'Licitación pública N.° 009-2026 – 3.ª convocatoria – Salón multiuso comunidad Checos', date: '24 jul 2026', year: '2026' },
-      { status: 'finalizada', title: 'Licitación pública N.° 008-2026 – Equipamiento de cocinas comunales', date: '02 jul 2026', year: '2026' },
-      { status: 'finalizada', title: 'Comparativo de precios N.° 003-2026 – Semillas certificadas para campaña agrícola', date: '18 jun 2026', year: '2026' },
-      { status: 'finalizada', title: 'Licitación pública N.° 007-2026 – Mejoramiento de reservorio en Pampa Grande', date: '30 may 2026', year: '2026' },
-      { status: 'finalizada', title: 'Licitación pública N.° 015-2025 – Aulas prefabricadas I.E. de La Pampa', date: '12 dic 2025', year: '2025' },
-      { status: 'finalizada', title: 'Comparativo de precios N.° 009-2025 – Kits escolares 2026', date: '20 nov 2025', year: '2025' },
-      { status: 'finalizada', title: 'Licitación pública N.° 011-2024 – Sistema de agua potable Checos Alto', date: '05 oct 2024', year: '2024' }
+      { status: (window.afslgConv ? window.afslgConv.get() : 'abierta'), title: 'Comparativo de precios – 3.ª convocatoria – Creación de cobertura metálica sobre losa deportiva de la I.E. El Sauce', date: '24 set 2026', year: '2026' }
     ];
     const f = p.filter || {};
     const map = { 'Abiertas': 'abierta', 'En evaluación': 'en-evaluacion', 'Finalizadas': 'finalizada' };

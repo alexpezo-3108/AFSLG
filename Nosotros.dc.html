@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html,body{background:#FDFCF8;margin:0}</style>
+<script type="speculationrules">{"prerender":[{"source":"document","where":{"and":[{"href_matches":"/*.dc.html"},{"not":{"href_matches":["/Home.dc.html","/index.html"]}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}],"prefetch":[{"source":"document","where":{"href_matches":"/*.dc.html"},"eagerness":"moderate"}]}</script>
 <title>Nosotros · Fondo Social La Granja</title>
 <meta name="description" content="Quiénes somos, misión, visión y organización de la AFSLG.">
 <meta name="theme-color" content="#17331F">
@@ -14,13 +16,13 @@
 <body>
 <x-dc>
 <helmet>
-<script src="./site.js?v=14"></script>
+<script src="./site.js?v=15"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <style>html{scrollbar-gutter:stable} html.lenis,html.lenis body{height:auto} .lenis.lenis-smooth{scroll-behavior:auto !important} body{margin:0;background:#E2E2E2;overflow-x:clip} a{color:#32502A} a:hover{color:#17331F}</style>
 </helmet>
 <div style="display:flex; justify-content:center; width:100%;">
   <main style="width:{{ frameW }}; flex:none; zoom:{{ scale }}; background:#FDFCF8;">
-    <dc-import name="EncabezadoInterno" device="{{ device }}" active="Nosotros" show-filters="false" breadcrumb="{{ breadcrumb }}" title="¿Quiénes " title-highlight="somos" title-end="?" subtitle="Conoce quiénes somos, qué hacemos y cómo nos organizamos." hint-size="100%,480px"></dc-import>
+    <dc-import name="EncabezadoInterno" device="{{ device }}" active="Nosotros" show-filters="false" breadcrumb="{{ breadcrumb }}" title="¿Quiénes " title-highlight="somos" title-end="?" subtitle="Conoce quiénes somos, qué hacemos y cómo nos organizamos." tight-bottom="{{ true }}" hint-size="100%,480px"></dc-import>
     <dc-import name="NosotrosIntro" device="{{ device }}" hint-size="100%,1400px"></dc-import>
     <dc-import name="NosotrosCifras" device="{{ device }}" hint-size="100%,1100px"></dc-import>
     <dc-import name="MisionVision" device="{{ device }}" hint-size="100%,2200px"></dc-import>
@@ -32,7 +34,7 @@
   <dc-import name="CookieBanner" style="position:absolute; width:0; height:0;" hint-size="0px,0px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:null,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
   state = { vw: window.innerWidth };
   componentDidMount() {

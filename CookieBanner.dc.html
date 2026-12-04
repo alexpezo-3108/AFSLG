@@ -34,7 +34,7 @@ class Component extends DCLogic {
   renderVals() {
     const m = this.state.vw < 768;
     return {
-      visible: !this.state.done, inset: m ? 12 : 24, left: m ? '12px' : 'auto', w: m ? 'auto' : '400px', dir: m ? 'column' : 'row', btnFlex: m ? '0 0 auto' : '1 1 0',
+      visible: false && !this.state.done, // oculto por ahora inset: m ? 12 : 24, left: m ? '12px' : 'auto', w: m ? 'auto' : '400px', dir: m ? 'column' : 'row', btnFlex: m ? '0 0 auto' : '1 1 0',
       acceptAll: () => this.save('todas'), acceptNeeded: () => this.save('necesarias')
     };
   }

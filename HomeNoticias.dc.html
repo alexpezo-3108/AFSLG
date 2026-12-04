@@ -25,11 +25,11 @@
     </header>
     <div style="display:grid; grid-template-columns:{{ cols }}; gap:16px; align-items:stretch;">
       <dc-import name="TarjetaNoticia" format="destacada" size="{{ cardSize }}" type="{{ featured.type }}" title="{{ featured.title }}" excerpt="{{ featured.excerpt }}" date="{{ featured.date }}" image="{{ featured.image }}" image-alt="{{ featured.imageAlt }}" href="{{ featured.href }}" hint-size="100%,700px"></dc-import>
-      <div style="display:grid; grid-template-rows:{{ rows }}; gap:16px;">
+      <sc-if value="{{ hasRest }}" hint-placeholder-val="{{ false }}"><div style="display:grid; grid-template-rows:{{ rows }}; gap:16px;">
         <sc-for list="{{ rest }}" as="n" hint-placeholder-count="4">
           <dc-import name="TarjetaNoticia" format="compacta" size="{{ cardSize }}" type="{{ n.type }}" title="{{ n.title }}" date="{{ n.date }}" image="{{ n.image }}" image-alt="{{ n.imageAlt }}" href="{{ n.href }}" hint-size="100%,164px"></dc-import>
         </sc-for>
-      </div>
+      </div></sc-if>
     </div>
     <sc-if value="{{ linkBottom }}" hint-placeholder-val="{{ false }}">
       <div style="display:flex;"><dc-import name="Button" variant="link" label="{{ linkLabel }}" href="{{ linkHref }}" hint-size="210px,44px"></dc-import></div>
@@ -37,7 +37,7 @@
   </div>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Variante&quot;},&quot;titleStart&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Lo último del&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;titleHighlight&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Fondo Social&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;subtitle&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Noticias y comunicados oficiales de la AFSLG en nuestra zona de influencia.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;linkLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Ver todas las noticias&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;linkHref&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;news&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{type,title,excerpt?,date,image?,imageAlt?,href}[]&quot;,&quot;section&quot;:&quot;Noticias&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:null,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Variante&quot;},&quot;titleStart&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Lo último del&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;titleHighlight&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Fondo Social&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;subtitle&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Noticias y comunicados oficiales de la AFSLG en nuestra zona de influencia.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;linkLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Ver todas las noticias&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;linkHref&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;news&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{type,title,excerpt?,date,image?,imageAlt?,href}[]&quot;,&quot;section&quot;:&quot;Noticias&quot;}}">
 class Component extends DCLogic {
   state = { auto: 'laptop' };
   rootRef = React.createRef();
@@ -67,10 +67,7 @@ class Component extends DCLogic {
     const stack = m || ((!p.device || p.device === 'auto') && this.state.stack);
     const news = p.news ?? [
       { image: 'assets/fotos/home-noticia-destacada.webp', imageAlt: 'Entrega de mochilas y útiles escolares a estudiantes de la I.E. Ciro Guevara Pérez', type: 'Noticia', title: 'Entregamos kits escolares a estudiantes de nuestra zona de influencia', excerpt: 'Más de 600 estudiantes de los centros poblados recibieron útiles para iniciar el año escolar con todo lo necesario.', date: '24 oct 2026', href: 'Noticia%20Detalle.dc.html' },
-      { type: 'Noticia', title: 'Capacitamos a productores de Checos en manejo de pastos y sanidad animal', date: '20 oct 2026', href: 'Noticia%20Detalle.dc.html' },
-      { type: 'Comunicado', title: 'Resultados de la licitación pública N° 009-2026 – Salón multiuso de Checos', date: '17 oct 2026', href: 'Comunicado%20Detalle.dc.html' },
-      { type: 'Noticia', title: 'Avanza la instalación de aulas prefabricadas en la I.E. de La Pampa', date: '12 oct 2026', href: 'Noticia%20Detalle.dc.html' },
-      { type: 'Comunicado', title: 'Cambio de fecha de la asamblea informativa de octubre', date: '08 oct 2026', href: 'Comunicado%20Detalle.dc.html' }
+      { type: 'Comunicado', title: 'Comunicado del Consejo Directivo de la Asociación Fondo Social La Granja', date: '30 may 2025', href: 'Comunicado%20Detalle.dc.html' },
     ];
     const norm = n => ({ image: '', imageAlt: '', excerpt: '', ...n, href: (!n.href || n.href === '#') ? (n.type === 'Comunicado' ? 'Comunicado%20Detalle.dc.html' : 'Noticia%20Detalle.dc.html') : n.href });
     const rest = news.slice(1).map(norm);
@@ -79,7 +76,7 @@ class Component extends DCLogic {
       mx: { mobile: 20, laptop: 56, desktop: 160 }[dev],
       padT: m ? 88 : 128, padB: m ? 96 : 136, headGap: m ? 32 : 56, subGap: m ? 12 : 14,
       h2: m ? 28 : (dev === 'desktop' ? 52 : 44),
-      cols: stack ? '1fr' : 'minmax(0, 1.07fr) minmax(0, 1fr)',
+      cols: (stack || !rest.length) ? '1fr' : 'minmax(0, 1.07fr) minmax(0, 1fr)', hasRest: rest.length > 0,
       rows: stack ? 'auto' : 'repeat(' + rest.length + ', minmax(0, 1fr))',
       cardSize: m ? 'sm' : 'md',
       linkTop: !m, linkBottom: m,

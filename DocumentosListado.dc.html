@@ -61,7 +61,7 @@
   </div>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;filter&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{status,year,query}&quot;},&quot;groups&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;({title,docs:{title,fileSize,href,badge?}[]}|{title,years:true})[]&quot;},&quot;actas&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{year,docs:{title,fileSize,href}[]}[]&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:null,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;filter&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{status,year,query}&quot;},&quot;groups&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;({title,docs:{title,fileSize,href,badge?}[]}|{title,years:true})[]&quot;},&quot;actas&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{year,docs:{title,fileSize,href}[]}[]&quot;}}">
 class Component extends DCLogic {
   state = { auto: 'laptop', open: { '2025': true } };
   rootRef = React.createRef();
@@ -87,30 +87,38 @@ class Component extends DCLogic {
     const m = dev === 'mobile', d = dev === 'desktop';
     const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'setiembre', 'octubre', 'noviembre', 'diciembre'];
     const counts = { 2025: 3, 2024: 4, 2023: 4, 2022: 3, 2021: 3, 2020: 2, 2019: 2, 2018: 2, 2017: 1 };
-    const actas = p.actas ?? Object.keys(counts).sort((a, b) => b - a).map(y => ({
+    const actas = p.actas ?? [] ?? Object.keys(counts).sort((a, b) => b - a).map(y => ({
       year: y,
       docs: y === '2025'
         ? [['06', 2, '320 KB'], ['07', 1, '290 KB'], ['10', 0, '310 KB']].map(([dd, mm, s]) => ({ title: 'Acta del Consejo Directivo – ' + dd + ' de ' + MES[mm] + ' de ' + y, fileSize: s }))
         : Array.from({ length: counts[y] }, (_, i) => { const mm = 11 - i * 3; return { title: 'Acta del Consejo Directivo – ' + String(12 + i).padStart(2, '0') + ' de ' + MES[mm] + ' de ' + y, fileSize: (280 + i * 20) + ' KB' }; })
     }));
+    // Categorías sin documentos se ocultan solas (Actas, Auditorías, Memorias): basta con agregar sus docs aquí.
     const lists = p.groups ?? [
       { title: 'Reglamentos y políticas', docs: [
-        { title: 'Reglamento de Contrataciones 2023', fileSize: '1,8 MB', badge: 'Vigente' },
-        { title: 'Funciones y responsabilidades del comité en los procesos de selección', fileSize: '640 KB' },
-        { title: 'Logística y contrataciones', fileSize: '520 KB' },
-        { title: 'Política antisoborno', fileSize: '410 KB' },
-        { title: 'Política de sanciones a proveedores', fileSize: '380 KB' },
-        { title: 'Política de seguridad y salud en el trabajo', fileSize: '1,1 MB' }] },
-      { title: 'Marco normativo', docs: [{ title: 'Marco normativo del Fondo (D.L. N.° 996 y reglamentos)', fileSize: '2,4 MB' }] },
+        { title: "Manual de Organización y Funciones (MOF)", fileSize: '1,4 MB', href: 'assets/documentos/Manual-de-Organizacion-y-Funciones-MOF.pdf' },
+        { year: '2026', title: "Reglamento Interno de Trabajo 2026", fileSize: '1,5 MB', href: 'assets/documentos/Reglamento-Interno-de-Trabajo-2026.pdf' },
+        { year: '2026', title: "Reglamento Interno de Seguridad y Salud en el Trabajo (RISST) 2026", fileSize: '1,0 MB', href: 'assets/documentos/Reglamento-Interno-de-Seguridad-y-Salud-en-el-Trabajo-RISST-2026.pdf' },
+        { title: "Política del Sistema Integrado de Gestión", fileSize: '248 KB', href: 'assets/documentos/Politica-del-Sistema-Integrado-de-Gestion.pdf' },
+        { title: "Política de Alcohol y Drogas", fileSize: '191 KB', href: 'assets/documentos/Politica-de-Alcohol-y-Drogas.pdf' },
+        { title: "Política de Desconexión Digital", fileSize: '371 KB', href: 'assets/documentos/Politica-de-Desconexion-Digital.pdf' },
+        { title: "Procedimiento de Prevención y Sanción del Hostigamiento Sexual", fileSize: '301 KB', href: 'assets/documentos/Procedimiento-de-Prevencion-y-Sancion-del-Hostigamiento-Sexual.pdf' }] },
+      { title: 'Marco normativo', docs: [
+        { year: '2008', title: "D.L. N.º 996 – Aprueba el uso de fondos de PROINVERSIÓN (2008)", fileSize: '52 KB', href: 'assets/documentos/DL-996-2008-Uso-de-fondos-de-PROINVERSION.pdf' },
+        { year: '2009', title: "D.U. N.º 047-2009 – Obligación de constituir el Fondo Social (fe de erratas)", fileSize: '64 KB', href: 'assets/documentos/DU-047-2009-Obligacion-de-constituir-Fondo-Social.pdf' },
+        { year: '2010', title: "D.S. N.º 123-2010-EF – Reglamento (2010)", fileSize: '81 KB', href: 'assets/documentos/DS-123-2010-EF-Reglamento.pdf' },
+        { year: '2016', title: "D.S. N.º 238-2016-EF – Modifica el Reglamento (2016)", fileSize: '668 KB', href: 'assets/documentos/DS-238-2016-EF-Modifica-el-Reglamento.pdf' }] },
+      { title: 'Organigrama', docs: [{ title: "Organigrama institucional AFSLG", fileSize: '108 KB', href: 'assets/documentos/Organigrama-AFSLG.pdf' }] },
       { title: 'Actas del Consejo Directivo', years: true },
-      { title: 'Auditorías', docs: [{ title: 'Auditoría 2017', fileSize: '1,6 MB' }, { title: 'Auditoría 2016', fileSize: '1,4 MB' }] }
+      { title: 'Auditorías', docs: [] },
+      { title: 'Memorias de gestión', docs: [] }
     ];
     const plural = (n, s, pl) => n + ' ' + (n === 1 ? s : pl);
-    const fix = arr => arr.map((x, i, a) => ({ href: 'Comunicado Detalle.dc.html', badge: '', ...x, last: i === a.length - 1 }));
+    const fix = arr => arr.map((x, i, a) => ({ href: '#', badge: '', ...x, last: i === a.length - 1 }));
     const f = p.filter || {};
     const q = (f.query || '').trim().toLowerCase();
     const yr = f.year && f.year !== 'todos' ? f.year : '';
-    const match = x => (!q || x.title.toLowerCase().includes(q)) && (!yr || x.title.includes(yr));
+    const match = x => (!q || x.title.toLowerCase().includes(q)) && (!yr || x.year === yr);
     const typeOk = g => !f.status || f.status === 'Todos' || f.status === g.title;
     const filtering = !!(q || yr);
     const actasF = actas.filter(y => !yr || y.year === yr).map(y => ({ ...y, docs: y.docs.filter(x => !q || x.title.toLowerCase().includes(q)) })).filter(y => y.docs.length);
@@ -132,8 +140,10 @@ class Component extends DCLogic {
       }) };
     });
     const nDocs = groups.reduce((s, g) => s + (g.isYears ? g.years.reduce((a, y) => a + (y.docs.length || 0), 0) : g.docs.length), 0);
-    this._sum = groups.length + '|' + nDocs;
-    this._sumObj = { docs: nDocs + (nDocs === 1 ? ' documento' : ' documentos'), cats: groups.length + (groups.length === 1 ? ' categoría' : ' categorías') };
+    const allYears = [...new Set(lists.flatMap(g => g.years ? actas.map(y => y.year) : g.docs.map(x => x.year)).filter(Boolean))].sort((a, b) => b - a);
+    const allTipos = ['Todos'].concat(lists.filter(g => g.years ? actas.length : g.docs.length).map(g => g.title));
+    this._sum = groups.length + '|' + nDocs + '|' + allYears.join() + '|' + allTipos.join();
+    this._sumObj = { years: allYears, tipos: allTipos, docs: nDocs + (nDocs === 1 ? ' documento' : ' documentos'), cats: groups.length + (groups.length === 1 ? ' categoría' : ' categorías') };
     return {
       rootRef: this.rootRef, groups, isEmpty: groups.length === 0,
       maxW: 'none', mx: m ? 20 : (d ? 160 : 56), padT: m ? 32 : 40, padB: m ? 72 : 120,

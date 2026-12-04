@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html,body{background:#FDFCF8;margin:0}</style>
+<script type="speculationrules">{"prerender":[{"source":"document","where":{"and":[{"href_matches":"/*.dc.html"},{"not":{"href_matches":["/Home.dc.html","/index.html"]}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}],"prefetch":[{"source":"document","where":{"href_matches":"/*.dc.html"},"eagerness":"moderate"}]}</script>
 <title>Página no encontrada · Fondo Social La Granja</title>
 <meta name="description" content="La página que buscas no existe.">
 <meta name="theme-color" content="#17331F">
@@ -15,7 +17,7 @@
 <body>
 <x-dc>
 <helmet>
-<script src="./site.js?v=14"></script>
+<script src="./site.js?v=15"></script>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <style>html{scrollbar-gutter:stable} body{margin:0;background:#E2E2E2;overflow-x:clip} a{color:#FFFFFF} a:hover{color:#ECC725}</style>
@@ -28,7 +30,7 @@
     <img src="assets/hojas-superior.png" alt="" aria-hidden="true" style="position:absolute; top:{{ leafTopY }}px; right:0; width:{{ leafTopW }}px; height:auto; pointer-events:none;">
     <img src="assets/hojas-inferior.png" alt="" aria-hidden="true" style="position:absolute; left:0; bottom:{{ leafBotY }}px; width:{{ leafBotW }}px; height:auto; pointer-events:none;">
     <div style="position:relative; z-index:3;">
-      <dc-import name="Navbar" device="{{ navDevice }}" surface="imagen" layout="dividido" logo="blanco" open-calls="2" hint-size="100%,120px"></dc-import>
+      <dc-import name="Navbar" device="{{ navDevice }}" surface="imagen" layout="dividido" logo="blanco" hint-size="100%,120px"></dc-import>
     </div>
     <section aria-labelledby="t404" style="position:relative; z-index:1; flex:1; box-sizing:border-box; padding:{{ padT }}px {{ mx }}px {{ padB }}px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
       <h1 id="t404" style="margin:0; display:flex; flex-direction:column; align-items:center; gap:{{ hGap }}px; font-family:Poppins, sans-serif; font-weight:700; color:#FFFFFF; letter-spacing:-0.02em;">
