@@ -27,7 +27,7 @@
  var NAVBC = window.BroadcastChannel ? new BroadcastChannel('afslg-nav') : null, NAVREADY = {}; var SPEC = !!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')); if (document.prerendering) { root.classList.add('afslg-pre'); document.addEventListener('prerenderingchange', function () { root.classList.remove('afslg-pre'); }, { once: true }); }
   var css = document.createElement('style');
   css.textContent =
-    'html.afslg-pre *{animation-play-state:paused!important}@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}' +
+    'html.afslg-pre *{animation-play-state:paused!important}@view-transition{navigation:auto}' + (RM ? '' : '@keyframes afVtOut{to{opacity:0;transform:translateY(-18px);filter:blur(4px)}}@keyframes afVtIn{from{opacity:0;transform:translateY(28px);filter:blur(4px)}}::view-transition-old(root){animation:afVtOut .35s cubic-bezier(.4,0,1,1) both}::view-transition-new(root){animation:afVtIn .6s cubic-bezier(.22,1,.36,1) .12s both}::view-transition-group(root){background:#FDFCF8}') +
     'html.afslg-busy.afslg-mouse,html.afslg-busy.afslg-mouse *{cursor:none!important;}' +
     '#afslg-cur{position:fixed;z-index:99999;width:24px;height:24px;margin:-12px 0 0 -12px;pointer-events:none;display:none;}' +
     '#afslg-cur.on{display:block;}' +
@@ -192,6 +192,14 @@
   new MutationObserver(function () { clearTimeout(arrows._t); arrows._t = setTimeout(arrows, 120); }).observe(root, { childList: true, subtree: true });
   setTimeout(arrows, 300);
 
+
+  // ---- Cortina de transición entre internas ----
+  var CUR = null;
+  function curtainEl() { if (CUR) return CUR; CUR = document.createElement('div'); CUR.setAttribute('aria-hidden', 'true'); CUR.style.cssText = 'position:fixed;inset:0;z-index:99990;pointer-events:none;background:linear-gradient(150deg,#2C4A2B 0%,#1E3B25 55%,#17331F 100%);display:flex;align-items:center;justify-content:center;transform:translateY(100%);'; CUR.innerHTML = '<img src="assets/isotipo-orquidea.png" alt="" style="width:64px;height:auto;opacity:0;filter:brightness(0) invert(1);">'; (document.body || document.documentElement).appendChild(CUR); return CUR; }
+  window.afslgCurtainIn = function (cb) { if (RM) return cb(); var c = curtainEl(), img = c.firstChild; c.style.pointerEvents = 'auto'; try { sessionStorage.setItem('afslg-curtain', '1'); } catch (e) {} var a = c.animate([{ transform: 'translateY(100%)', borderRadius: '50% 50% 0 0 / 12% 12% 0 0' }, { transform: 'translateY(0)', borderRadius: '0' }], { duration: 520, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' }); img.animate([{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 300, delay: 260, fill: 'forwards' }); a.onfinish = cb; };
+  function curtainOut() { var on = false; try { on = sessionStorage.getItem('afslg-curtain') === '1'; sessionStorage.removeItem('afslg-curtain'); } catch (e) {} if (!on || RM) return; var c = curtainEl(), img = c.firstChild; c.style.transform = 'translateY(0)'; img.style.opacity = '1'; var run = function () { img.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }); var a = c.animate([{ transform: 'translateY(0)', borderRadius: '0' }, { transform: 'translateY(-100%)', borderRadius: '0 0 50% 50% / 0 0 12% 12%' }], { duration: 620, delay: 120, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' }); a.onfinish = function () { c.style.pointerEvents = 'none'; }; }; if (document.prerendering) document.addEventListener('prerenderingchange', function () { setTimeout(run, 60); }, { once: true }); else addEventListener('afslg:ready', run, { once: true }); setTimeout(function () { if (!a2) run(); }, 2500); var a2 = false; addEventListener('afslg:ready', function () { a2 = true; }, { once: true }); }
+  try { sessionStorage.removeItem('afslg-curtain'); } catch (e) {}
+  addEventListener('pageshow', function (e) { if (e.persisted && CUR) { CUR.getAnimations().forEach(function (x) { x.cancel(); }); CUR.style.transform = 'translateY(100%)'; CUR.style.pointerEvents = 'none'; } });
   // ---- Internal navigation: spinner at cursor / tap point ----
   addEventListener('pointerdown', function (e) {
     if (e.pointerType !== 'touch') return;
