@@ -18,7 +18,7 @@
       <h2 id="rel-titulo" style="margin:0; font-family:Poppins, sans-serif; font-weight:700; font-size:{{ h2 }}px; line-height:1.15; letter-spacing:-0.02em; color:#17331F;">{{ titleStart }} <span style="color:#758434;">{{ titleHighlight }}</span></h2>
       <dc-import name="Button" variant="link" label="{{ linkLabel }}" href="{{ linkHref }}" hint-size="230px,44px"></dc-import>
     </header>
-    <ul data-lenis-prevent="true" style="list-style:none; margin:0 {{ bleed }}; padding:{{ listPad }}; display:{{ listDisplay }}; grid-template-columns:{{ cols }}; gap:{{ gridGap }}px; overflow-x:{{ ovx }}; scroll-snap-type:x mandatory; scroll-padding-left:{{ mx }}px; scrollbar-width:none;">
+    <ul data-lenis-prevent-touch="true" style="list-style:none; margin:0 {{ bleed }}; padding:{{ listPad }}; display:{{ listDisplay }}; grid-template-columns:{{ cols }}; gap:{{ gridGap }}px; overflow-x:{{ ovx }}; scroll-snap-type:x mandatory; scroll-padding-left:{{ mx }}px; scrollbar-width:none;">
       <sc-for list="{{ items }}" as="n" hint-placeholder-count="3">
         <li style="display:flex; flex:none; width:{{ itemW }}; scroll-snap-align:start;">
             <article style="width:100%; display:flex; flex-direction:column; border-radius:20px; overflow:hidden; background:#FFFFFF; box-shadow:0 1px 2px rgba(17,38,23,0.04);">
@@ -75,9 +75,9 @@ class Component extends DCLogic {
     const cols = isAuto ? (this.state.cols ?? 3) : 3;
     const C = 'Comunicado';
     const all = (p.items ?? [
-      { type: 'Noticia', date: '20 oct 2026', title: 'Capacitamos a productores de Checos en manejo de pastos', excerpt: 'Más de 40 familias participaron en la jornada técnica realizada en el local comunal.' },
-      { type: C, date: '17 oct 2026', title: 'Resultados de la licitación pública N° 009-2026', excerpt: 'Publicamos el acta de otorgamiento de la buena pro y los pasos siguientes del proceso.' },
-      { type: 'Noticia', date: '12 oct 2026', title: 'Avanza la instalación de aulas prefabricadas en La Pampa', excerpt: 'La obra beneficiará a estudiantes de nivel inicial del centro poblado.' }
+      { type: 'Noticia', date: '24 oct 2026', title: 'Entregamos kits escolares a estudiantes de nuestra zona de influencia', excerpt: 'Los kits llegaron a las instituciones educativas de los centros poblados para el inicio del año escolar.', image: 'assets/fotos/home-noticia-destacada.webp', imageAlt: 'Entrega de útiles escolares a estudiantes', href: 'Noticia%20Detalle.dc.html' },
+      { type: 'Noticia', date: '18 oct 2026', title: 'Noticia 2', excerpt: 'Texto de ejemplo para la segunda noticia del Fondo Social La Granja.', href: 'Noticia%20Detalle.dc.html' },
+      { type: 'Noticia', date: '10 oct 2026', title: 'Noticia 3', excerpt: 'Texto de ejemplo para la tercera noticia del Fondo Social La Granja.', href: 'Noticia%20Detalle.dc.html' }
     ]).map(x => ({ image: '', imageAlt: '', ...x, href: (!x.href || x.href === '#') ? (x.type === C ? 'Comunicado%20Detalle.dc.html' : 'Noticia%20Detalle.dc.html') : x.href, hasImage: !!x.image, noImage: !x.image, badgeBg: x.type === C ? 'linear-gradient(135deg, #4C6E3B 0%, #32502A 55%, #22402A 100%)' : 'linear-gradient(135deg, #F4DC6A 0%, #ECC725 55%, #DDB71A 100%)', badgeFg: x.type === C ? '#FFFFFF' : '#17331F' }));
     const mx = { mobile: 20, laptop: 56, desktop: 160 }[dev];
     return {

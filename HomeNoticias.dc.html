@@ -68,6 +68,8 @@ class Component extends DCLogic {
     const news = p.news ?? [
       { image: 'assets/fotos/home-noticia-destacada.webp', imageAlt: 'Entrega de mochilas y útiles escolares a estudiantes de la I.E. Ciro Guevara Pérez', type: 'Noticia', title: 'Entregamos kits escolares a estudiantes de nuestra zona de influencia', excerpt: 'Más de 600 estudiantes de los centros poblados recibieron útiles para iniciar el año escolar con todo lo necesario.', date: '24 oct 2026', href: 'Noticia%20Detalle.dc.html' },
       { type: 'Comunicado', title: 'Comunicado del Consejo Directivo de la Asociación Fondo Social La Granja', date: '30 may 2025', href: 'Comunicado%20Detalle.dc.html' },
+      { type: 'Noticia', title: 'Noticia 2', date: '18 oct 2026', href: 'Noticia%20Detalle.dc.html' },
+      { type: 'Noticia', title: 'Noticia 3', date: '10 oct 2026', href: 'Noticia%20Detalle.dc.html' },
     ];
     const norm = n => ({ image: '', imageAlt: '', excerpt: '', ...n, href: (!n.href || n.href === '#') ? (n.type === 'Comunicado' ? 'Comunicado%20Detalle.dc.html' : 'Noticia%20Detalle.dc.html') : n.href });
     const rest = news.slice(1).map(norm);

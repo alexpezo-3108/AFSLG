@@ -70,14 +70,16 @@ class Component extends DCLogic {
     const m = dev === 'mobile';
     const cols = isAuto ? (this.state.cols ?? 3) : (m ? 1 : 3);
     const all = p.items ?? [
-      { status: (window.afslgConv ? window.afslgConv.get() : 'abierta'), title: 'Comparativo de precios – 3.ª convocatoria – Creación de cobertura metálica sobre losa deportiva de la I.E. El Sauce', date: '24 set 2026', year: '2026' }
+      { status: (window.afslgConv ? window.afslgConv.get() : 'abierta'), title: 'Comparativo de precios – 3.ª convocatoria – Creación de cobertura metálica sobre losa deportiva de la I.E. El Sauce', date: '24 set 2026', year: '2026', pin: true },
+      { status: 'en-evaluacion', title: 'Convocatoria 2', date: '10 set 2026', year: '2026' },
+      { status: 'finalizada', title: 'Convocatoria 3', date: '28 ago 2026', year: '2026' }
     ];
     const f = p.filter || {};
     const map = { 'Abiertas': 'abierta', 'En evaluación': 'en-evaluacion', 'Finalizadas': 'finalizada' };
     const q = (f.query || '').trim().toLowerCase();
     const order = { 'abierta': 0, 'en-evaluacion': 1, 'finalizada': 2 };
     const list = all.filter(x => (!map[f.status] || x.status === map[f.status]) && (!f.year || f.year === 'todos' || x.year === f.year) && (!q || x.title.toLowerCase().includes(q)) && (!f.kind || f.kind === 'Todos' || (x.kind || x.title).toLowerCase().includes(f.kind.toLowerCase())))
-      .sort((a, b) => order[a.status] - order[b.status]);
+      .sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || order[a.status] - order[b.status]);
     if (p.onTotal && this._tot !== list.length) { this._tot = list.length; const n = list.length; setTimeout(() => p.onTotal(n)); }
     const per = +(p.perPage ?? 6);
     const key = JSON.stringify(f);

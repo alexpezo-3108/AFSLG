@@ -16,7 +16,7 @@
 <body>
 <x-dc>
 <helmet>
-<script src="./site.js?v=16"></script>
+<script src="./site.js?v=17"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <style>html{scrollbar-gutter:stable} html.lenis,html.lenis body{height:auto} .lenis.lenis-smooth{scroll-behavior:auto !important} body{margin:0;background:#E2E2E2;overflow-x:clip} a{color:#32502A} a:hover{color:#17331F}</style>
 </helmet>
@@ -51,7 +51,7 @@ class Component extends DCLogic {
     const F = { mobile: 390, laptop: 1440, desktop: 1920 }[device];
     return {
       device, frameW: F ? F + 'px' : '100%', scale: F ? Math.min(1, this.state.vw / F) : 1,
-      breadcrumb: [{ label: 'Noticias' }], chips: ['Todas', 'Noticias', 'Comunicados'], onFilter: f => this.setState({ filter: f }), filter: this.state.filter || {}, years: ['2026', '2025', '2024', '2023'], onTotal: n => this.setState({ total: n }), resultLabel: 'Ver ' + (this.state.total ?? 2) + ((this.state.total ?? 2) === 1 ? ' noticia' : ' noticias'), filterLabel: this.state.vw < 768 ? 'Busca o filtra las noticias' : 'Filtra por tipo y año',
+      breadcrumb: [{ label: 'Noticias' }], chips: ['Todas', 'Noticias', 'Comunicados'], onFilter: f => this.setState({ filter: f }), filter: this.state.filter || {}, years: ['2026', '2025', '2024', '2023'], onTotal: n => this.setState({ total: n }), resultLabel: 'Ver ' + (this.state.total ?? 4) + ((this.state.total ?? 4) === 1 ? ' noticia' : ' noticias'), filterLabel: this.state.vw < 768 ? 'Busca o filtra las noticias' : 'Filtra por tipo y año',
       showFeatured: (() => { const f = this.state.filter || {}; return !((f.status && f.status !== 'Todas') || (f.year && f.year !== 'todos') || (f.query || '').trim()); })(),
       featured: { type: 'Noticia', date: '24 oct 2026', title: 'Entregamos kits escolares a estudiantes de nuestra zona de influencia', excerpt: 'Los kits llegaron a las instituciones educativas de los centros poblados para el inicio del año escolar.', imageAlt: 'Entrega de mochilas y útiles escolares a estudiantes de la I.E. Ciro Guevara Pérez' }
     };

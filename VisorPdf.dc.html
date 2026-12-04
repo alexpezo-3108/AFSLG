@@ -11,17 +11,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<script src="./pdf-modal.js"></script>
 <style>a:focus:not(:focus-visible){outline:none !important}</style>
 </helmet>
 <section ref="{{ rootRef }}" aria-label="Documento" style="position:relative; width:100%; background:#FDFCF8; isolation:isolate;">
   <dc-import name="Patron" tone="light" style="position:absolute; inset:0; z-index:-1;" hint-size="100%,100%"></dc-import>
   <div style="box-sizing:border-box; padding:0 {{ mx }}px {{ padB }}px; display:flex; flex-direction:column; gap:{{ gap }}px;">
-    <div style="position:relative; height:{{ viewerH }}; border-radius:{{ radius }}px; overflow:hidden; background:#525659;">
-      <iframe src="{{ viewSrc }}" title="{{ iframeTitle }}" loading="lazy" style="display:block; width:100%; height:100%; border:0;"></iframe>
-      <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
-        <a href="{{ src }}" target="_blank" rel="noopener" aria-label="Abrir el PDF en pantalla completa" style="position:absolute; right:12px; bottom:12px; display:flex; align-items:center; gap:8px; height:44px; padding:0 16px; border-radius:22px; background:#17331F; color:#FFFFFF; font-family:Montserrat, sans-serif; font-weight:700; font-size:12px; letter-spacing:0.04em; text-transform:uppercase; text-decoration:none; box-shadow:0 4px 14px rgba(0,0,0,0.25);" style-focus="outline:3px solid #ECC725; outline-offset:2px;"><i class="ph ph-arrows-out" aria-hidden="true" style="font-size:16px;"></i>Pantalla completa</a>
-      </sc-if>
-    </div>
+    <sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}"><div style="position:relative; height:{{ viewerH }}; border-radius:{{ radius }}px; overflow:hidden; background:#ECECEA; border:1px solid #E2E2DC; box-sizing:border-box;">
+      <div ref="{{ viewRef }}" role="region" aria-label="{{ iframeTitle }}" style="width:100%; height:100%;"></div>
+    </div></sc-if>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <button type="button" onClick="{{ openFull }}" aria-label="Ver documento: {{ title }}" style="position:relative; display:block; width:100%; padding:0; border:1px solid #E2E2DC; border-radius:16px; overflow:hidden; background:#ECECEA; cursor:pointer; text-align:left;">
+        <div style="position:relative; height:420px; overflow:hidden; padding:16px 16px 0; box-sizing:border-box;">
+          <div ref="{{ thumbRef }}" style="width:100%; min-height:300px; background:#FFFFFF; border-radius:4px; box-shadow:0 2px 10px rgba(17,38,23,0.15); overflow:hidden;"></div>
+          <span aria-hidden="true" style="position:absolute; left:0; right:0; bottom:0; height:140px; background:linear-gradient(to bottom, rgba(236,236,234,0) 0%, rgba(236,236,234,0.95) 70%);"></span>
+          <span style="position:absolute; left:16px; right:16px; bottom:16px; display:flex; align-items:center; justify-content:center; gap:10px; height:48px; border-radius:8px; background:linear-gradient(100deg, #32502A 0%, #17331F 100%); color:#FFFFFF; font-family:Montserrat, sans-serif; font-weight:700; font-size:13px; letter-spacing:0.02em; text-transform:uppercase;"><i class="ph ph-arrows-out" aria-hidden="true" style="font-size:18px;"></i>Ver documento</span>
+        </div>
+      </button>
+    </sc-if>
     <div style="display:flex; align-items:center; gap:16px; padding:{{ cardPad }}; border-radius:{{ cardR }}px; background:{{ cardBg }};">
       <span aria-hidden="true" style="flex:none; width:48px; height:48px; border-radius:10px; background:linear-gradient(160deg, #EE6A5F 0%, #D63A32 100%); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; color:#FFFFFF; box-shadow:0 2px 6px rgba(17,38,23,0.12);"><i class="ph-fill ph-file" style="font-size:18px;"></i><span style="font-family:Montserrat, sans-serif; font-weight:700; font-size:8px;">PDF</span></span>
       <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:4px;">
@@ -46,8 +53,14 @@
 <script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:null,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;src&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;assets/docs/comunicado-cd-26052025.pdf&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Comunicado del Consejo Directivo – 26 de mayo de 2025&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;pages&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:2,&quot;tsType&quot;:&quot;number&quot;},&quot;fileSize&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;380 KB&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;note&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Si el documento no carga, descárgalo con el botón “Descargar PDF”.&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
   state = { auto: 'laptop' };
-  rootRef = React.createRef();
+  rootRef = React.createRef(); viewRef = React.createRef(); thumbRef = React.createRef();
+  openFull = () => { window.afslgPdf && window.afslgPdf({ href: this.props.src ?? 'assets/docs/comunicado-cd-26052025.pdf', title: this.props.title ?? 'Comunicado del Consejo Directivo', size: this.props.fileSize }); };
+  mountThumb(n) { if (this._th) return; const h = this.thumbRef.current; if (!h || !window.afslgPdfThumb) { if ((n || 0) < 60) this._tt = setTimeout(() => this.mountThumb((n || 0) + 1), 150); return; } this._th = 1; window.afslgPdfThumb(h, this.props.src ?? 'assets/docs/comunicado-cd-26052025.pdf'); }
+  componentDidUpdate() { const m = this.state.auto === 'mobile' && (!this.props.device || this.props.device === 'auto') || this.props.device === 'mobile'; if (m) { if (this._view) { this._view.destroy(); this._view = null; } this.mountThumb(); } else { this._th = 0; this.mountView(); } }
+
+  mountView(n) { if (this._view) return; const h = this.viewRef.current; if (!h || !window.afslgPdfView) { if ((n || 0) < 60) this._vt = setTimeout(() => this.mountView((n || 0) + 1), 150); return; } this._view = window.afslgPdfView(h, { onFull: this.openFull, href: this.props.src ?? 'assets/docs/comunicado-cd-26052025.pdf', title: this.props.title, theme: 'green', embedded: true, maxPageW: 760 }); }
   componentDidMount() {
+    this.mountView();
     const el = this.rootRef.current;
     if (!window.ResizeObserver) return;
     if (!this._iv) this._iv = setInterval(() => { const n = this.rootRef.current; if (n && n !== this._obsEl) this.componentDidMount(); else if (n && this._measure) this._measure(n.offsetWidth); }, 400);
@@ -64,7 +77,7 @@ class Component extends DCLogic {
     this._measure(el.offsetWidth);
     if (!this._onWin) { this._onWin = () => { const n = this.rootRef.current; if (n && this._measure) this._measure(n.offsetWidth); }; window.addEventListener('resize', this._onWin); }
   }
-  componentWillUnmount() { clearInterval(this._iv); this._onWin && window.removeEventListener('resize', this._onWin); this.ro && this.ro.disconnect(); clearTimeout(this._rt); }
+  componentWillUnmount() { clearTimeout(this._tt); clearTimeout(this._vt); this._view && this._view.destroy(); this._view = null; clearInterval(this._iv); this._onWin && window.removeEventListener('resize', this._onWin); this.ro && this.ro.disconnect(); clearTimeout(this._rt); }
   renderVals() {
     const p = this.props;
     const dev = (p.device && p.device !== 'auto') ? p.device : this.state.auto;
@@ -75,9 +88,9 @@ class Component extends DCLogic {
     const meta = ['PDF', p.pages ? p.pages + (p.pages == 1 ? ' página' : ' páginas') : '', p.fileSize ?? ''].filter(Boolean).join(' · ');
     return {
       rootRef: this.rootRef, isMobile: m, isWide: !m,
-      src, viewSrc: src + '#view=FitH&navpanes=0', fileName, title, meta, iframeTitle: 'Visor PDF: ' + title,
+      src, viewRef: this.viewRef, viewSrc: src + '#view=FitH&navpanes=0', fileName, title, meta, iframeTitle: 'Visor PDF: ' + title,
       mx: { mobile: 20, laptop: 56, desktop: 160 }[dev], padB: m ? 56 : 96, gap: m ? 16 : 16,
-      viewerH: m ? '480px' : (d ? '956px' : '900px'), radius: m ? 16 : 20,
+      viewerH: m ? '480px' : (d ? '760px' : '680px'), openFull: this.openFull, thumbRef: this.thumbRef, radius: m ? 16 : 20,
       cardPad: m ? '16px' : '16px 24px', cardR: m ? 20 : 0, cardBg: m ? '#FFFFFF' : 'transparent', titleSize: m ? 16 : 18,
       note: p.note ?? 'Si el documento no carga, descárgalo con el botón “Descargar PDF”.'
     };

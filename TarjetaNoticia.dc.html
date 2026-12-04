@@ -32,7 +32,7 @@
 </sc-if>
 <sc-if value="{{ isCompact }}" hint-placeholder-val="{{ false }}">
   <a href="{{ href }}" style="box-sizing:border-box; height:100%; display:flex; align-items:center; gap:{{ cGap }}px; padding:{{ cPad }}; border-radius:16px; background:#FFFFFF; text-decoration:none; color:inherit; box-shadow:0 1px 2px rgba(17,38,23,0.04); transition:box-shadow .15s;" style-hover="box-shadow:0 4px 14px rgba(17,38,23,0.05);" style-focus="outline:3px solid #ECC725; outline-offset:3px;">
-    <div data-shine="" style="position:relative; width:{{ thumb }}px; height:{{ thumb }}px; flex:none; align-self:stretch; min-height:{{ thumb }}px; max-height:{{ thumbMax }}; border-radius:12px; overflow:hidden; background:#ECECEA; display:flex; align-items:center; justify-content:center;">
+    <div data-shine="" style="position:relative; width:{{ thumbW }}; height:auto; flex:none; align-self:stretch; min-height:{{ thumb }}px; max-height:{{ thumbMax }}; border-radius:12px; overflow:hidden; background:#ECECEA; display:flex; align-items:center; justify-content:center;">
       <sc-if value="{{ hasImage }}" hint-placeholder-val="{{ false }}"><img src="{{ image }}" alt="{{ imageAlt }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;"></sc-if>
       <sc-if value="{{ noImage }}" hint-placeholder-val="{{ true }}"><i class="ph ph-image" aria-hidden="true" style="font-size:{{ phIcon }}px; color:#A9A9A6;"></i></sc-if>
     </div>
@@ -71,7 +71,7 @@ class Component extends DCLogic {
       date: p.date ?? '24 oct 2026', datetime: p.datetime ?? '',
       href: p.href ?? 'Noticia%20Detalle.dc.html', ctaLabel: p.ctaLabel ?? 'Leer noticia',
       imgH: sm ? 200 : 400, fPad: sm ? '20px 12px 14px' : '28px 24px 24px', fGap: sm ? 12 : 14, fTitle: sm ? 20 : 26,
-      cGap: sm ? 16 : 24, cPad: sm ? '12px' : '10px', thumb: sm ? 96 : 143, thumbMax: sm ? '96px' : '143px',
+      cGap: sm ? 16 : 24, cPad: sm ? '12px' : '10px', thumb: sm ? 96 : 143, thumbMax: sm ? '96px' : 'none', thumbW: sm ? '96px' : 'clamp(143px, 36%, 240px)',
       phIcon: sm ? 26 : 32, cInner: sm ? 8 : 8, cTitle: sm ? 15 : 18,
       arrow: sm ? 32 : 40, arrowIcon: sm ? 14 : 16, arrowMr: sm ? 4 : 22
     };

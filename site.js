@@ -13,7 +13,7 @@
   addEventListener('storage', function (e) { if (e.key === 'afslg-conv-estado') window.dispatchEvent(new CustomEvent('afslg-conv', { detail: e.newValue })); });
   (function () {
     var pth = decodeURIComponent(location.pathname);
-    if (!/(Home|Convocatoria|index|inicio|\/$)/i.test(pth) || /Contacto|Buzon/i.test(pth) || window.name === 'afslg-pre') return;
+    if (!/Convocatoria Detalle/i.test(pth) || /Contacto|Buzon/i.test(pth) || window.name === 'afslg-pre') return;
     var panel = null, mount = function (keepOpen) {
       if (!window.afslgDemoPanel) return;
       panel && panel.destroy();

@@ -20,7 +20,7 @@
       <h2 id="otros-proyectos" style="margin:0; font-family:Poppins, sans-serif; font-weight:700; font-size:{{ h2 }}px; line-height:1.15; letter-spacing:-0.02em; color:#17331F;">{{ title }}</h2>
       <dc-import name="Button" variant="link" label="{{ linkLabel }}" href="{{ linkHref }}" hint-size="230px,44px"></dc-import>
     </header>
-    <ul data-lenis-prevent="true" style="list-style:none; margin:0; padding:0 {{ mx }}px; display:{{ listDisplay }}; grid-template-columns:{{ cols }}; gap:16px; overflow-x:{{ ovx }}; scroll-snap-type:x mandatory; scroll-padding-left:{{ mx }}px; scrollbar-width:none;">
+    <ul data-lenis-prevent-touch="true" style="list-style:none; margin:0; padding:0 {{ mx }}px; display:{{ listDisplay }}; grid-template-columns:{{ cols }}; gap:16px; overflow-x:{{ ovx }}; scroll-snap-type:x mandatory; scroll-padding-left:{{ mx }}px; scrollbar-width:none;">
       <sc-for list="{{ items }}" as="x" hint-placeholder-count="2">
         <li style="display:flex; flex:none; width:{{ itemW }}; scroll-snap-align:start;">
             <a href="{{ x.href }}" aria-label="{{ x.aria }}" style="position:relative; width:100%; height:{{ cardH }}px; border-radius:20px; overflow:hidden; background:#32502A; display:flex; flex-direction:column; justify-content:flex-end; text-decoration:none; isolation:isolate;" style-hover="box-shadow:0 6px 18px rgba(17,38,23,0.10);" style-focus="outline:3px solid #ECC725; outline-offset:3px;">

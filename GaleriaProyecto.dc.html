@@ -27,7 +27,7 @@
     </ul>
   </div>
   <sc-if value="{{ isOpen }}" hint-placeholder-val="{{ false }}">
-    <div role="dialog" aria-modal="true" aria-label="{{ dialogLabel }}" onClick="{{ close }}" data-lenis-prevent="true" style="position:fixed; inset:0; z-index:200; background:rgba(17,38,23,0.94); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:{{ lbPad }};">
+    <div role="dialog" aria-modal="true" aria-label="{{ dialogLabel }}" onClick="{{ close }}" data-lenis-prevent-touch="true" style="position:fixed; inset:0; z-index:200; background:rgba(17,38,23,0.94); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:{{ lbPad }};">
       <img src="{{ cur.src }}" alt="{{ cur.alt }}" onClick="{{ stop }}" style="max-width:100%; max-height:calc(100vh - 160px); border-radius:12px; object-fit:contain; display:block;">
       <span style="font-family:Montserrat, sans-serif; font-weight:600; font-size:14px; color:rgba(255,255,255,0.85);">{{ counter }}</span>
       <button type="button" ref="{{ closeRef }}" onClick="{{ close }}" aria-label="Cerrar galería" style="position:absolute; top:20px; right:20px; width:48px; height:48px; border-radius:50%; border:0; background:rgba(255,255,255,0.14); color:#FFFFFF; font-size:20px; display:flex; align-items:center; justify-content:center; cursor:pointer;" style-hover="background:rgba(255,255,255,0.24);" style-focus="outline:3px solid #ECC725; outline-offset:2px;"><i class="ph-bold ph-x" aria-hidden="true"></i></button>
