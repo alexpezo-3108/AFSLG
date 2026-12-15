@@ -22,7 +22,7 @@
   <div style="position:relative; box-sizing:border-box; padding:{{ padT }}px {{ mx }}px {{ padB }}px; display:flex; flex-direction:column; align-items:center; text-align:center;">
     <img src="assets/isotipo-orquidea.png" alt="" aria-hidden="true" style="width:{{ iconW }}px; height:auto; display:block;">
     <h2 id="que-es-titulo" style="margin:{{ h2Top }}px 0 0; font-family:Poppins, sans-serif; font-weight:700; font-size:{{ h2 }}; line-height:1.15; letter-spacing:-0.02em; color:#17331F; max-width:{{ h2Max }}; text-wrap:{{ h2Wrap }};">{{ titleStart }} <span style="color:#758434;">{{ titleHighlight }}</span>{{ titleEnd }}</h2>
-    <p style="margin:{{ pTop }}px 0 0; font-family:Montserrat, sans-serif; font-weight:500; font-size:16px; line-height:1.65; color:#4D4D4A; max-width:680px; text-wrap:pretty;">{{ body }}</p>
+    <p style="margin:{{ pTop }}px 0 0; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:{{ bodySz }}px; line-height:1.65; color:#4D4D4A; max-width:760px; text-wrap:balance;">{{ body }}</p>
     <div style="margin-top:{{ btnTop }}px; display:flex;">
       <dc-import name="Button" variant="primario" label="{{ ctaLabel }}" href="{{ ctaHref }}" size="md" hint-size="158px,44px"></dc-import>
     </div>
@@ -30,14 +30,14 @@
       <sc-for list="{{ stats }}" as="s" hint-placeholder-count="3">
         <li style="display:flex; flex-direction:column; align-items:center; gap:{{ statGap }}px; padding:{{ statPad }}; border-left:{{ s.bl }}; border-top:{{ s.bt }};">
           <span style="font-family:Poppins, sans-serif; font-weight:600; font-size:{{ num }}px; line-height:1.1; letter-spacing:-0.02em; color:#32502A; white-space:nowrap; font-variant-numeric:tabular-nums;" data-count="{{ s.value }}">{{ s.value }}</span>
-          <span style="font-family:Montserrat, sans-serif; font-weight:500; font-size:16px; line-height:1.4; color:#4D4D4A;">{{ s.label }}</span>
+          <span style="font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:clamp(16px, calc(15px + 0.1042vw), 17px); line-height:1.4; color:#4D4D4A;">{{ s.label }}</span>
         </li>
       </sc-for>
     </ul>
   </div>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:null,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;'auto'|'mobile'|'laptop'|'desktop'&quot;,&quot;section&quot;:&quot;Variante&quot;},&quot;showLeaves&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Variante&quot;},&quot;titleStart&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;¿Qué es el&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;titleHighlight&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Fondo Social La Granja&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;titleEnd&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;?&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;body&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Somos una asociación civil sin fines de lucro que transforma los recursos generados por la actividad minera en proyectos sociales sostenibles para las familias del distrito de Querocoto, provincia de Chota, Cajamarca.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;ctaLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Ver proyectos&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Botón&quot;},&quot;ctaHref&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Botón&quot;},&quot;stats&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{value:string,label:string}[]&quot;,&quot;section&quot;:&quot;Cifras&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:null,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;'auto'|'mobile'|'laptop'|'desktop'&quot;,&quot;section&quot;:&quot;Variante&quot;},&quot;showLeaves&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Variante&quot;},&quot;titleStart&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;¿Qué es el&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;titleHighlight&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Fondo Social La Granja&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;titleEnd&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;?&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;body&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Somos una asociación civil sin fines de lucro que, en el marco del Decreto Legislativo N.° 996, financia proyectos sociales para la zona de influencia del distrito de Querocoto con los aportes de Minera La Granja S.A.C.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;ctaLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Ver proyectos&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Botón&quot;},&quot;ctaHref&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Botón&quot;},&quot;stats&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{value:string,label:string}[]&quot;,&quot;section&quot;:&quot;Cifras&quot;}}">
 class Component extends DCLogic {
   leafA = React.createRef(); leafB = React.createRef();
   startLeaves() {
@@ -115,11 +115,11 @@ class Component extends DCLogic {
       desktop: { mx: 160, pt: 132, pb: 136, h2: '56px', h2Max: '680px', icon: 34, num: 64, st: 112 }
     }[dev];
     const stats = (p.stats ?? [
-      { value: 'S/ 5.5 M', label: 'Invertidos en la comunidad' },
-      { value: '+10.5 mil', label: 'Personas beneficiadas' },
+      { value: 'S/ 138 M', label: 'Invertidos desde el inicio del Fondo' },
+      { value: '+8 mil', label: 'Personas beneficiadas' },
       { value: '+200', label: 'Proyectos sociales' }
     ]).map((s, i) => ({ ...s, bl: (!m && i > 0) ? '1px solid #E2E2E2' : 'none', bt: (m && i > 0) ? '1px solid #E2E2E2' : 'none' }));
-    return {
+    return { bodySz: m ? 16 : (dev === 'desktop' ? 17 : 16.5), 
       leafA: this.leafA, leafB: this.leafB, rootRef: this.rootRef,
       h2Wrap: dev === 'desktop' ? 'wrap' : 'balance',
       mx: L.mx, padT: L.pt, padB: L.pb, h2: L.h2, h2Max: L.h2Max, iconW: L.icon, num: L.num,
@@ -131,7 +131,7 @@ class Component extends DCLogic {
       titleStart: p.titleStart ?? '¿Qué es el',
       titleHighlight: p.titleHighlight ?? 'Fondo Social La Granja',
       titleEnd: p.titleEnd ?? '?',
-      body: p.body ?? 'Somos una asociación civil sin fines de lucro que transforma los recursos generados por la actividad minera en proyectos sociales sostenibles para las familias del distrito de Querocoto, provincia de Chota, Cajamarca.',
+      body: p.body ?? 'Somos una asociación civil sin fines de lucro que, en el marco del Decreto Legislativo N.° 996, financia proyectos sociales para la zona de influencia del distrito de Querocoto con los aportes de Minera La Granja S.A.C.',
       ctaLabel: p.ctaLabel ?? 'Ver proyectos', ctaHref: p.ctaHref ?? 'Proyectos.dc.html',
       stats, statsRef: this.statsRef
     };

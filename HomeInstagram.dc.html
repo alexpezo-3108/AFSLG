@@ -19,7 +19,7 @@
     <header style="display:flex; flex-direction:{{ headDir }}; align-items:{{ headAlign }}; justify-content:space-between; gap:{{ headInner }}px;">
       <div style="display:flex; flex-direction:column; gap:8px;">
         <h2 id="ig-titulo" style="margin:0; font-family:Poppins, sans-serif; font-weight:700; font-size:{{ h2 }}px; line-height:1.15; letter-spacing:-0.02em; color:#17331F;">{{ titleStart }} <span style="color:#758434;">{{ titleHighlight }}</span></h2>
-        <a href="{{ profileHref }}" style="align-self:flex-start; font-family:Montserrat, sans-serif; font-weight:500; font-size:16px; color:#4D4D4A; text-decoration:none;" style-hover="color:#17331F; text-decoration:underline;" style-focus="outline:3px solid #ECC725; outline-offset:2px;">{{ handle }}</a>
+        <a href="{{ profileHref }}" style="align-self:flex-start; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:16px; color:#4D4D4A; text-decoration:none;" style-hover="color:#17331F; text-decoration:underline;" style-focus="outline:3px solid #ECC725; outline-offset:2px;">{{ handle }}</a>
       </div>
       <dc-import name="Button" variant="primario" icon="instagram-logo" label="{{ ctaLabel }}" href="{{ profileHref }}" size="{{ btnSize }}" hint-size="208px,44px"></dc-import>
     </header>

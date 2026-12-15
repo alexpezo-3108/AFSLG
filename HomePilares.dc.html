@@ -28,7 +28,7 @@
           <span style="font-family:Poppins, sans-serif; font-weight:600; font-size:{{ num }}px; line-height:1; letter-spacing:-0.02em; color:{{ c.numFg }};">{{ c.n }}</span>
           <div style="display:flex; flex-direction:column; gap:{{ innerGap }}px;">
             <h3 style="margin:0; font-family:Poppins, sans-serif; font-weight:600; font-size:{{ cardTitle }}px; line-height:1.25; color:{{ c.numFg }}; text-wrap:pretty;">{{ c.title }}</h3>
-            <p style="margin:0; font-family:Montserrat, sans-serif; font-weight:500; font-size:15px; line-height:1.7; color:{{ c.fg }}; text-wrap:pretty;">{{ c.text }}</p>
+            <p style="margin:0; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:{{ bodySz }}px; line-height:1.65; color:{{ c.fg }}; text-wrap:pretty;">{{ c.text }}</p>
           </div>
         </article>
       </sc-for>
@@ -48,7 +48,7 @@
         <span style="font-family:Poppins, sans-serif; font-weight:600; font-size:{{ num }}px; line-height:1; letter-spacing:-0.02em; color:{{ c.numFg }};">{{ c.n }}</span>
         <div style="display:flex; flex-direction:column; gap:{{ innerGap }}px;">
           <h3 style="margin:0; font-family:Poppins, sans-serif; font-weight:600; font-size:{{ cardTitle }}px; line-height:1.25; color:{{ c.numFg }}; text-wrap:pretty;">{{ c.title }}</h3>
-          <p style="margin:0; font-family:Montserrat, sans-serif; font-weight:500; font-size:15px; line-height:1.7; color:{{ c.fg }}; text-wrap:pretty;">{{ c.text }}</p>
+          <p style="margin:0; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:{{ bodySz }}px; line-height:1.65; color:{{ c.fg }}; text-wrap:pretty;">{{ c.text }}</p>
         </div>
       </article>
     </sc-for>
@@ -110,14 +110,16 @@ class Component extends DCLogic {
       { bg: 'linear-gradient(150deg, #17331F 0%, #22402A 50%, #2F5530 100%)', fg: 'rgba(255,255,255,0.85)', numFg: '#FFFFFF' }
     ];
     const pillars = (p.pillars ?? [
-      { title: 'Desarrollo humano sostenible', text: 'Mejoramos el acceso a servicios básicos, educación, salud y formación.' },
-      { title: 'Gestión transparente y participativa', text: 'Procesos abiertos, legales y con la participación de la comunidad.' },
-      { title: 'Sostenibilidad ambiental y territorial', text: 'Proyectos que respetan y protegen el entorno natural de Querocoto.' },
-      { title: 'Equidad y justicia social', text: 'Beneficios que llegan a todos, especialmente a quienes más lo necesitan.' }
+      { title: 'Bienestar social e inclusión', text: 'Beneficios que llegan a todos, especialmente a quienes más lo necesitan.' },
+      { title: 'Educación y desarrollo de capacidades', text: 'Formación y aprendizaje para que cada persona desarrolle su potencial.' },
+      { title: 'Infraestructura y acceso a servicios básicos', text: 'Proyectos que mejoran la vida diaria de las familias de Querocoto.' },
+      { title: 'Desarrollo productivo y generación de oportunidades', text: 'Impulsamos las actividades productivas locales y a quienes las trabajan.' },
+      { title: 'Participación y articulación territorial', text: 'Trabajamos de la mano con la comunidad y los actores locales.' },
+      { title: 'Transparencia y gestión responsable', text: 'Procesos abiertos, legales y con un uso responsable de los recursos.' }
     ]).map((c, i) => ({ ...T[i % 4], ...c, n: String(i + 1).padStart(2, '0') }));
     const image = (dev === 'mobile' ? p.imageMobile : p.image) || (dev === 'mobile' ? 'assets/fotos/home-pilares-imagen-fija-mobile.webp' : 'assets/fotos/home-pilares-imagen-fija.webp');
     return {
-      rootRef: this.rootRef, pillars, hasImage: !!image, noImage: !image, image, imageAlt: p.imageAlt ?? 'Comunidad de Querocoto junto al Fondo Social La Granja',
+      rootRef: this.rootRef, pillars, bodySz: m ? 16 : (d ? 17 : 16.5), hasImage: !!image, noImage: !image, image, imageAlt: p.imageAlt ?? 'Comunidad de Querocoto junto al Fondo Social La Granja',
       mx: { mobile: 20, laptop: 56, desktop: 160 }[dev], padY: m ? 20 : 56, gap: m ? 12 : 16,
       cols: m ? '1fr' : (mid ? 'repeat(2, minmax(0,1fr))' : 'minmax(0, 2.05fr) minmax(0,1fr) minmax(0,1fr)'),
       rows: (m || mid) ? 'auto' : 'repeat(2, minmax(' + (d ? 462 : 380) + 'px, auto))',

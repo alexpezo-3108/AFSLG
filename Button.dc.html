@@ -13,12 +13,12 @@
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
 <style>a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none !important}</style>
 </helmet>
-<a href="{{ href }}" onClick="{{ onPress }}" onMouseEnter="{{ onEnter }}" onMouseLeave="{{ onLeave }}" onFocus="{{ onEnter }}" onBlur="{{ onLeave }}" aria-disabled="{{ ariaDisabled }}" aria-busy="{{ loading }}" style="box-sizing:border-box; display:inline-flex; align-items:center; justify-content:{{ justify }}; gap:{{ gap }}px; width:{{ width }}; height:{{ height }}px; padding:{{ pad }}; border-radius:8px; background:{{ bg }}; color:{{ fg }}; font-family:Montserrat, sans-serif; font-weight:700; font-size:13px; letter-spacing:0.02em; text-transform:uppercase; text-decoration:none; white-space:nowrap; opacity:{{ opacity }}; pointer-events:{{ pointer }}; box-shadow:{{ shadow }}; transition:filter .2s, color .2s, box-shadow .3s cubic-bezier(.22,1,.36,1);" style-hover="filter:{{ hoverFilter }}; color:{{ hoverFg }};" style-focus="outline:3px solid #ECC725; outline-offset:3px;">
+<a href="{{ href }}" onClick="{{ onPress }}" onMouseEnter="{{ onEnter }}" onMouseLeave="{{ onLeave }}" onFocus="{{ onEnter }}" onBlur="{{ onLeave }}" aria-disabled="{{ ariaDisabled }}" aria-busy="{{ loading }}" style="box-sizing:border-box; display:inline-flex; align-items:center; justify-content:{{ justify }}; gap:{{ gap }}px; width:{{ width }}; height:{{ height }}; padding:{{ pad }}; border-radius:8px; background:{{ bg }}; color:{{ fg }}; font-family:Montserrat, sans-serif; font-weight:700; font-size:clamp(13px, calc(12px + 0.1042vw), 14px); letter-spacing:0.02em; text-transform:uppercase; text-decoration:none; white-space:nowrap; opacity:{{ opacity }}; pointer-events:{{ pointer }}; box-shadow:{{ shadow }}; transition:filter .2s, color .2s, box-shadow .3s cubic-bezier(.22,1,.36,1);" style-hover="filter:{{ hoverFilter }}; color:{{ hoverFg }};" style-focus="outline:3px solid #ECC725; outline-offset:3px;">
   <sc-if value="{{ spinLeft }}" hint-placeholder-val="{{ false }}"><dc-import name="Spinner" size="sm" tone="{{ spinTone }}" label="{{ shownLabel }}" hint-size="16px,16px"></dc-import></sc-if>
   <sc-if value="{{ showIcon }}" hint-placeholder-val="{{ false }}"><i class="ph-bold ph-{{ icon }}" aria-hidden="true" style="font-size:17px;"></i></sc-if>
   <span>{{ shownLabel }}</span>
   <sc-if value="{{ showBox }}" hint-placeholder-val="{{ true }}">
-    <span style="position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; width:36px; height:36px; flex:none; border-radius:5px; background:#FFFFFF; color:#17331F; font-size:15px;">
+    <span style="position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; width:calc(clamp(44px, calc(40px + 0.4167vw), 48px) - 8px); height:calc(clamp(44px, calc(40px + 0.4167vw), 48px) - 8px); flex:none; border-radius:5px; background:#FFFFFF; color:#17331F; font-size:15px;">
       <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><dc-import name="Spinner" size="sm" tone="light" label="{{ shownLabel }}" hint-size="16px,16px"></dc-import></sc-if>
       <sc-if value="{{ notLoading }}" hint-placeholder-val="{{ true }}"><i class="ph-bold ph-arrow-right" aria-hidden="true" style="position:absolute; transform:{{ arrOut }}; opacity:{{ arrOutOp }}; transition:transform .5s cubic-bezier(.22,1,.36,1), opacity .35s ease;"></i><i class="ph-bold ph-arrow-right" aria-hidden="true" style="position:absolute; transform:{{ arrIn }}; opacity:{{ arrInOp }}; transition:transform .5s cubic-bezier(.22,1,.36,1), opacity .35s ease;"></i></sc-if>
     </span>
@@ -56,7 +56,7 @@ class Component extends DCLogic {
       justify: arrowBox ? 'space-between' : (full ? 'flex-start' : 'center'),
       gap: v === 'link' ? 8 : (arrowBox ? 14 : 10),
       width: full ? '100%' : 'auto',
-      height: p.size === 'lg' ? 48 : 44,
+      height: p.size === 'lg' ? '48px' : 'clamp(44px, calc(40px + 0.4167vw), 48px)',
       opacity: disabled ? 0.45 : 1,
       pointer: disabled || loading ? 'none' : 'auto', vis: extLoading,
       ariaDisabled: disabled ? 'true' : undefined,

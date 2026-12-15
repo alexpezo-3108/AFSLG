@@ -14,7 +14,7 @@
 <section ref="{{ rootRef }}" aria-label="Listado de convocatorias" style="position:relative; width:100%; background:#FDFCF8; isolation:isolate;">
   <dc-import name="Patron" tone="light" style="position:absolute; inset:0; z-index:-1;" hint-size="100%,100%"></dc-import>
   <div style="box-sizing:border-box; padding:{{ padT }}px {{ mx }}px {{ padB }}px; display:flex; flex-direction:column; gap:{{ gapA }}px;">
-    <p aria-live="polite" style="margin:0; font-family:Montserrat, sans-serif; font-weight:500; font-size:{{ countSize }}px; color:#4D4D4A; text-align:{{ countAlign }};">{{ countText }}</p>
+    <p aria-live="polite" style="margin:0; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:{{ countSize }}px; color:#4D4D4A; text-align:{{ countAlign }};">{{ countText }}</p>
     <sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}">
       <ul style="list-style:none; margin:0; padding:0; display:grid; grid-template-columns:{{ cols }}; gap:16px;">
         <sc-for list="{{ items }}" as="c" hint-placeholder-count="6">
@@ -28,7 +28,7 @@
       <div style="display:flex; flex-direction:column; align-items:center; gap:12px; padding:72px 24px; border-radius:20px; background:#FFFFFF; text-align:center;">
         <i class="ph ph-magnifying-glass" aria-hidden="true" style="font-size:36px; color:#758434;"></i>
         <h2 style="margin:0; font-family:Poppins, sans-serif; font-weight:600; font-size:22px; color:#17331F;">No encontramos convocatorias</h2>
-        <p style="margin:0; max-width:420px; font-family:Montserrat, sans-serif; font-weight:500; font-size:15px; line-height:1.6; color:#4D4D4A;">Prueba con otro estado, otro año o una búsqueda diferente.</p>
+        <p style="margin:0; max-width:420px; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:15px; line-height:1.6; color:#4D4D4A;">Prueba con otro estado, otro año o una búsqueda diferente.</p>
       </div>
     </sc-if>
     <sc-if value="{{ hasPages }}" hint-placeholder-val="{{ true }}">

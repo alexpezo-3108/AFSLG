@@ -22,7 +22,7 @@
           </sc-for>
         </div>
         <p style="position:relative; margin:0; font-family:Poppins, sans-serif; font-weight:600; font-size:{{ bigNum }}px; line-height:1; letter-spacing:-0.02em; color:#32502A;"><span style="color:#758434;">+</span>{{ s1.value }}</p>
-        <p style="position:relative; margin:0; font-family:Montserrat, sans-serif; font-weight:500; font-size:{{ labelSize }}px; line-height:1.5; color:#4D4D4A;">{{ s1.label }}</p>
+        <p style="position:relative; margin:0; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:{{ labelSize }}px; line-height:1.5; color:#4D4D4A;">{{ s1.label }}</p>
       </article>
       <article style="position:relative; height:{{ h1b }}px; border-radius:20px; overflow:hidden; isolation:isolate; display:flex; flex-direction:column; justify-content:flex-end; gap:12px; padding:{{ quotePad }}; box-sizing:border-box;">
         <img src="{{ compromisoImg }}" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; z-index:-2;">
@@ -37,12 +37,12 @@
       </div>
       <article style="height:{{ h2 }}px; box-sizing:border-box; padding:{{ smallPad }}; border-radius:20px; background:#FFFFFF; display:flex; flex-direction:column; justify-content:flex-end; gap:8px;">
         <p style="margin:0; font-family:Poppins, sans-serif; font-weight:600; font-size:{{ midNum }}px; line-height:1; letter-spacing:-0.02em; color:#32502A;"><span style="color:#758434;">+</span>{{ s2.value }}</p>
-        <p style="margin:0; font-family:Montserrat, sans-serif; font-weight:500; font-size:{{ labelSize }}px; line-height:1.5; color:#4D4D4A;">{{ s2.label }}</p>
+        <p style="margin:0; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:{{ labelSize }}px; line-height:1.5; color:#4D4D4A;">{{ s2.label }}</p>
       </article>
       <article style="position:relative; height:{{ h2 }}px; box-sizing:border-box; padding:{{ smallPad }}; border-radius:20px; background:linear-gradient(160deg, #2C4A2B 0%, #1E3B25 55%, #17331F 100%); display:flex; flex-direction:column; justify-content:flex-end; gap:8px;">
         <img src="assets/isotipo-orquidea.png" alt="" aria-hidden="true" style="position:absolute; top:{{ orqTop }}px; left:{{ orqL }}; right:{{ orqR }}; width:{{ orqW }}px; height:auto;">
         <p style="margin:0; font-family:Poppins, sans-serif; font-weight:600; font-size:{{ midNum }}px; line-height:1; letter-spacing:-0.02em; color:#FFFFFF;"><span style="color:#ECC725;">+</span>{{ s3.value }}</p>
-        <p style="margin:0; font-family:Montserrat, sans-serif; font-weight:500; font-size:{{ labelSize }}px; line-height:1.5; color:rgba(255,255,255,0.85);">{{ s3.label }}</p>
+        <p style="margin:0; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:{{ labelSize }}px; line-height:1.5; color:rgba(255,255,255,0.85);">{{ s3.label }}</p>
       </article>
     </div>
   </div>
@@ -52,12 +52,12 @@
       <button type="button" aria-label="Cerrar" onClick="{{ lbClose }}" style="position:absolute; top:20px; right:20px; width:48px; height:48px; border:0; border-radius:999px; background:#FFFFFF; color:#17331F; font-size:20px; display:flex; align-items:center; justify-content:center; cursor:pointer;"><i class="ph ph-x" aria-hidden="true"></i></button>
       <button type="button" aria-label="Foto anterior" onClick="{{ lbPrev }}" style="position:absolute; left:20px; top:50%; margin-top:-24px; width:48px; height:48px; border:0; border-radius:999px; background:rgba(255,255,255,0.16); color:#FFFFFF; font-size:20px; display:flex; align-items:center; justify-content:center; cursor:pointer;" style-hover="background:rgba(255,255,255,0.28);"><i class="ph ph-caret-left" aria-hidden="true"></i></button>
       <button type="button" aria-label="Foto siguiente" onClick="{{ lbNext }}" style="position:absolute; right:20px; top:50%; margin-top:-24px; width:48px; height:48px; border:0; border-radius:999px; background:rgba(255,255,255,0.16); color:#FFFFFF; font-size:20px; display:flex; align-items:center; justify-content:center; cursor:pointer;" style-hover="background:rgba(255,255,255,0.28);"><i class="ph ph-caret-right" aria-hidden="true"></i></button>
-      <span style="position:absolute; bottom:20px; left:0; right:0; text-align:center; font-family:Montserrat, sans-serif; font-weight:500; font-size:14px; color:rgba(255,255,255,0.85);">{{ lbCount }}</span>
+      <span style="position:absolute; bottom:20px; left:0; right:0; text-align:center; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:14px; color:rgba(255,255,255,0.85);">{{ lbCount }}</span>
     </div>
   </sc-if>
   </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:null,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;stat1Value&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;200&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Cifras&quot;},&quot;stat1Label&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Proyectos desarrollados con las comunidades&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Cifras&quot;},&quot;stat2Value&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;18&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Cifras&quot;},&quot;stat2Label&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Años de trabajo en Querocoto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Cifras&quot;},&quot;stat3Value&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;10.5 mil&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Cifras&quot;},&quot;stat3Label&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Personas beneficiadas&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Cifras&quot;},&quot;quote&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Trabajamos junto a las comunidades de Querocoto para que cada proyecto responda a sus necesidades.&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;compromisoImg&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;comunidadImg&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:null,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;stat1Value&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;200&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Cifras&quot;},&quot;stat1Label&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Proyectos desarrollados con las comunidades&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Cifras&quot;},&quot;stat2Value&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;17&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Cifras&quot;},&quot;stat2Label&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Años de trabajo en Querocoto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Cifras&quot;},&quot;stat3Value&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;8 mil&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Cifras&quot;},&quot;stat3Label&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Personas beneficiadas&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Cifras&quot;},&quot;quote&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Con una gestión transparente y en diálogo con las comunidades, reducimos brechas y generamos oportunidades.&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;compromisoImg&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;comunidadImg&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
   polRef = React.createRef();
   polIntro() {
@@ -111,16 +111,16 @@ class Component extends DCLogic {
       statPad: m ? '24px' : (d ? '48px' : '48px'), smallPad: m ? '24px 20px' : '36px',
       quotePad: m ? '24px' : '40px',
       polTop: m ? -6 : -30, polRight: m ? -14 : -12, polW: m ? 'min(290px, 90%)' : (d ? 'min(472px, 62%)' : 'min(465px, 74%)'),
-      bigNum: m ? 36 : (d ? 64 : 60), midNum: m ? 36 : (d ? 64 : 56), labelSize: m ? 15 : 16,
+      bigNum: m ? 36 : (d ? 64 : 60), midNum: m ? 36 : (d ? 64 : 56), labelSize: m ? 16 : (dev === 'desktop' ? 17 : 16.5),
       quoteSize: m ? 20 : (d ? 28 : 24),
       orqTop: m ? 24 : (d ? 36 : 36), orqL: orqRight ? 'auto' : '36px', orqR: orqRight ? '28px' : 'auto', orqW: m ? 30 : 48,
       compromisoImg: p.compromisoImg || 'assets/fotos/nosotros-cifras-compromiso.webp', comunidadImg: p.comunidadImg || 'assets/fotos/nosotros-cifras-comunidad.webp',
       comunidadAlt: p.comunidadAlt ?? 'Entrega de cuyes a familias productoras de Querocoto',
       eyebrow: p.eyebrow ?? 'Nuestro compromiso',
-      quote: p.quote ?? 'Trabajamos junto a las comunidades de Querocoto para que cada proyecto responda a sus necesidades.',
+      quote: p.quote ?? 'Con una gestión transparente y en diálogo con las comunidades, reducimos brechas y generamos oportunidades.',
       s1: { value: p.stat1Value ?? '200', label: p.stat1Label ?? 'Proyectos desarrollados con las comunidades' },
-      s2: { value: p.stat2Value ?? '18', label: p.stat2Label ?? 'Años de trabajo en Querocoto' },
-      s3: { value: p.stat3Value ?? '10.5 mil', label: p.stat3Label ?? 'Personas beneficiadas' }
+      s2: { value: p.stat2Value ?? '17', label: p.stat2Label ?? 'Años de trabajo en Querocoto' },
+      s3: { value: p.stat3Value ?? '8 mil', label: p.stat3Label ?? 'Personas beneficiadas' }
     };
   }
 }

@@ -19,7 +19,7 @@
       <section aria-labelledby="{{ g.id }}" style="display:flex; flex-direction:column; gap:{{ headGap }}px;">
         <header style="display:flex; flex-direction:{{ g.headDir }}; align-items:{{ g.headAlign }}; flex-wrap:wrap; gap:{{ chipGap }}px;">
           <h2 id="{{ g.id }}" style="margin:0; font-family:Poppins, sans-serif; font-weight:600; font-size:{{ h2 }}px; line-height:1.2; letter-spacing:-0.015em; color:#17331F;">{{ g.title }}</h2>
-          <span style="padding:6px 14px; border-radius:999px; background:#EEF0DC; font-family:Montserrat, sans-serif; font-weight:500; font-size:{{ chipSize }}px; color:#32502A;">{{ g.count }}</span>
+          <span style="padding:6px 14px; border-radius:999px; background:#EEF0DC; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:{{ chipSize }}px; color:#32502A;">{{ g.count }}</span>
         </header>
         <sc-if value="{{ g.isList }}" hint-placeholder-val="{{ true }}">
           <div style="padding:{{ cardPad }}; border-radius:20px; background:#FFFFFF; box-shadow:0 1px 2px rgba(17,38,23,0.04);">
@@ -35,7 +35,7 @@
                 <h3 style="margin:0;">
                   <button type="button" id="{{ y.btnId }}" onClick="{{ y.toggle }}" aria-expanded="{{ y.expanded }}" aria-controls="{{ y.panelId }}" style="width:100%; display:flex; align-items:center; gap:12px; min-height:{{ yearH }}px; padding:0 {{ rowX }}px; border:0; background:{{ y.headBg }}; cursor:pointer; text-align:left;" style-hover="background:{{ y.hoverBg }};" style-focus="outline:3px solid #ECC725; outline-offset:-3px;">
                     <span style="font-family:Poppins, sans-serif; font-weight:600; font-size:{{ yearSize }}px; color:{{ y.yearFg }};">{{ y.year }}</span>
-                    <span style="padding:3px 8px; border-radius:999px; background:{{ y.chipBg }}; font-family:Montserrat, sans-serif; font-weight:700; font-size:12px; color:#17331F;">{{ y.count }}</span>
+                    <span style="padding:3px 8px; border-radius:999px; background:{{ y.chipBg }}; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:700; font-size:12px; color:#17331F;">{{ y.count }}</span>
                     <span aria-hidden="true" style="margin-left:auto; width:{{ circle }}px; height:{{ circle }}px; border-radius:50%; background:{{ y.circleBg }}; color:{{ y.circleFg }}; display:flex; align-items:center; justify-content:center; font-size:14px;"><i class="ph-bold ph-{{ y.icon }}"></i></span>
                   </button>
                 </h3>
@@ -55,7 +55,7 @@
     <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
       <div style="display:flex; flex-direction:column; align-items:center; gap:12px; padding:72px 24px; border-radius:20px; background:#FFFFFF; text-align:center;">
         <h3 style="margin:0; font-family:Poppins, sans-serif; font-weight:600; font-size:22px; color:#17331F;">No encontramos documentos</h3>
-        <p style="margin:0; max-width:420px; font-family:Montserrat, sans-serif; font-weight:500; font-size:15px; line-height:1.6; color:#4D4D4A;">Prueba con otro tipo, otro año o una búsqueda diferente.</p>
+        <p style="margin:0; max-width:420px; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:15px; line-height:1.6; color:#4D4D4A;">Prueba con otro tipo, otro año o una búsqueda diferente.</p>
       </div>
     </sc-if>
   </div>

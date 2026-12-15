@@ -18,11 +18,11 @@
   <div style="position:relative; box-sizing:border-box; padding:{{ padT }}px {{ mx }}px {{ padB }}px; display:grid; grid-template-columns:{{ cols }}; column-gap:{{ colGap }}px; row-gap:40px; align-items:start;">
     <div style="display:flex; flex-direction:column; min-width:0;">
       <h2 id="zona-titulo" style="margin:0; font-family:Poppins, sans-serif; font-weight:700; font-size:{{ h2 }}px; line-height:1.15; letter-spacing:-0.02em; color:#FFFFFF;">{{ titleStart }} <span style="color:#AACC4A;">{{ titleHighlight }}</span></h2>
-      <p style="margin:{{ introTop }}px 0 0; font-family:Montserrat, sans-serif; font-weight:500; font-size:{{ introSize }}px; line-height:1.62; color:rgba(255,255,255,0.88); text-wrap:pretty;">{{ intro }}</p>
+      <p style="margin:{{ introTop }}px 0 0; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:{{ introSize }}px; line-height:1.62; color:rgba(255,255,255,0.88); text-wrap:pretty;">{{ intro }}</p>
       <dl style="margin:{{ statsTop }}px 0 0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px;">
         <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
           <div style="display:flex; flex-direction:column-reverse; justify-content:flex-end; gap:6px; padding:{{ statPad }}; border-radius:16px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14);">
-            <dt style="font-family:Montserrat, sans-serif; font-weight:500; font-size:{{ statLabel }}px; line-height:1.45; color:rgba(255,255,255,0.8);">{{ s.label }}</dt>
+            <dt style="font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:{{ statLabel }}px; line-height:1.45; color:rgba(255,255,255,0.8);">{{ s.label }}</dt>
             <dd style="margin:0; font-family:Poppins, sans-serif; font-weight:600; font-size:{{ statNum }}px; line-height:1.1; color:#ECC725;">{{ s.value }}</dd>
           </div>
         </sc-for>
@@ -32,14 +32,14 @@
         <sc-for list="{{ limits }}" as="l" hint-placeholder-count="4">
           <div style="display:flex; flex-direction:column-reverse; justify-content:flex-end; gap:4px; padding:12px 0 14px; border-bottom:1px solid rgba(255,255,255,0.18);">
             <dd style="margin:0; font-family:Poppins, sans-serif; font-weight:600; font-size:{{ limitSize }}px; line-height:1.35; color:#FFFFFF;">{{ l.value }}</dd>
-            <dt style="font-family:Montserrat, sans-serif; font-weight:500; font-size:13px; color:rgba(255,255,255,0.75);">{{ l.label }}</dt>
+            <dt style="font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:13px; color:rgba(255,255,255,0.75);">{{ l.label }}</dt>
           </div>
         </sc-for>
       </dl>
       <span style="margin-top:{{ secTop }}px; font-family:Montserrat, sans-serif; font-weight:600; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#AACC4A;">{{ commLabel }}</span>
       <ul aria-label="{{ commLabel }}" style="list-style:none; margin:20px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px;">
         <sc-for list="{{ communities }}" as="c" hint-placeholder-count="8">
-          <li style="display:flex; align-items:center; gap:8px; height:36px; padding:0 14px; border-radius:999px; background:rgba(255,255,255,0.1); font-family:Montserrat, sans-serif; font-weight:500; font-size:{{ chipSize }}px; color:#FFFFFF;"><i class="ph ph-map-pin" aria-hidden="true" style="font-size:14px; color:#AACC4A;"></i>{{ c }}</li>
+          <li style="display:flex; align-items:center; gap:8px; height:36px; padding:0 14px; border-radius:999px; background:rgba(255,255,255,0.1); font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:{{ chipSize }}px; color:#FFFFFF;"><i class="ph ph-map-pin" aria-hidden="true" style="font-size:14px; color:#AACC4A;"></i>{{ c }}</li>
         </sc-for>
       </ul>
     </div>
@@ -80,7 +80,7 @@ class Component extends DCLogic {
       mx: { mobile: 20, laptop: 56, desktop: 160 }[dev], padT: m ? 72 : 120, padB: m ? 72 : 120,
       cols: stack ? '1fr' : (d ? 'minmax(0, 773fr) minmax(0, 747fr)' : 'minmax(0, 628fr) minmax(0, 620fr)'), colGap: d ? 80 : 80,
       waveW: m ? 220 : (d ? 900 : 640), leafBot: d ? 40 : 40,
-      h2: m ? 28 : (d ? 52 : 44), introTop: m ? 20 : 28, introSize: m ? 18 : 18,
+      h2: m ? 28 : (d ? 52 : 44), introTop: m ? 20 : 28, introSize: m ? 16 : (dev === 'desktop' ? 17 : 16.5),
       statsTop: m ? 28 : 28, statPad: m ? '18px 16px' : '20px', statNum: m ? 20 : 24, statLabel: m ? 14 : 14,
       secTop: m ? 32 : 36, limitSize: m ? 15 : 17, chipSize: m ? 15 : 15,
       imgH: m ? '402px' : (stack ? '480px' : (d ? '731px' : '714px')),

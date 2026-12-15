@@ -12,13 +12,13 @@
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <style>#buscador-input::placeholder{color:#6B6B66} #buscador-input:focus{outline:none}</style>
 </helmet>
-<div ref="{{ ovRef }}" role="dialog" aria-modal="true" aria-label="Buscar en el sitio" data-lenis-prevent="true" onClick="{{ onBackdrop }}" style="position:fixed; inset:0; z-index:3000; box-sizing:border-box; padding:{{ padT }}px {{ padX }}px 24px; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; background:rgba(17,38,23,0.62); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); font-family:Montserrat, sans-serif;">
+<div ref="{{ ovRef }}" role="dialog" aria-modal="true" aria-label="Buscar en el sitio" data-lenis-prevent="true" onClick="{{ onBackdrop }}" style="position:fixed; inset:0; z-index:3000; box-sizing:border-box; padding:{{ padT }}px {{ padX }}px 24px; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; background:rgba(17,38,23,0.62); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); font-family:Montserrat, sans-serif; letter-spacing:-0.015em;">
   <div onClick="{{ stop }}" style="width:100%; max-width:800px; margin:0 auto; display:flex; flex-direction:column; gap:12px;">
     <div ref="{{ barRef }}" style="position:{{ barPos }}; top:0; z-index:1; display:flex; align-items:center; gap:12px; height:{{ inputH }}px; box-sizing:border-box; padding:0 10px 0 22px; border:2px solid #AACC4A; border-radius:16px; background:#FFFFFF; box-shadow:0 12px 40px rgba(10,23,14,0.25);">
       <i class="ph ph-magnifying-glass" aria-hidden="true" style="font-size:22px; color:#17331F;"></i>
-      <input id="buscador-input" type="search" autocomplete="off" value="{{ q }}" onChange="{{ onInput }}" onKeyDown="{{ onKey }}" placeholder="{{ placeholder }}" aria-label="Buscar" style="flex:1; min-width:0; height:100%; border:0; background:transparent; font-family:Montserrat, sans-serif; font-weight:500; font-size:{{ inputSize }}px; color:#17331F; caret-color:#17331F;">
+      <input id="buscador-input" type="search" autocomplete="off" value="{{ q }}" onChange="{{ onInput }}" onKeyDown="{{ onKey }}" placeholder="{{ placeholder }}" aria-label="Buscar" style="flex:1; min-width:0; height:100%; border:0; background:transparent; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:{{ inputSize }}px; color:#17331F; caret-color:#17331F;">
       <sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
-        <kbd style="padding:5px 8px; border:1px solid #DADAD5; border-radius:6px; font-family:Montserrat, sans-serif; font-size:12px; font-weight:500; color:#4D4D4A;">Esc</kbd>
+        <kbd style="padding:5px 8px; border:1px solid #DADAD5; border-radius:6px; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-size:12px; font-weight:500; color:#4D4D4A;">Esc</kbd>
       </sc-if>
       <button type="button" aria-label="Cerrar búsqueda" onClick="{{ close }}" style="flex:none; width:44px; height:44px; border:0; border-radius:999px; background:#F3F3F1; color:#17331F; font-size:18px; display:flex; align-items:center; justify-content:center; cursor:pointer;" style-hover="background:#E7E7E3;"><i class="ph ph-x" aria-hidden="true"></i></button>
     </div>
@@ -27,7 +27,7 @@
         <span style="display:block; padding:0 12px; font-weight:600; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#758434;">Búsquedas frecuentes</span>
         <div style="display:flex; flex-wrap:wrap; gap:8px; padding:14px 12px 0;">
           <sc-for list="{{ frequent }}" as="f" hint-placeholder-count="6">
-            <button type="button" onClick="{{ f.pick }}" style="display:flex; align-items:center; gap:8px; height:38px; padding:0 16px 0 14px; border:0; border-radius:999px; background:#F3F3F1; font-family:Montserrat, sans-serif; font-weight:500; font-size:14px; color:#17331F; cursor:pointer;" style-hover="background:#E7E7E3;"><i class="ph ph-clock-counter-clockwise" aria-hidden="true" style="font-size:14px; color:#6B6B66;"></i>{{ f.label }}</button>
+            <button type="button" onClick="{{ f.pick }}" style="display:flex; align-items:center; gap:8px; height:38px; padding:0 16px 0 14px; border:0; border-radius:999px; background:#F3F3F1; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:14px; color:#17331F; cursor:pointer;" style-hover="background:#E7E7E3;"><i class="ph ph-clock-counter-clockwise" aria-hidden="true" style="font-size:14px; color:#6B6B66;"></i>{{ f.label }}</button>
           </sc-for>
         </div>
       </sc-if>

@@ -20,7 +20,7 @@
     <sc-if value="{{ hasIcon }}" hint-placeholder-val="{{ false }}"><img src="{{ icon }}" alt="" aria-hidden="true" style="width:{{ iconW }}px; height:auto; display:block;"></sc-if>
     <sc-if value="{{ noIcon }}" hint-placeholder-val="{{ true }}"><i class="ph-duotone ph-hand-heart" aria-hidden="true" style="font-size:{{ iconW }}px; color:#AACC4A;"></i></sc-if>
     <h2 id="mision-titulo" style="margin:{{ h2Top }}px 0 0; font-family:Poppins, sans-serif; font-weight:700; font-size:{{ h2 }}px; line-height:1.15; letter-spacing:-0.02em; color:#17331F; max-width:{{ h2Max }}; text-wrap:balance;">{{ titleStart }} <span style="color:#758434;">{{ titleHighlight }}</span>{{ titleEnd }}</h2>
-    <p style="margin:{{ pTop }}px 0 0; font-family:Montserrat, sans-serif; font-weight:500; font-size:{{ pSize }}px; line-height:1.6; color:#4D4D4A; max-width:{{ pMax }}; text-wrap:pretty;">{{ body }}</p>
+    <p style="margin:{{ pTop }}px 0 0; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:{{ pSize }}px; line-height:1.6; color:#4D4D4A; max-width:{{ pMax }}; text-wrap:balance;">{{ body }}</p>
     <div style="margin-top:{{ btnTop }}px; display:flex; width:{{ btnW }}; justify-content:center;">
       <dc-import name="Button" variant="primario" label="{{ ctaLabel }}" href="{{ ctaHref }}" size="{{ btnSize }}" full-width="{{ isMobile }}" hint-size="272px,44px"></dc-import>
     </div>
@@ -37,7 +37,7 @@
   </div>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:null,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Variante&quot;},&quot;icon&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;titleStart&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Nuestra&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;titleHighlight&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;misión&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;titleEnd&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;, nuestra razón de ser&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;body&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Invertimos de manera eficiente, equitativa y transparente los recursos provenientes de la extracción minera, para mejorar la calidad de vida y el desarrollo de capacidades de la población, en armonía con el medio ambiente.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;ctaLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Conoce más sobre nosotros&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Botón&quot;},&quot;ctaHref&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Botón&quot;},&quot;photos&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{src,alt}[]&quot;,&quot;section&quot;:&quot;Galería&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;device&quot;:{&quot;editor&quot;:null,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;,&quot;laptop&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Variante&quot;},&quot;icon&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;titleStart&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Nuestra&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;titleHighlight&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;misión&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;titleEnd&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;, nuestra razón de ser&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;body&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Contribuimos al desarrollo sostenible y a mejorar la calidad de vida en nuestra zona de influencia, con una inversión social responsable, transparente y participativa que reduce brechas y genera oportunidades.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contenido&quot;},&quot;ctaLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Conoce más sobre nosotros&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Botón&quot;},&quot;ctaHref&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Botón&quot;},&quot;photos&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{src,alt}[]&quot;,&quot;section&quot;:&quot;Galería&quot;}}">
 class Component extends DCLogic {
   state = { auto: 'laptop' };
   rootRef = React.createRef();
@@ -88,7 +88,7 @@ class Component extends DCLogic {
       mx: { mobile: 24, laptop: 56, desktop: 160 }[dev],
       padT: m ? 80 : 140, padB: m ? 80 : 56, iconW: m ? 44 : 48,
       h2: m ? 28 : (d ? 56 : 44), h2Max: m ? '340px' : (d ? '640px' : '540px'), h2Top: m ? 14 : 20,
-      pTop: m ? 18 : 36, pSize: m ? 16 : 18, pMax: m ? 'none' : (d ? '600px' : '560px'),
+      pTop: m ? 18 : 36, pSize: m ? 16 : (dev === 'desktop' ? 17 : 16.5), pMax: m ? 'none' : (d ? '600px' : '560px'),
       btnTop: m ? 28 : 40, btnSize: m ? 'lg' : 'md', btnW: m ? '100%' : 'auto',
       galTop: m ? 40 : 112, galGap: 12, galH: m ? 170 : 260, photoR: 4,
       galDisplay: 'flex',
@@ -96,7 +96,7 @@ class Component extends DCLogic {
       photoW: m ? '255px' : 'auto',
       ctaLabel: p.ctaLabel ?? 'Conoce más sobre nosotros', ctaHref: p.ctaHref ?? 'Nosotros.dc.html',
       titleStart: p.titleStart ?? 'Nuestra', titleHighlight: p.titleHighlight ?? 'misión', titleEnd: p.titleEnd ?? ', nuestra razón de ser',
-      body: p.body ?? 'Invertimos de manera eficiente, equitativa y transparente los recursos provenientes de la extracción minera, para mejorar la calidad de vida y el desarrollo de capacidades de la población, en armonía con el medio ambiente.'
+      body: p.body ?? 'Contribuimos al desarrollo sostenible y a mejorar la calidad de vida en nuestra zona de influencia, con una inversión social responsable, transparente y participativa que reduce brechas y genera oportunidades.'
     };
   }
 }

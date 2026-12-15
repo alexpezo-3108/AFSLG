@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <style>a:focus:not(:focus-visible){outline:none !important}</style>
 </helmet>
-<footer ref="{{ rootRef }}" style="position:relative; width:100%; overflow:hidden; background:linear-gradient(180deg, #2C4D2D 0%, #1F3B23 55%, #17331F 100%); isolation:isolate; font-family:Montserrat, sans-serif; color:#FFFFFF;">
+<footer ref="{{ rootRef }}" style="position:relative; width:100%; overflow:hidden; background:linear-gradient(180deg, #2C4D2D 0%, #1F3B23 55%, #17331F 100%); isolation:isolate; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; color:#FFFFFF;">
 <div ref="{{ glowRef }}" aria-hidden="true" style="position:absolute; inset:0; z-index:0; pointer-events:none; opacity:0; transition:opacity .6s ease; background:radial-gradient(520px circle at var(--gx, 50%) var(--gy, 50%), rgba(170,204,74,0.10) 0%, rgba(170,204,74,0.04) 40%, rgba(170,204,74,0) 70%);"></div>
   <dc-import name="Patron" tone="dark" style="position:absolute; inset:0;" hint-size="100%,100%"></dc-import>
   <div aria-hidden="true" style="position:absolute; inset:0; opacity:0.08; mix-blend-mode:screen; pointer-events:none; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);"></div>
@@ -20,7 +20,7 @@
     <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
       <div style="display:flex; flex-direction:column; gap:16px; padding-bottom:32px;">
         <a href="{{ homeHref }}" aria-label="Fondo Social La Granja · Inicio" style="align-self:flex-start; display:flex;" style-focus="outline:3px solid #ECC725; outline-offset:4px;"><img src="assets/logo-fslg-blanco.png" alt="Asociación Fondo Social La Granja" style="height:50px; width:auto; display:block;"></a>
-        <p style="margin:0; font-weight:500; font-size:15px; line-height:1.6; color:rgba(255,255,255,0.85);">{{ description }}</p>
+        <p style="margin:0; font-weight:500; font-size:15px; line-height:1.6; color:rgba(255,255,255,0.85); text-wrap:balance;">{{ description }}</p>
         <p style="margin:8px 0 0; font-family:Poppins, sans-serif; font-weight:600; font-size:22px; line-height:1.3; letter-spacing:-0.01em;">{{ quoteStart }} <span style="color:#AACC4A;">{{ quoteHighlight }}</span> {{ quoteEnd }}</p>
       </div>
     </sc-if>
@@ -41,7 +41,7 @@
       <sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
         <div style="padding:{{ brandPad }}; border-right:{{ brandBorder }}; display:flex; flex-direction:column; gap:20px;">
           <a href="{{ homeHref }}" aria-label="Fondo Social La Granja · Inicio" style="align-self:flex-start; display:flex;" style-focus="outline:3px solid #ECC725; outline-offset:4px;"><img src="assets/logo-fslg-blanco.png" alt="Asociación Fondo Social La Granja" style="height:52px; width:auto; display:block;"></a>
-          <p style="margin:0; max-width:360px; font-weight:500; font-size:16px; line-height:1.65; color:rgba(255,255,255,0.85);">{{ description }}</p>
+          <p style="margin:0; max-width:360px; font-weight:500; font-size:clamp(16px, calc(15px + 0.1042vw), 17px); line-height:1.65; color:rgba(255,255,255,0.85); text-wrap:balance;">{{ description }}</p>
         </div>
       </sc-if>
       <div style="padding:{{ colsPad }}; display:grid; grid-template-columns:{{ linkCols }}; column-gap:{{ colGap }}px; row-gap:40px; justify-content:{{ colsJustify }};">
