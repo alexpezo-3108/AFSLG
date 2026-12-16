@@ -12,10 +12,10 @@
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <style>a:focus:not(:focus-visible),button:focus:not(:focus-visible),input:focus:not(:focus-visible){outline:none !important} .afslg-search::placeholder{color:rgba(255,255,255,0.7)}</style>
 </helmet>
-<div role="dialog" aria-modal="true" aria-label="Menú principal" data-lenis-prevent="true" style="position:fixed; inset:0; z-index:1000; overflow-y:auto; overscroll-behavior:contain; background:linear-gradient(180deg, #2C4D2D 0%, #1F3B23 55%, #17331F 100%); font-family:Montserrat, sans-serif; letter-spacing:-0.015em; color:#FFFFFF; isolation:isolate;">
+<div ref="{{ dlgRef }}" role="dialog" aria-modal="true" aria-label="Menú principal" data-lenis-prevent="true" style="position:fixed; inset:0; z-index:1000; overflow-y:auto; overscroll-behavior:contain; background:linear-gradient(180deg, #2C4D2D 0%, #1F3B23 55%, #17331F 100%); font-family:Montserrat, sans-serif; letter-spacing:-0.015em; color:#FFFFFF; isolation:isolate;">
   <dc-import name="Patron" tone="dark" style="position:fixed; inset:0; z-index:-1;" hint-size="100%,100%"></dc-import>
   <div aria-hidden="true" style="height:76px; border-bottom:1px solid rgba(255,255,255,0.14);"></div>
-  <div style="padding:24px 20px 40px; display:flex; flex-direction:column;">
+  <div data-menu-body="" style="padding:24px 20px 40px; display:flex; flex-direction:column;">
     <form role="search" onSubmit="{{ onSearch }}" style="position:relative; margin:0 0 20px;">
       <label for="menu-buscar" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);">Buscar en la web</label>
       <i class="ph ph-magnifying-glass" aria-hidden="true" style="position:absolute; left:20px; top:50%; transform:translateY(-50%); font-size:18px; color:rgba(255,255,255,0.85);"></i>
@@ -59,7 +59,27 @@
 const __R = s => { const t = String(s || ''); const M = [['Mesa de partes','Contacto.dc.html'],['Proveedores','Convocatorias.dc.html'],['Buz','Buzon.dc.html'],['rivacidad','Privacidad.dc.html'],['érminos','Terminos.dc.html'],['oticia','Noticias.dc.html'],['omunicado','Noticias.dc.html'],['onvocatoria','Convocatorias.dc.html'],['royecto','Proyectos.dc.html'],['eglament','Documentos.dc.html#reglamentos'],['arco normativo','Documentos.dc.html#marco'],['ctas','Documentos.dc.html#actas'],['uditor','Documentos.dc.html#auditorias'],['ocumento','Documentos.dc.html'],['osotros','Nosotros.dc.html'],['Qui','Nosotros.dc.html'],['Misi','Nosotros.dc.html'],['rganigrama','Nosotros.dc.html'],['ontacto','Contacto.dc.html'],['Inicio','Home.dc.html']]; const f = M.find(([k]) => t.includes(k)); return f ? f[1] : '#'; };
 class Component extends DCLogic {
   state = { docs: false };
+  dlgRef = React.createRef();
+  // Apertura: círculo que crece desde el botón Menú + opciones escalonadas. Cierre: el mismo recorrido a la inversa.
+  play(open) {
+    const el = this.dlgRef.current; if (!el || !el.animate) return;
+    (this._an || []).forEach(a => a.cancel()); this._an = [];
+    const run = (n, k, o) => this._an.push(n.animate(k, { fill: 'both', ...o }));
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { run(el, open ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }], { duration: 120 }); return; }
+    const at = ' at calc(100% - 68px) 40px)', small = 'circle(0px' + at, big = 'circle(' + Math.ceil(Math.hypot(innerWidth, innerHeight)) + 'px' + at;
+    const body = el.querySelector('[data-menu-body]'), nav = body && body.querySelector('nav');
+    if (!open) {
+      run(el, [{ clipPath: big }, { clipPath: small }], { duration: 400, easing: 'cubic-bezier(.5,0,.2,1)' });
+      body && run(body, [{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-out' });
+      return;
+    }
+    run(el, [{ clipPath: small }, { clipPath: big }], { duration: 620, easing: 'cubic-bezier(.4,0,.2,1)' });
+    const items = []; body && [...body.children].forEach(c => c === nav ? items.push(...c.children) : items.push(c));
+    items.forEach((c, i) => run(c, [{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 170 + i * 40, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }));
+  }
+  componentDidUpdate(prev) { const c = !!this.props.closing; if (prev && c !== !!prev.closing) this.play(!c); }
   componentDidMount() {
+    this.play(true);
     const sw = window.innerWidth - document.documentElement.clientWidth;
     this.prev = { o: document.body.style.overflow, pr: document.body.style.paddingRight };
     document.body.style.overflow = 'hidden';
@@ -79,6 +99,7 @@ class Component extends DCLogic {
   renderVals() {
     const n = this.props.openCalls ?? (window.afslgConv ? (window.afslgConv.get() === 'abierta' ? 1 : 0) : 1);
     return {
+      dlgRef: this.dlgRef,
       onClose: () => this.close(),
       onSearch: e => e.preventDefault(),
       hasOpen: n > 0, openLabel: n + (n == 1 ? ' abierta' : ' abiertas'),

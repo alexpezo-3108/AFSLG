@@ -20,8 +20,8 @@
 <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
   <div style="height:{{ mPh }};">
   <header style="position:{{ mPos }}; top:0; left:0; right:0; z-index:900; animation:{{ rowAnim }}; box-sizing:border-box; width:100%; padding:{{ mPadT }}px 16px 0 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; font-family:Montserrat, sans-serif; letter-spacing:-0.015em;">
-    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <dc-import name="MenuMovil" open-calls="{{ openCalls }}" on-close="{{ closeMenu }}" style="position:absolute; top:0; left:0; width:0; height:0;" hint-size="0px,0px"></dc-import>
+    <sc-if value="{{ menuShown }}" hint-placeholder-val="{{ false }}">
+      <dc-import name="MenuMovil" closing="{{ menuClosing }}" open-calls="{{ openCalls }}" on-close="{{ closeMenu }}" style="position:absolute; top:0; left:0; width:0; height:0;" hint-size="0px,0px"></dc-import>
     </sc-if>
     <a href="{{ homeHref }}" aria-label="Fondo Social La Granja · Inicio" style="position:relative; z-index:1001; display:flex; align-items:center; min-height:44px; border-radius:6px;" style-focus="outline:3px solid #ECC725; outline-offset:4px;">
       <sc-if value="{{ onImage }}" hint-placeholder-val="{{ true }}">
@@ -29,7 +29,7 @@
       </sc-if>
       <sc-if value="{{ isSolid }}" hint-placeholder-val="{{ false }}"><span style="display:flex; align-items:center; height:56px; padding:0 18px; box-sizing:border-box; border-radius:14px; border:2px solid #FFFFFF; background:linear-gradient(90deg, #17331F 0%, #32502A 45%, #758434 75%, #AACC4A 100%); box-shadow:0 4px 14px rgba(17,38,23,0.12);"><img src="assets/logo-fslg-blanco.png" alt="Asociación Fondo Social La Granja" style="height:30px; width:auto; display:block;"></span></sc-if>
     </a>
-    <div style="position:relative; z-index:1001; display:flex; align-items:center; gap:6px; padding:6px; border-radius:16px; background:{{ mGrpBg }}; box-shadow:{{ mGrpSh }};">
+    <div style="position:relative; z-index:1001; display:flex; align-items:center; gap:6px; padding:6px; border-radius:16px; background:{{ mGrpBg }}; box-shadow:{{ mGrpSh }}; transition:background .3s ease, box-shadow .3s ease;">
       <sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}">
       <button type="button" aria-label="Buscar" onClick="{{ onSearch }}" style="width:44px; height:44px; border:none; border-radius:11px; background:#F2F2EF; color:#17331F; font-size:20px; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background .2s;" style-hover="background:#E6E6E1;" style-focus="outline:3px solid #ECC725; outline-offset:3px;"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></button>
       </sc-if>
@@ -108,6 +108,7 @@ class Component extends DCLogic {
     nav.addEventListener('pointerleave', () => { ind.style.opacity = '0'; });
   }
   componentDidUpdate() { this.bindInd(); }
+  hideMenu() { if (!this.state.menu) return; this.setState({ menu: false, closing: true }); clearTimeout(this._mt); this._mt = setTimeout(() => this.setState({ closing: false }), 390); }
   componentDidMount() {
     this._cv = () => { this.forceUpdate(); setTimeout(() => { const el = this.rootRef.current; el && el.querySelectorAll('[data-nav-badge]').forEach(b => b.animate && b.animate([{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(1.35)', opacity: 1, offset: 0.55 }, { transform: 'scale(0.9)', offset: 0.78 }, { transform: 'scale(1)' }], { duration: 650, easing: 'cubic-bezier(.3,.7,.4,1)' })); }, 30); }; window.addEventListener('afslg-conv', this._cv);
     setTimeout(() => this.bindInd(), 50);
@@ -125,7 +126,7 @@ class Component extends DCLogic {
     this.ro.observe(el);
     this._measure(el.offsetWidth);
   }
-  componentWillUnmount() { window.removeEventListener('afslg-conv', this._cv); this._onScroll && window.removeEventListener('scroll', this._onScroll); clearInterval(this._iv); this._onWin && window.removeEventListener('resize', this._onWin); this.ro && this.ro.disconnect(); }
+  componentWillUnmount() { clearTimeout(this._mt); window.removeEventListener('afslg-conv', this._cv); this._onScroll && window.removeEventListener('scroll', this._onScroll); clearInterval(this._iv); this._onWin && window.removeEventListener('resize', this._onWin); this.ro && this.ro.disconnect(); }
   renderVals() {
     const p = this.props;
     const device = (p.device ?? 'laptop') === 'mobile' || this.state.narrow ? 'mobile' : (p.device ?? 'laptop');
@@ -164,10 +165,11 @@ class Component extends DCLogic {
       onSearch: p.onSearch || (() => this.setState({ search: true, menu: false })),
       searchOpen: !!this.state.search, closeSearch: () => this.setState({ search: false }),
       mGrpBg: this.state.menu ? 'transparent' : '#FFFFFF', mGrpSh: this.state.menu ? 'none' : '0 4px 14px rgba(17,38,23,0.12)', mBtnBg: this.state.menu ? '#FFFFFF' : 'linear-gradient(135deg, #32502A 0%, #17331F 100%)', mBtnFg: this.state.menu ? '#17331F' : '#FFFFFF', mBtnHov: this.state.menu ? '#EDEDEA' : 'linear-gradient(135deg, #2A4523 0%, #112617 100%)',
+      menuShown: this.state.menu || !!this.state.closing, menuClosing: !!this.state.closing,
       menuOpen: this.state.menu, menuClosed: !this.state.menu,
       menuLabel: this.state.menu ? 'Cerrar' : 'Menú', menuIcon: this.state.menu ? 'x' : 'list', menuAria: this.state.menu ? 'Cerrar menú' : 'Abrir menú',
-      onMenu: () => { this.setState(s => ({ menu: !s.menu })); p.onMenu && p.onMenu(); },
-      closeMenu: () => this.setState({ menu: false })
+      onMenu: () => { if (this.state.menu) this.hideMenu(); else { clearTimeout(this._mt); this.setState({ menu: true, closing: false }); } p.onMenu && p.onMenu(); },
+      closeMenu: () => this.hideMenu()
     };
   }
 }
