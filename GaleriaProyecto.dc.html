@@ -19,8 +19,8 @@
     <h2 id="galeria-titulo" style="margin:0; font-family:Poppins, sans-serif; font-weight:700; font-size:{{ h2 }}px; line-height:1.15; letter-spacing:-0.02em; color:#17331F;">{{ title }}</h2>
     <ul style="list-style:none; margin:0; padding:0; display:grid; grid-template-columns:{{ cols }}; gap:{{ gap }}px;">
       <sc-for list="{{ photos }}" as="g" hint-placeholder-count="6">
-        <li style="display:flex;">
-          <button type="button" onClick="{{ g.open }}" aria-label="{{ g.aria }}" style="position:relative; width:100%; aspect-ratio:{{ ratio }}; padding:0; border:0; border-radius:{{ radius }}px; overflow:hidden; background:#E2E2E2; cursor:zoom-in;" style-hover="filter:brightness(0.92);" style-focus="outline:3px solid #ECC725; outline-offset:3px;">
+        <li style="display:flex; grid-column:{{ g.span }};">
+          <button type="button" onClick="{{ g.open }}" aria-label="{{ g.aria }}" style="position:relative; width:100%; aspect-ratio:{{ g.ratio }}; padding:0; border:0; border-radius:{{ radius }}px; overflow:hidden; background:#E2E2E2; cursor:zoom-in;" style-hover="filter:brightness(0.92);" style-focus="outline:3px solid #ECC725; outline-offset:3px;">
             <sc-if value="{{ g.hasImage }}" hint-placeholder-val="{{ false }}"><img src="{{ g.src }}" alt="{{ g.alt }}" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;"></sc-if><sc-if value="{{ g.noImage }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position:absolute; inset:0; background:#ECECEA; display:flex; align-items:center; justify-content:center;"><i class="ph ph-image" style="font-size:32px; color:#A9A9A6;"></i></span></sc-if>
           </button>
         </li>
@@ -80,6 +80,9 @@ class Component extends DCLogic {
     const m = dev === 'mobile', d = dev === 'desktop';
     const raw = this.list();
     const photos = raw.map((g, i) => ({ ...g, alt: g.alt || 'Foto ' + (i + 1) + ' del proyecto', aria: 'Ampliar foto ' + (i + 1) + ' de ' + raw.length, hasImage: !!g.src, noImage: !g.src, open: e => { if (g.src) this.openAt(i, e); } }));
+    const cols = m ? 2 : 3, ratio = m ? '169 / 122' : '522 / 449';
+    // Móvil (2 columnas): con un número impar de fotos, la primera ocupa todo el ancho para no dejar una sola en la última fila
+    photos.forEach((g, i) => { const wide = m && photos.length % 2 === 1 && photos.length > 1 && i === 0; g.span = wide ? '1 / -1' : 'auto'; g.ratio = wide ? '16 / 9' : ratio; });
     const o = this.state.open;
     return {
       rootRef: this.rootRef, closeRef: this.closeRef, photos,
