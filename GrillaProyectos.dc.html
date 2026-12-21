@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./contenido.js?v=1"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -85,18 +86,10 @@ class Component extends DCLogic {
     const dev = isAuto ? this.state.auto : p.device;
     const m = dev === 'mobile', d = dev === 'desktop';
     const cols = isAuto ? (this.state.cols ?? 3) : (m ? 1 : 3);
-    const E = 'Educación', A = 'Agua y saneamiento', I = 'Infraestructura', P = 'Productivo';
-    const base = [
-      [A, 'Mantenimiento correctivo del sistema de agua potable de Pacopampa, El Rejo y Las Flores', 'Pacopampa · Querocoto', 'ago 2023'],
-      [I, 'Cobertura metálica sobre losa deportiva de la I.E. El Sauce', 'C.P. El Sauce', 'oct 2026'],
-      [P, 'Mantenimiento de 29 canales de regadío', 'Distrito de Querocoto', 'set 2026'],
-      [E, 'Aulas prefabricadas en la I.E. de La Pampa', 'C.P. La Pampa', 'ago 2026'],
-      [I, 'Salón multiuso comercial de la comunidad Checos', 'Comunidad Checos', 'jul 2026'],
-      [E, 'Expediente técnico de la I.E. Inicial N.° 10851', 'C.P. La Pampa', 'jul 2026']
-    ];
-    const all = p.items ?? Array.from({ length: 24 }, (_, i) => { const b = base[i % 6]; return { category: b[0], title: b[1], place: b[2], date: b[3] }; });
+    const D = window.AFSLG_DATA || {};
+    const all = p.items ?? (D.listaProyectos || []).map(x => ({ category: x.categoria, title: x.nombre, place: x.lugarCorto, date: (/prevista/i.test(x.fechaEtiqueta) ? 'Prev. ' : '') + x.fechaCorta, year: x.anio, image: x.portada || '', href: D.urlProyecto(x) }));
     const f = p.filter || {};
-    const list = all.filter(x => (!f.status || f.status === 'Todos' || x.category === f.status) && (!f.year || f.year === 'todos' || (x.date || '').endsWith(f.year)));
+    const list = all.filter(x => (!f.status || f.status === 'Todos' || x.category === f.status) && (!f.year || f.year === 'todos' || (x.year ? x.year === f.year : (x.date || '').endsWith(f.year))));
     const key = JSON.stringify(f);
     if (key !== this.state.key) setTimeout(() => this.setState({ key, shown: 6 }));
     const step = +(p.perPage ?? 6);

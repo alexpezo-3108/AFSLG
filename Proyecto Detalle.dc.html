@@ -6,11 +6,12 @@
 <style>html,body{background:#FDFCF8;margin:0}</style>
 <script type="speculationrules">{"prerender":[{"source":"document","where":{"and":[{"href_matches":"/*.dc.html"},{"not":{"href_matches":["/Home.dc.html","/index.html"]}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}],"prefetch":[{"source":"document","where":{"href_matches":"/*.dc.html"},"eagerness":"moderate"}]}</script>
 <title>Proyecto · Fondo Social La Granja</title>
-<meta name="description" content="Detalle del proyecto.">
+<meta name="description" content="Proyectos del Fondo Social La Granja en la zona de influencia de Querocoto, Chota.">
 <meta name="theme-color" content="#17331F">
 <link rel="icon" type="image/png" href="assets/isotipo-orquidea.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style id="afslg-critical">html{background:#FDFCF8}html:not(.afslg-done) main{opacity:0;animation:afslgFail 0s 7s forwards}@keyframes afslgFail{to{opacity:1}}</style>
+<script src="./contenido.js?v=1"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -22,12 +23,11 @@
 </helmet>
 <div style="display:flex; justify-content:center; width:100%;">
   <main style="width:{{ frameW }}; flex:none; zoom:{{ scale }}; background:#FDFCF8;">
-    <dc-import name="EncabezadoInterno" device="{{ device }}" variant="detalle" active="Proyectos" show-filters="false" breadcrumb="{{ breadcrumb }}" title="Mantenimiento correctivo del sistema de agua potable de Pacopampa, El Rejo y Las Flores" tag="Agua y saneamiento" tag-tone="green" date="Agosto 2023" date-prefix="" location="Querocoto, Chota" subtitle="Más de 415 personas de tres sectores del distrito de Querocoto cuentan hoy con un mejor servicio de agua potable." hint-size="100%,560px"></dc-import>
-    <dc-import name="ProyectoContenido" device="{{ device }}" hint-size="100%,1000px"></dc-import>
-    <dc-import name="Testimonios" device="{{ device }}" hint-size="100%,500px"></dc-import>
-    <dc-import name="GaleriaProyecto" device="{{ device }}" hint-size="100%,900px"></dc-import>
+    <dc-import name="EncabezadoInterno" device="{{ device }}" variant="detalle" active="Proyectos" show-filters="false" breadcrumb="{{ breadcrumb }}" title="{{ pr.nombre }}" tag="{{ pr.categoria }}" tag-tone="green" date="{{ pr.fecha }}" date-prefix="{{ datePrefix }}" location="{{ pr.lugarCorto }}" subtitle="{{ pr.subtitulo }}" hint-size="100%,560px"></dc-import>
+    <dc-import name="ProyectoContenido" device="{{ device }}" paragraphs="{{ pr.parrafos }}" data="{{ ficha }}" cover="{{ pr.portada }}" cover-alt="{{ pr.nombre }}" hint-size="100%,1000px"></dc-import>
+    <dc-import name="GaleriaProyecto" device="{{ device }}" photos="{{ photos }}" hint-size="100%,900px"></dc-import>
     <dc-import name="CompartirSeccion" device="{{ device }}" hint-size="100%,200px"></dc-import>
-    <dc-import name="OtrosProyectos" device="{{ device }}" hint-size="100%,700px"></dc-import>
+    <dc-import name="OtrosProyectos" device="{{ device }}" items="{{ otros }}" hint-size="100%,700px"></dc-import>
     <dc-import name="CtaCierre" device="{{ device }}" image="assets/fotos/proyectos-cta.webp" image-alt="Equipo del Fondo Social La Granja con la comunidad" hint-size="100%,574px"></dc-import>
     <dc-import name="Footer" device="{{ device }}" hint-size="100%,804px"></dc-import>
   </main>
@@ -39,7 +39,7 @@ class Component extends DCLogic {
   state = { vw: window.innerWidth };
   componentDidMount() {
     this.onR = () => this.setState({ vw: window.innerWidth }); window.addEventListener('resize', this.onR);
-    this.initLenis();
+    this.initLenis(); this.setTitle();
   }
   initLenis() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || this.lenis) return;
@@ -49,12 +49,30 @@ class Component extends DCLogic {
     this.raf = requestAnimationFrame(loop);
   }
   componentWillUnmount() { window.removeEventListener('resize', this.onR); clearTimeout(this.t); cancelAnimationFrame(this.raf); this.lenis && this.lenis.destroy(); window.__lenis = null; }
+  item() {
+    const D = window.AFSLG_DATA || {}, L = D.proyectos || [];
+    let slug = ''; try { slug = new URLSearchParams(location.search).get('p') || ''; } catch (e) {}
+    return (D.proyecto && D.proyecto(slug)) || L[0] || { nombre: 'Proyecto', categoria: '', fecha: '', fechaEtiqueta: 'Fecha', lugar: '', lugarCorto: '', subtitulo: '', estado: '', inversion: '', beneficiarios: '', parrafos: [], fotos: [], portada: '' };
+  }
+  componentDidUpdate() { this.setTitle(); }
+  setTitle() { const pr = this.item(); if (pr && pr.nombre) document.title = pr.nombre + ' · Fondo Social La Granja'; }
   renderVals() {
     const device = this.props.device ?? 'auto';
     const F = { mobile: 390, laptop: 1440, desktop: 1920 }[device];
+    const D = window.AFSLG_DATA || {}, pr = this.item();
     return {
       device, frameW: F ? F + 'px' : '100%', scale: F ? Math.min(1, this.state.vw / F) : 1,
-      breadcrumb: [{ label: 'Proyectos', href: 'Proyectos.dc.html' }, { label: 'Agua potable Pacopampa, El Rejo y Las Flores' }]
+      breadcrumb: [{ label: 'Proyectos', href: 'Proyectos.dc.html' }, { label: pr.nombre }],
+      pr, datePrefix: /prevista/i.test(pr.fechaEtiqueta) ? 'Culminación prevista: ' : '',
+      ficha: [
+        { label: 'Ubicación', value: pr.lugar },
+        { label: 'Estado', value: pr.estado },
+        { label: /prevista/i.test(pr.inversion) ? 'Inversión prevista' : 'Inversión', value: pr.inversion.replace(' (prevista)', '') },
+        { label: 'Beneficiarios', value: pr.beneficiarios },
+        { label: pr.fechaEtiqueta, value: pr.fecha }
+      ],
+      photos: pr.fotos.length ? pr.fotos.map(src => ({ src, alt: pr.nombre })) : [1, 2, 3, 4, 5, 6].map(() => ({ src: '', alt: '' })),
+      otros: (() => { const L = D.listaProyectos || [], i = L.indexOf(pr); return [L[(i + 1) % L.length], L[(i + 2) % L.length]].filter(x => x && x !== pr).map(x => ({ title: x.nombre, place: x.lugarCorto, date: (/prevista/i.test(x.fechaEtiqueta) ? 'Prev. ' : '') + x.fechaCorta, image: x.portada || '', href: D.urlProyecto(x) })); })()
     };
   }
 }

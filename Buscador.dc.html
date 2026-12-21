@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./contenido.js?v=1"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -121,7 +122,9 @@ class Component extends DCLogic {
     const q = norm(this.state.q.trim());
     if (!q) return null;
     const words = q.split(/\s+/);
-    return DATA.filter(d => { const h = norm(d.t + ' ' + d.meta + ' ' + d.g + ' ' + (d.kw || '')); return words.every(w => h.includes(w)); });
+    const C = window.AFSLG_DATA || {};
+    const extra = [...(C.noticias || []).map(x => ({ g: 'Noticias', t: x.titulo, meta: 'Noticia · ' + x.fechaCorta, kw: x.nombre + ' ' + x.lugar, icon: 'newspaper', href: C.urlNoticia(x) })), ...(C.listaProyectos || []).map(x => ({ g: 'Proyectos', t: x.nombre, meta: x.categoria + ' · ' + x.estado, kw: x.titulo + ' ' + x.lugar, icon: 'map-pin', href: C.urlProyecto(x) }))];
+    return [...DATA, ...extra].filter(d => { const h = norm(d.t + ' ' + d.meta + ' ' + d.g + ' ' + (d.kw || '')); return words.every(w => h.includes(w)); });
   }
   parts(t) {
     const q = norm(this.state.q.trim()); if (!q) return [{ t, dec: 'none' }];
@@ -131,7 +134,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const res = this.results();
-    const flat = res ? ['Documentos', 'Convocatorias', 'Noticias', 'Páginas'].flatMap(g => res.filter(r => r.g === g)) : QUICK;
+    const flat = res ? ['Documentos', 'Convocatorias', 'Proyectos', 'Noticias', 'Páginas'].flatMap(g => res.filter(r => r.g === g)) : QUICK;
     const act = Math.min(this.state.active, Math.max(0, flat.length - 1));
     const row = (d, i) => ({
       href: d.href, parts: this.parts(d.t), meta: d.meta, sel: i === act ? 'true' : 'false',
@@ -141,7 +144,7 @@ class Component extends DCLogic {
     });
     let groups;
     if (!res) groups = [{ label: 'Accesos rápidos', top: 0, rows: QUICK.map(row) }];
-    else { let k = 0, first = true; groups = ['Documentos', 'Convocatorias', 'Noticias', 'Páginas'].map(g => { const items = res.filter(r => r.g === g); if (!items.length) return null; const o = { label: g + ' · ' + items.length, top: first ? 0 : 20, rows: items.map(d => row(d, k++)) }; first = false; return o; }).filter(Boolean); }
+    else { let k = 0, first = true; groups = ['Documentos', 'Convocatorias', 'Proyectos', 'Noticias', 'Páginas'].map(g => { const items = res.filter(r => r.g === g); if (!items.length) return null; const o = { label: g + ' · ' + items.length, top: first ? 0 : 20, rows: items.map(d => row(d, k++)) }; first = false; return o; }).filter(Boolean); }
     const m = this.state.vw < 768, d = this.state.vw >= 1680;
     return {
       ovRef: this.ovRef, barRef: this.barRef, panRef: this.panRef, q: this.state.q, isIdle: !res, groups, isWide: !m,

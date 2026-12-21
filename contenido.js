@@ -1,0 +1,269 @@
+/* AFSLG · Contenido de proyectos y noticias.
+   Textos, cifras y fechas tal como los entregó la AFSLG (no modificar).
+   Fotos: agregar rutas en "portada" (primera foto) y "fotos" (galería). Vacío = marcador gris. */
+(function () {
+  var P = [
+ {
+  "num": "01",
+  "slug": "alimentacion-escolar",
+  "nombre": "Alimentación escolar · I.E. Ciro Guevara Pérez",
+  "titulo": "Fortalecemos el servicio de alimentación escolar en la I.E. Ciro Guevara Pérez de La Granja",
+  "subtitulo": "",
+  "estado": "Culminado (amoblamiento en marcha)",
+  "categoria": "Educación",
+  "lugar": "I.E. Ciro Guevara Pérez, centro poblado La Granja, distrito de Querocoto",
+  "lugarCorto": "C.P. La Granja",
+  "fechaEtiqueta": "Fecha",
+  "fecha": "18 de febrero de 2026",
+  "fechaCorta": "18 feb 2026",
+  "anio": "2026",
+  "orden": 20260218,
+  "inversion": "S/ 1 153 741",
+  "beneficiarios": "127 estudiantes",
+  "noticia": true,
+  "carpeta": "fotos/01-alimentacion-escolar/",
+  "portada": "",
+  "fotos": [],
+  "parrafos": [
+   "La Asociación Fondo Social La Granja (AFSLG) culminó la ejecución de dos módulos de infraestructura educativa destinados a mejorar las condiciones del servicio de alimentación escolar de la I.E. Ciro Guevara Pérez, beneficiando directamente a 127 estudiantes.",
+   "El proyecto comprende la construcción de un módulo de cocina y un módulo de comedor – aula de usos múltiples (SUM), diseñados para brindar espacios adecuados, seguros y funcionales a la comunidad educativa.",
+   "Con una inversión total de S/ 1 153 741, que comprende ambos módulos y su amoblamiento, esta intervención busca contribuir al bienestar de los estudiantes y generar mejores condiciones para su desarrollo y aprendizaje.",
+   "Actualmente, ambos módulos se encuentran culminados y el proceso de amoblamiento está en marcha, como parte de las acciones orientadas a garantizar su adecuada implementación.",
+   "Con este proyecto, la AFSLG reafirma su compromiso con el fortalecimiento de la educación, la mejora de la infraestructura educativa y el bienestar de las niñas, niños y adolescentes de su zona de influencia."
+  ]
+ },
+ {
+  "num": "02",
+  "slug": "puentes-pariamarca",
+  "nombre": "Puentes peatonales de Pariamarca",
+  "titulo": "Mejoramos la conectividad y seguridad de la población de Pariamarca con la construcción de cinco puentes peatonales",
+  "subtitulo": "",
+  "estado": "Culminado y liquidado",
+  "categoria": "Infraestructura",
+  "lugar": "Centro poblado Pariamarca, distrito de Querocoto, provincia de Chota, Cajamarca",
+  "lugarCorto": "C.P. Pariamarca",
+  "fechaEtiqueta": "Fecha",
+  "fecha": "10 de noviembre de 2025",
+  "fechaCorta": "10 nov 2025",
+  "anio": "2025",
+  "orden": 20251110,
+  "inversion": "S/ 460 578",
+  "beneficiarios": "1236 habitantes",
+  "noticia": true,
+  "carpeta": "fotos/02-puentes-pariamarca/",
+  "portada": "",
+  "fotos": [],
+  "parrafos": [
+   "La Asociación Fondo Social La Granja (AFSLG) culminó la construcción de cinco puentes peatonales de madera en el centro poblado Pariamarca, una intervención orientada a mejorar las condiciones de transitabilidad, conectividad y seguridad de sus habitantes.",
+   "Con una inversión total de S/ 460 578, el proyecto beneficia a 1236 habitantes, facilitando su desplazamiento cotidiano y contribuyendo a mejorar las condiciones de acceso a los servicios básicos y el desarrollo de sus actividades educativas, económicas y sociales.",
+   "Esta infraestructura busca reducir los riesgos durante el desplazamiento de la población, proporcionando mejores condiciones de accesibilidad y favoreciendo la integración de la comunidad.",
+   "Actualmente, el proyecto se encuentra culminado y liquidado, consolidándose como una intervención que contribuye a mejorar la calidad de vida de las familias de Pariamarca.",
+   "Con esta obra, la AFSLG reafirma su compromiso con el desarrollo sostenible de su zona de influencia, promoviendo proyectos de infraestructura que responden a las necesidades de la población y contribuyen a su bienestar."
+  ]
+ },
+ {
+  "num": "03",
+  "slug": "riego-la-iraca",
+  "nombre": "Riego tecnificado en La Iraca",
+  "titulo": "Fondo Social La Granja culmina importante proyecto de riego tecnificado en La Iraca, beneficiando a 188 productores",
+  "subtitulo": "",
+  "estado": "Culminado",
+  "categoria": "Productivo",
+  "lugar": "Localidad de La Iraca, centro poblado La Granja, distrito de Querocoto, provincia de Chota, departamento de Cajamarca",
+  "lugarCorto": "La Iraca · C.P. La Granja",
+  "fechaEtiqueta": "Fecha de culminación de obra",
+  "fecha": "24 de noviembre de 2026",
+  "fechaCorta": "24 nov 2026",
+  "anio": "2026",
+  "orden": 20261124,
+  "inversion": "S/ 8 348 073,67",
+  "beneficiarios": "188 productores",
+  "noticia": true,
+  "carpeta": "fotos/03-riego-la-iraca/",
+  "portada": "",
+  "fotos": [],
+  "parrafos": [
+   "La Asociación Fondo Social La Granja (AFSLG) culminó al 100 % la ejecución del proyecto “Creación del servicio de provisión de agua para riego en La Iraca del centro poblado La Granja”, con una inversión de S/ 8 348 073,67, contribuyendo al fortalecimiento de la actividad agropecuaria y al desarrollo económico de las familias beneficiarias.",
+   "El proyecto beneficia directamente a 188 productores mediante la implementación de ocho sistemas de riego tecnificado por aspersión, que permitirán irrigar 82,63 hectáreas de terrenos productivos, optimizando el aprovechamiento del recurso hídrico y mejorando las condiciones para la producción agropecuaria.",
+   "Entre sus principales componentes, la obra comprende la construcción de seis captaciones, 17,59 km de líneas de conducción y ocho reservorios con una capacidad total de almacenamiento de 4160 m³ de agua. Asimismo, contempla asistencia técnica integral orientada a garantizar la sostenibilidad de la intervención.",
+   "Durante su ejecución, el proyecto también contribuyó a dinamizar la economía mediante la generación de 21 800 jornales de trabajo, correspondientes a mano de obra calificada y no calificada.",
+   "Con la culminación de esta importante infraestructura, la AFSLG reafirma su compromiso con el desarrollo sostenible de su zona de influencia, promoviendo inversiones que contribuyan a mejorar la productividad, incrementar los ingresos de los productores y generar mejores oportunidades de desarrollo para las familias de Querocoto."
+  ]
+ },
+ {
+  "num": "04",
+  "slug": "instituto-querocoto",
+  "nombre": "Módulos prefabricados del IESTP Querocoto",
+  "titulo": "Fondo Social La Granja fortalece la educación superior técnica con la construcción de módulos prefabricados en Querocoto",
+  "subtitulo": "",
+  "estado": "Culminado y liquidado",
+  "categoria": "Educación",
+  "lugar": "Distrito de Querocoto, provincia de Chota, departamento de Cajamarca",
+  "lugarCorto": "Distrito de Querocoto",
+  "fechaEtiqueta": "Fecha de culminación de obra",
+  "fecha": "16 de enero de 2026",
+  "fechaCorta": "16 ene 2026",
+  "anio": "2026",
+  "orden": 20260116,
+  "inversion": "",
+  "beneficiarios": "116 estudiantes y docentes",
+  "noticia": true,
+  "carpeta": "fotos/04-instituto-querocoto/",
+  "portada": "",
+  "fotos": [],
+  "parrafos": [
+   "La Asociación Fondo Social La Granja (AFSLG) culminó al 100 % la ejecución del proyecto de construcción de ambientes prefabricados para el Instituto de Educación Superior Tecnológico Público Querocoto, con el objetivo de mejorar las condiciones de enseñanza y aprendizaje de los estudiantes del distrito.",
+   "El proyecto comprendió la construcción de dos módulos prefabricados con estructura metálica, que albergan tres aulas, un laboratorio, un almacén y servicios higiénicos. Estos espacios brindan mejores condiciones de infraestructura para el desarrollo de las actividades académicas y la formación técnica profesional.",
+   "Esta intervención beneficia directamente a 116 estudiantes y docentes de la institución educativa, contribuyendo al fortalecimiento de la educación superior tecnológica y generando mejores oportunidades de desarrollo profesional para los jóvenes del distrito.",
+   "Con la culminación y liquidación de este proyecto, la AFSLG reafirma su compromiso con el desarrollo sostenible de su zona de influencia, promoviendo inversiones que contribuyan a mejorar la calidad educativa y fortalecer las capacidades de la población."
+  ]
+ },
+ {
+  "num": "05",
+  "slug": "centro-salud-querocoto",
+  "nombre": "Módulo prefabricado del Centro de Salud de Querocoto",
+  "titulo": "Fondo Social La Granja fortalece los servicios de salud con la construcción de un módulo prefabricado en Querocoto",
+  "subtitulo": "",
+  "estado": "Culminado y liquidado",
+  "categoria": "Salud",
+  "lugar": "Distrito de Querocoto, provincia de Chota, departamento de Cajamarca",
+  "lugarCorto": "Distrito de Querocoto",
+  "fechaEtiqueta": "Fecha de culminación de obra",
+  "fecha": "30 de agosto de 2024",
+  "fechaCorta": "30 ago 2024",
+  "anio": "2024",
+  "orden": 20240830,
+  "inversion": "Superior a los S/ 570 000",
+  "beneficiarios": "Aproximadamente 8500 habitantes",
+  "noticia": false,
+  "carpeta": "fotos/05-centro-salud-querocoto/",
+  "portada": "",
+  "fotos": [],
+  "parrafos": [
+   "La Asociación Fondo Social La Granja (AFSLG) culminó al 100 % la ejecución del proyecto de construcción de un módulo prefabricado para el Centro de Salud de Querocoto, establecimiento de categoría I-3, con el objetivo de ampliar su capacidad operativa y mejorar las condiciones de atención a la población.",
+   "Con una inversión superior a los S/ 570 000, el proyecto comprendió la construcción de seis ambientes destinados a consultorio médico, consultorio de psicología, tópico de emergencias, observación de emergencias, atención diferenciada y gerencia. Asimismo, incluyó la implementación de sistemas de agua y saneamiento, instalaciones eléctricas, conectividad y videovigilancia.",
+   "Esta intervención beneficia a aproximadamente 8500 habitantes del distrito de Querocoto y sus caseríos, contribuyendo a mejorar el acceso a servicios de salud en condiciones más adecuadas, seguras y oportunas.",
+   "Con la culminación y liquidación de esta obra, la AFSLG reafirma su compromiso con el bienestar de la población, promoviendo inversiones orientadas al fortalecimiento de los servicios básicos de salud y a la mejora de la calidad de vida de las comunidades de su zona de influencia."
+  ]
+ },
+ {
+  "num": "06",
+  "slug": "ganaderia-la-iraca",
+  "nombre": "Ganadería y producción lechera en La Iraca",
+  "titulo": "Fondo Social La Granja fortalece la actividad ganadera y la producción lechera en La Iraca",
+  "subtitulo": "",
+  "estado": "En ejecución",
+  "categoria": "Productivo",
+  "lugar": "Caserío La Iraca, centro poblado La Granja, distrito de Querocoto, provincia de Chota, departamento de Cajamarca",
+  "lugarCorto": "La Iraca · C.P. La Granja",
+  "fechaEtiqueta": "Fecha prevista de culminación del proyecto",
+  "fecha": "30 de abril de 2027",
+  "fechaCorta": "30 abr 2027",
+  "anio": "2027",
+  "orden": 20270430,
+  "inversion": "Superior a los S/ 5,4 millones",
+  "beneficiarios": "206 familias",
+  "noticia": false,
+  "carpeta": "fotos/06-ganaderia-la-iraca/",
+  "portada": "",
+  "fotos": [],
+  "parrafos": [
+   "La Asociación Fondo Social La Granja (AFSLG) viene ejecutando el proyecto de mejoramiento de los servicios de apoyo al desarrollo productivo en ganado vacuno en la localidad de La Iraca, con el objetivo de fortalecer la cadena productiva de la leche, mejorar la productividad ganadera y contribuir al desarrollo económico de las familias beneficiarias.",
+   "Con una inversión superior a los S/ 5,4 millones, el proyecto contempla la instalación de 99,84 hectáreas de pastos mejorados, la transferencia de embriones en 72 ejemplares de ganado vacuno, la adquisición de kits e insumos de sanidad animal y la prestación de asistencia técnica especializada a los productores locales.",
+   "Esta intervención beneficia directamente a 206 familias, promoviendo el mejoramiento genético del ganado, el fortalecimiento de las capacidades técnicas de los productores y la implementación de buenas prácticas ganaderas que contribuyan a incrementar la producción lechera y mejorar sus ingresos económicos.",
+   "A través de este proyecto, la AFSLG reafirma su compromiso con el desarrollo productivo sostenible, impulsando iniciativas que fortalezcan las actividades económicas locales y generen mejores oportunidades para las familias de su zona de influencia."
+  ]
+ },
+ {
+  "num": "07",
+  "slug": "becas-inspira",
+  "nombre": "Programa Becas Inspira",
+  "titulo": "Fondo Social La Granja impulsa el futuro profesional de los jóvenes de Querocoto a través del programa Becas Inspira",
+  "subtitulo": "Con una inversión prevista de S/ 4,1 millones, el programa promueve el acceso y la continuidad de estudios superiores de los jóvenes del distrito, registrando 65 beneficiarios de Becas Inicio entre las promociones 2025 y 2026.",
+  "estado": "En ejecución",
+  "categoria": "Educación",
+  "lugar": "Distrito de Querocoto, provincia de Chota, departamento de Cajamarca",
+  "lugarCorto": "Distrito de Querocoto",
+  "fechaEtiqueta": "Periodo de ejecución",
+  "fecha": "agosto de 2025 – julio de 2032",
+  "fechaCorta": "ago 2025 – jul 2032",
+  "anio": "2025",
+  "orden": 20250801,
+  "inversion": "S/ 4,1 millones (prevista)",
+  "beneficiarios": "65 beneficiarios de Becas Inicio (promociones 2025 y 2026)",
+  "noticia": true,
+  "carpeta": "fotos/07-becas-inspira/",
+  "portada": "",
+  "fotos": [],
+  "parrafos": [
+   "La Asociación Fondo Social La Granja (AFSLG), comprometida con el fortalecimiento de la educación y el desarrollo del talento local, viene implementando el programa educativo «Becas Inspira», una iniciativa que busca brindar mayores oportunidades de acceso, permanencia y culminación de estudios superiores técnicos y universitarios a los jóvenes del distrito de Querocoto.",
+   "El programa contempla dos modalidades de intervención:",
+   {
+    "lista": [
+     {
+      "b": "Becas Inicio",
+      "t": ": dirigidas a estudiantes que culminan la educación secundaria ocupando hasta el quinto puesto en el orden de mérito."
+     },
+     {
+      "b": "Becas Continuidad",
+      "t": ": dirigidas a jóvenes que ingresaron a instituciones públicas de educación superior y mantienen un promedio ponderado por ciclo igual o superior a 12."
+     }
+    ]
+   },
+   "A través de la modalidad Becas Inicio, el programa ha beneficiado a 38 jóvenes de la promoción 2025 y 27 de la promoción 2026, quienes tienen la oportunidad de formarse en reconocidas instituciones de educación superior, como la Universidad Señor de Sipán, la Universidad Tecnológica del Perú, CETEMIN, SENATI y Valle Grande.",
+   "La intervención contempla el apoyo a carreras técnicas de hasta tres años y carreras universitarias de hasta siete años, promoviendo la formación de futuros profesionales y el fortalecimiento del capital humano del distrito.",
+   "Mediante el programa Becas Inspira, la AFSLG reafirma su compromiso con la educación como motor de transformación social, generando oportunidades que permitan a los jóvenes alcanzar sus metas profesionales y contribuir al desarrollo sostenible de sus comunidades."
+  ]
+ },
+ {
+  "num": "08",
+  "slug": "kits-escolares",
+  "nombre": "Kits escolares y materiales educativos",
+  "titulo": "Fondo Social La Granja fortalece la educación de Querocoto con la entrega de kits escolares y materiales educativos",
+  "subtitulo": "Con una inversión de S/ 687 040, la iniciativa benefició a 2100 estudiantes y 68 instituciones educativas de los niveles de inicial, primaria y secundaria del distrito.",
+  "estado": "Culminado",
+  "categoria": "Educación",
+  "lugar": "Distrito de Querocoto, provincia de Chota, departamento de Cajamarca",
+  "lugarCorto": "Distrito de Querocoto",
+  "fechaEtiqueta": "Fecha de culminación",
+  "fecha": "abril de 2026",
+  "fechaCorta": "abr 2026",
+  "anio": "2026",
+  "orden": 20260401,
+  "inversion": "S/ 687 040",
+  "beneficiarios": "2100 estudiantes y 68 instituciones educativas",
+  "noticia": true,
+  "carpeta": "fotos/08-kits-escolares/",
+  "portada": "assets/fotos/home-noticia-destacada.webp",
+  "fotos": [],
+  "parrafos": [
+   "La Asociación Fondo Social La Granja (AFSLG) culminó la entrega de kits escolares y materiales educativos a estudiantes e instituciones educativas de Educación Básica Regular (EBR) del distrito de Querocoto, con el propósito de mejorar las condiciones de enseñanza y aprendizaje de niñas, niños y adolescentes.",
+   "La intervención comprendió dos componentes principales:",
+   {
+    "lista": [
+     {
+      "b": "Entrega de kits escolares a estudiantes",
+      "t": ": conformados por mochilas, cuadernos, lápices, colores, cartucheras y otros útiles escolares, seleccionados de acuerdo con las necesidades de cada nivel educativo."
+     },
+     {
+      "b": "Entrega de materiales a instituciones educativas",
+      "t": ": destinados a fortalecer las actividades pedagógicas de los docentes, mediante la dotación de recursos didácticos, juegos educativos, materiales de escritorio y otros insumos para el desarrollo de las sesiones de aprendizaje."
+     }
+    ]
+   },
+   "Esta iniciativa benefició directamente a 2100 estudiantes de 68 instituciones educativas del distrito, contribuyendo a reducir la carga económica de las familias y facilitando el acceso a recursos esenciales para el desarrollo de las actividades escolares.",
+   "Con esta intervención, la AFSLG reafirma su compromiso con una educación de calidad y con igualdad de oportunidades, promoviendo mejores condiciones para el aprendizaje y el desarrollo integral de los estudiantes de su zona de influencia."
+  ]
+ }
+];
+  var D = window.AFSLG_DATA = window.AFSLG_DATA || {};
+  D.proyectos = P;
+  D.proyecto = function (slug) { for (var i = 0; i < P.length; i++) if (P[i].slug === slug) return P[i]; return null; };
+  D.urlProyecto = function (x) { return 'Proyecto%20Detalle.dc.html?p=' + x.slug; };
+  D.urlNoticia = function (x) { return 'Noticia%20Detalle.dc.html?n=' + x.slug; };
+  /* Noticias: el hito de cada proyecto marcado como noticia, de la más reciente a la más antigua */
+  D.noticias = P.filter(function (x) { return x.noticia; }).slice().sort(function (a, b) { return b.orden - a.orden; });
+  D.extracto = function (x) { if (x.subtitulo) return x.subtitulo; var t = x.parrafos[0]; return typeof t === 'string' ? t : ''; };
+  /* Proyectos: primero los que están en ejecución, luego del más reciente al más antiguo */
+  D.listaProyectos = P.slice().sort(function (a, b) { var ea = /ejecuci/i.test(a.estado) ? 1 : 0, eb = /ejecuci/i.test(b.estado) ? 1 : 0; return (eb - ea) || (b.orden - a.orden); });
+})();

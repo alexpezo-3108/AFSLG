@@ -11,6 +11,7 @@
 <link rel="icon" type="image/png" href="assets/isotipo-orquidea.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style id="afslg-critical">html{background:#FDFCF8}html:not(.afslg-done) main{opacity:0;animation:afslgFail 0s 7s forwards}@keyframes afslgFail{to{opacity:1}}</style>
+<script src="./contenido.js?v=1"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -22,9 +23,10 @@
 </helmet>
 <div style="display:flex; justify-content:center; width:100%;">
   <main style="width:{{ frameW }}; flex:none; zoom:{{ scale }}; background:#FDFCF8;">
-    <dc-import name="EncabezadoInterno" device="{{ device }}" variant="detalle" active="Noticias" show-filters="false" breadcrumb="{{ breadcrumb }}" title="Entregamos kits escolares a estudiantes de nuestra zona de influencia" tag="Noticia" date="24 oct 2026" date-prefix="" location="C.P. La Granja" subtitle="Los kits llegaron a las instituciones educativas de los centros poblados para el inicio del año escolar, con útiles para inicial, primaria y secundaria." hint-size="100%,560px"></dc-import>
-    <dc-import name="ArticuloCuerpo" device="{{ device }}" hint-size="100%,2600px"></dc-import>
-        <dc-import name="CtaCierre" device="{{ device }}" image="assets/fotos/noticias-cta.webp" image-alt="Equipo del Fondo Social La Granja con la comunidad" hint-size="100%,574px"></dc-import>
+    <dc-import name="EncabezadoInterno" device="{{ device }}" variant="detalle" active="Noticias" show-filters="false" breadcrumb="{{ breadcrumb }}" title="{{ nt.titulo }}" tag="Noticia" date="{{ nt.fecha }}" date-prefix="" location="{{ nt.lugarCorto }}" subtitle="{{ nt.subtitulo }}" hint-size="100%,560px"></dc-import>
+    <dc-import name="ArticuloCuerpo" device="{{ device }}" hero="{{ nt.portada }}" hero-alt="{{ nt.titulo }}" blocks="{{ blocks }}" hint-size="100%,2600px"></dc-import>
+    <dc-import name="NoticiasRelacionadas" device="{{ device }}" items="{{ relacionadas }}" title-start="Más" title-highlight="noticias" hint-size="100%,700px"></dc-import>
+    <dc-import name="CtaCierre" device="{{ device }}" image="assets/fotos/noticias-cta.webp" image-alt="Equipo del Fondo Social La Granja con la comunidad" hint-size="100%,574px"></dc-import>
     <dc-import name="Footer" device="{{ device }}" hint-size="100%,804px"></dc-import>
   </main>
   <dc-import name="CookieBanner" style="position:absolute; width:0; height:0;" hint-size="0px,0px"></dc-import>
@@ -35,7 +37,7 @@ class Component extends DCLogic {
   state = { vw: window.innerWidth };
   componentDidMount() {
     this.onR = () => this.setState({ vw: window.innerWidth }); window.addEventListener('resize', this.onR);
-    this.initLenis();
+    this.initLenis(); this.setTitle();
   }
   initLenis() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || this.lenis) return;
@@ -45,12 +47,23 @@ class Component extends DCLogic {
     this.raf = requestAnimationFrame(loop);
   }
   componentWillUnmount() { window.removeEventListener('resize', this.onR); clearTimeout(this.t); cancelAnimationFrame(this.raf); this.lenis && this.lenis.destroy(); window.__lenis = null; }
+  item() {
+    const D = window.AFSLG_DATA || {}, L = D.noticias || [];
+    let slug = ''; try { slug = new URLSearchParams(location.search).get('n') || ''; } catch (e) {}
+    return L.find(x => x.slug === slug) || L[0] || { titulo: 'Noticia', nombre: 'Noticia', fecha: '', lugarCorto: '', subtitulo: '', parrafos: [], portada: '' };
+  }
+  componentDidUpdate() { this.setTitle(); }
+  setTitle() { const nt = this.item(); if (nt && nt.titulo) document.title = nt.titulo + ' · Fondo Social La Granja'; }
   renderVals() {
     const device = this.props.device ?? 'auto';
     const F = { mobile: 390, laptop: 1440, desktop: 1920 }[device];
+    const D = window.AFSLG_DATA || {}, nt = this.item();
     return {
       device, frameW: F ? F + 'px' : '100%', scale: F ? Math.min(1, this.state.vw / F) : 1,
-      breadcrumb: [{ label: 'Noticias', href: 'Noticias.dc.html' }, { label: 'Entrega de kits escolares' }]
+      breadcrumb: [{ label: 'Noticias', href: 'Noticias.dc.html' }, { label: nt.nombre }],
+      nt,
+      blocks: [...nt.parrafos.map(t => typeof t === 'string' ? { type: 'p', text: t } : { type: 'list', items: t.lista }), ...(D.urlProyecto && nt.slug ? [{ type: 'cta', label: 'Conoce el proyecto', text: nt.nombre, cta: 'Ver proyecto', href: D.urlProyecto(nt) }] : [])],
+      relacionadas: (D.noticias || []).filter(x => x !== nt).slice(0, 3).map(x => ({ type: 'Noticia', date: x.fechaCorta, title: x.titulo, excerpt: D.extracto(x), image: x.portada || '', imageAlt: '', href: D.urlNoticia(x) }))
     };
   }
 }

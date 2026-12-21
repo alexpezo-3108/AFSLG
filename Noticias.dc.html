@@ -11,6 +11,7 @@
 <link rel="icon" type="image/png" href="assets/isotipo-orquidea.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style id="afslg-critical">html{background:#FDFCF8}html:not(.afslg-done) main{opacity:0;animation:afslgFail 0s 7s forwards}@keyframes afslgFail{to{opacity:1}}</style>
+<script src="./contenido.js?v=1"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -23,7 +24,7 @@
 <div style="display:flex; justify-content:center; width:100%;">
   <main style="width:{{ frameW }}; flex:none; zoom:{{ scale }}; background:#FDFCF8;">
     <dc-import name="EncabezadoInterno" device="{{ device }}" active="Noticias" show-filters="true" filters="{{ chips }}" filter-label="{{ filterLabel }}" sheet-title="Filtrar noticias" years="{{ years }}" result-label="{{ resultLabel }}" search-placeholder="Buscar noticias o comunicados" status-prefix="Tipo" status-all-label="Todos" on-filter-change="{{ onFilter }}" breadcrumb="{{ breadcrumb }}" title="Noticias" subtitle="Entérate de las actividades, obras y comunicados del Fondo Social La Granja en nuestras comunidades." hint-size="100%,500px"></dc-import>
-    <sc-if value="{{ showFeatured }}" hint-placeholder-val="{{ true }}"><dc-import name="NoticiaDestacada" device="{{ device }}" image-alt="Entrega de mochilas y útiles escolares a estudiantes de la I.E. Ciro Guevara Pérez" hint-size="100%,560px"></dc-import></sc-if>
+    <sc-if value="{{ showFeatured }}" hint-placeholder-val="{{ true }}"><dc-import name="NoticiaDestacada" device="{{ device }}" type="{{ featured.type }}" date="{{ featured.date }}" title="{{ featured.title }}" excerpt="{{ featured.excerpt }}" image="{{ featured.image }}" image-alt="{{ featured.imageAlt }}" href="{{ featured.href }}" hint-size="100%,560px"></dc-import></sc-if>
     <dc-import name="GrillaNoticias" device="{{ device }}" filter="{{ filter }}" on-total="{{ onTotal }}" featured="{{ featured }}" hint-size="100%,2000px"></dc-import>
     <dc-import name="CtaCierre" device="{{ device }}" image="assets/fotos/noticias-cta.webp" image-alt="Equipo del Fondo Social La Granja con la comunidad" hint-size="100%,574px"></dc-import>
     <dc-import name="Footer" device="{{ device }}" hint-size="100%,804px"></dc-import>
@@ -51,9 +52,9 @@ class Component extends DCLogic {
     const F = { mobile: 390, laptop: 1440, desktop: 1920 }[device];
     return {
       device, frameW: F ? F + 'px' : '100%', scale: F ? Math.min(1, this.state.vw / F) : 1,
-      breadcrumb: [{ label: 'Noticias' }], chips: ['Todas', 'Noticias', 'Comunicados'], onFilter: f => this.setState({ filter: f }), filter: this.state.filter || {}, years: ['2026', '2025', '2024', '2023'], onTotal: n => this.setState({ total: n }), resultLabel: 'Ver ' + (this.state.total ?? 4) + ((this.state.total ?? 4) === 1 ? ' noticia' : ' noticias'), filterLabel: this.state.vw < 768 ? 'Busca o filtra las noticias' : 'Filtra por tipo y año',
+      breadcrumb: [{ label: 'Noticias' }], chips: ['Todas', 'Noticias', 'Comunicados'], onFilter: f => this.setState({ filter: f }), filter: this.state.filter || {}, years: [...new Set([...((window.AFSLG_DATA || {}).noticias || []).map(x => x.anio), '2025'])].sort().reverse(), onTotal: n => this.setState({ total: n }), resultLabel: 'Ver ' + (this.state.total ?? ((window.AFSLG_DATA || {}).noticias || []).length) + ((this.state.total ?? ((window.AFSLG_DATA || {}).noticias || []).length) === 1 ? ' noticia' : ' noticias'), filterLabel: this.state.vw < 768 ? 'Busca o filtra las noticias' : 'Filtra por tipo y año',
       showFeatured: (() => { const f = this.state.filter || {}; return !((f.status && f.status !== 'Todas') || (f.year && f.year !== 'todos') || (f.query || '').trim()); })(),
-      featured: { type: 'Noticia', date: '24 oct 2026', title: 'Entregamos kits escolares a estudiantes de nuestra zona de influencia', excerpt: 'Los kits llegaron a las instituciones educativas de los centros poblados para el inicio del año escolar.', imageAlt: 'Entrega de mochilas y útiles escolares a estudiantes de la I.E. Ciro Guevara Pérez' }
+      featured: (() => { const D = window.AFSLG_DATA || {}, x = (D.noticias || [])[0]; return x ? { type: 'Noticia', date: x.fechaCorta, year: x.anio, title: x.titulo, excerpt: D.extracto(x), image: x.portada || '', imageAlt: x.titulo, href: D.urlNoticia(x) } : null; })()
     };
   }
 }

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./contenido.js?v=1"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -21,6 +22,16 @@
     <article style="max-width:800px; margin:{{ bodyTop }}px auto 0; display:flex; flex-direction:column;">
       <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="6">
         <sc-if value="{{ b.isP }}" hint-placeholder-val="{{ true }}"><p style="margin:0 0 24px; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:{{ pSize }}px; line-height:1.72; color:#4D4D4A; text-wrap:pretty;">{{ b.text }}</p></sc-if>
+        <sc-if value="{{ b.isList }}" hint-placeholder-val="{{ false }}"><ul style="margin:-8px 0 24px; padding:0 0 0 22px; display:flex; flex-direction:column; gap:10px; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:{{ pSize }}px; line-height:1.65; color:#4D4D4A;">
+          <sc-for list="{{ b.items }}" as="li" hint-placeholder-count="2"><li style="padding-left:4px; text-wrap:pretty;"><strong style="font-weight:700; color:#32502A;">{{ li.b }}</strong>{{ li.t }}</li></sc-for>
+        </ul></sc-if>
+        <sc-if value="{{ b.isCta }}" hint-placeholder-val="{{ false }}"><aside style="margin:16px 0 32px; display:flex; flex-direction:{{ ctaDir }}; align-items:{{ ctaAlign }}; justify-content:space-between; gap:{{ ctaGap }}px; padding:{{ ctaPad }}; border-radius:20px; background:linear-gradient(160deg, #32502A 0%, #1E3B25 60%, #17331F 100%);">
+          <div style="display:flex; flex-direction:column; gap:6px; min-width:0;">
+            <span style="font-family:Montserrat, sans-serif; font-weight:700; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#AACC4A;">{{ b.label }}</span>
+            <span style="font-family:Poppins, sans-serif; font-weight:600; font-size:{{ ctaText }}px; line-height:1.3; color:#FFFFFF; text-wrap:pretty;">{{ b.text }}</span>
+          </div>
+          <dc-import name="Button" variant="primario-flecha" label="{{ b.cta }}" href="{{ b.href }}" hint-size="170px,44px"></dc-import>
+        </aside></sc-if>
         <sc-if value="{{ b.isH }}" hint-placeholder-val="{{ false }}"><h2 style="margin:{{ hTop }}px 0 20px; font-family:Poppins, sans-serif; font-weight:600; font-size:{{ hSize }}px; line-height:1.25; color:#32502A;">{{ b.text }}</h2></sc-if>
         <sc-if value="{{ b.isImg }}" hint-placeholder-val="{{ false }}">
           <figure style="margin:0 0 28px; display:flex; flex-direction:column; gap:12px;">
@@ -105,7 +116,7 @@ class Component extends DCLogic {
       { type: 'gallery', photos: [{}, {}, {}] }
     ]).map(b => ({
       text: '', caption: '', src: '', alt: '', value: '', label: '', ...b,
-      isP: b.type === 'p', isH: b.type === 'h2', isImg: b.type === 'img', isDato: b.type === 'dato', isGal: b.type === 'gallery', isDocs: b.type === 'docs', docs: (b.docs || []).map((d, i, A) => ({ ...d, last: i === A.length - 1 })),
+      isP: b.type === 'p', isH: b.type === 'h2', isList: b.type === 'list', items: b.items || [], isCta: b.type === 'cta', cta: b.cta || 'Ver proyecto', href: b.href || '#', isImg: b.type === 'img', isDato: b.type === 'dato', isGal: b.type === 'gallery', isDocs: b.type === 'docs', docs: (b.docs || []).map((d, i, A) => ({ ...d, last: i === A.length - 1 })),
       hasSrc: !!b.src, noSrc: !b.src,
       photos: (b.photos || []).map((g, i) => ({ src: '', alt: '', href: g.src || '#', ...g, hasSrc: !!g.src, noSrc: !g.src, label: 'Ver foto ' + (i + 1) }))
     }));
@@ -118,7 +129,7 @@ class Component extends DCLogic {
       imgRatio: m ? '16 / 9' : '800 / 440', galRatio: m ? '1 / 0.85' : '260 / 218',
       datoDir: m ? 'column' : 'row', datoAlign: m ? 'flex-start' : 'center', datoGap: m ? 14 : 28, datoPad: m ? '24px 24px 26px' : '32px 40px',
       datoNum: m ? 36 : 64, datoText: m ? 17 : 22, sepW: m ? '48px' : '1px', sepH: m ? '1px' : '72px',
-      shareSize: m ? 'sm' : 'md'
+      shareSize: m ? 'sm' : 'md', ctaDir: m ? 'column' : 'row', ctaAlign: m ? 'flex-start' : 'center', ctaGap: m ? 20 : 32, ctaPad: m ? '24px 24px 26px' : '28px 32px', ctaText: m ? 17 : 20
     };
   }
 }

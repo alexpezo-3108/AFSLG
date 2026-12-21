@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./contenido.js?v=1"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -65,12 +66,7 @@ class Component extends DCLogic {
     const dev = (p.device && p.device !== 'auto') ? p.device : this.state.auto;
     const m = dev === 'mobile';
     const stack = m || ((!p.device || p.device === 'auto') && this.state.stack);
-    const news = p.news ?? [
-      { image: 'assets/fotos/home-noticia-destacada.webp', imageAlt: 'Entrega de mochilas y útiles escolares a estudiantes de la I.E. Ciro Guevara Pérez', type: 'Noticia', title: 'Entregamos kits escolares a estudiantes de nuestra zona de influencia', excerpt: 'Más de 600 estudiantes de los centros poblados recibieron útiles para iniciar el año escolar con todo lo necesario.', date: '24 oct 2026', href: 'Noticia%20Detalle.dc.html' },
-      { type: 'Comunicado', title: 'Comunicado del Consejo Directivo de la Asociación Fondo Social La Granja', date: '30 may 2025', href: 'Comunicado%20Detalle.dc.html' },
-      { type: 'Noticia', title: 'Noticia 2', date: '18 oct 2026', href: 'Noticia%20Detalle.dc.html' },
-      { type: 'Noticia', title: 'Noticia 3', date: '10 oct 2026', href: 'Noticia%20Detalle.dc.html' },
-    ];
+    const news = p.news ?? ((window.AFSLG_DATA || {}).noticias || []).map(x => ({ type: 'Noticia', date: x.fechaCorta, title: x.titulo, excerpt: window.AFSLG_DATA.extracto(x), image: x.portada || '', imageAlt: '', href: window.AFSLG_DATA.urlNoticia(x), orden: x.orden })).slice(0, 4);
     const norm = n => ({ image: '', imageAlt: '', excerpt: '', ...n, href: (!n.href || n.href === '#') ? (n.type === 'Comunicado' ? 'Comunicado%20Detalle.dc.html' : 'Noticia%20Detalle.dc.html') : n.href });
     const rest = news.slice(1).map(norm);
     return { bodySz: m ? 16 : (dev === 'desktop' ? 17 : 16.5), 
