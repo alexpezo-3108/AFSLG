@@ -66,7 +66,7 @@ class Component extends DCLogic {
     const dev = (p.device && p.device !== 'auto') ? p.device : this.state.auto;
     const m = dev === 'mobile';
     const stack = m || ((!p.device || p.device === 'auto') && this.state.stack);
-    const news = p.news ?? ((window.AFSLG_DATA || {}).noticias || []).map(x => ({ type: 'Noticia', date: x.fechaCorta, title: x.tituloCorto, excerpt: window.AFSLG_DATA.extracto(x), image: x.portada || '', imageAlt: '', href: window.AFSLG_DATA.urlNoticia(x), orden: x.orden })).slice(0, 4);
+    const news = p.news ?? ((window.AFSLG_DATA || {}).publicaciones ? window.AFSLG_DATA.publicaciones().slice(0, 4) : []);
     const norm = n => ({ image: '', imageAlt: '', excerpt: '', ...n, href: (!n.href || n.href === '#') ? (n.type === 'Comunicado' ? 'Comunicado%20Detalle.dc.html' : 'Noticia%20Detalle.dc.html') : n.href });
     const rest = news.slice(1).map(norm);
     return { bodySz: m ? 16 : (dev === 'desktop' ? 17 : 16.5), 

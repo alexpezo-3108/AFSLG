@@ -23,7 +23,7 @@
       <div style="display:flex; flex-direction:column; align-items:flex-start; gap:{{ innerGap }}px; padding:{{ textPad }}; max-width:600px;">
         <div style="display:flex; align-items:center; flex-wrap:wrap; gap:14px; font-family:Montserrat, sans-serif; letter-spacing:-0.015em;">
           <span style="padding:5px 10px; border-radius:6px; background:linear-gradient(135deg, #F4DC6A 0%, #ECC725 55%, #DDB71A 100%); color:#17331F; font-weight:600; font-size:12px; letter-spacing:0.04em; text-transform:uppercase;">{{ type }}</span>
-          <span style="display:flex; align-items:center; gap:6px; font-weight:500; font-size:14px; color:#4D4D4A;"><i class="ph ph-calendar-blank" aria-hidden="true" style="font-size:15px;"></i><time datetime="{{ datetime }}">{{ date }}</time></span>
+          <sc-if value="{{ hasDate }}" hint-placeholder-val="{{ true }}"><span style="display:flex; align-items:center; gap:6px; font-weight:500; font-size:14px; color:#4D4D4A;"><i class="ph ph-calendar-blank" aria-hidden="true" style="font-size:15px;"></i><time datetime="{{ datetime }}">{{ date }}</time></span></sc-if>
         </div>
         <h2 style="margin:0; font-family:Poppins, sans-serif; font-weight:600; font-size:{{ h2 }}px; line-height:1.18; letter-spacing:-0.015em; color:#17331F; text-wrap:pretty;"><a href="{{ href }}" style="color:inherit; text-decoration:none;" style-hover="text-decoration:underline;" style-focus="outline:3px solid #ECC725; outline-offset:2px;">{{ title }}</a></h2>
         <p style="margin:0; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:clamp(16px, calc(15px + 0.1042vw), 17px); line-height:1.65; color:#4D4D4A; text-wrap:pretty; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;">{{ excerpt }}</p>
@@ -74,7 +74,7 @@ class Component extends DCLogic {
       textPad: m ? '0 8px 16px' : (stack ? '0 16px 24px' : '24px 32px 24px 0'), innerGap: m ? 16 : 20,
       h2: m ? 20 : (d ? 34 : 28), btnSize: m ? 'lg' : 'md',
       hasImage: !!image, noImage: !image, image, imageAlt: p.imageAlt ?? '',
-      type: p.type ?? 'Noticia', date: p.date ?? '24 oct 2026', datetime: p.datetime ?? '',
+      type: p.type ?? 'Noticia', date: p.date ?? '24 oct 2026', hasDate: !!(p.date ?? '24 oct 2026'), datetime: p.datetime ?? '',
       title: p.title ?? 'Entregamos kits escolares a estudiantes de nuestra zona de influencia',
       excerpt: p.excerpt ?? 'Los kits llegaron a las instituciones educativas de los centros poblados para el inicio del año escolar.',
       href: p.href ?? 'Noticia%20Detalle.dc.html', ctaLabel: p.ctaLabel ?? 'Leer noticia'

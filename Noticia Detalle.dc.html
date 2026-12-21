@@ -23,7 +23,7 @@
 </helmet>
 <div style="display:flex; justify-content:center; width:100%;">
   <main style="width:{{ frameW }}; flex:none; zoom:{{ scale }}; background:#FDFCF8;">
-    <dc-import name="EncabezadoInterno" device="{{ device }}" variant="detalle" active="Noticias" show-filters="false" breadcrumb="{{ breadcrumb }}" title="{{ nt.tituloCorto }}" tag="Noticia" date="{{ nt.fecha }}" date-prefix="" location="{{ nt.lugarCorto }}" subtitle="{{ nt.bajada }}" hint-size="100%,560px"></dc-import>
+    <dc-import name="EncabezadoInterno" device="{{ device }}" variant="detalle" active="Noticias" show-filters="false" breadcrumb="{{ breadcrumb }}" title="{{ nt.tituloCorto }}" tag="Noticia" date="{{ nt.noticiaFecha }}" date-prefix="" location="{{ nt.lugarCorto }}" subtitle="{{ nt.bajada }}" hint-size="100%,560px"></dc-import>
     <dc-import name="ArticuloCuerpo" device="{{ device }}" hero="{{ nt.portada }}" hero-alt="{{ nt.titulo }}" blocks="{{ blocks }}" hint-size="100%,2600px"></dc-import>
     <dc-import name="NoticiasRelacionadas" device="{{ device }}" items="{{ relacionadas }}" title-start="Más" title-highlight="noticias" hint-size="100%,700px"></dc-import>
     <dc-import name="CtaCierre" device="{{ device }}" image="assets/fotos/noticias-cta.webp" image-alt="Equipo del Fondo Social La Granja con la comunidad" hint-size="100%,574px"></dc-import>
@@ -62,8 +62,12 @@ class Component extends DCLogic {
       device, frameW: F ? F + 'px' : '100%', scale: F ? Math.min(1, this.state.vw / F) : 1,
       breadcrumb: [{ label: 'Noticias', href: 'Noticias.dc.html' }, { label: nt.nombre }],
       nt,
-      blocks: [...nt.parrafos.map(t => typeof t === 'string' ? { type: 'p', text: t } : { type: 'list', items: t.lista }), ...(D.urlProyecto && nt.slug ? [{ type: 'cta', label: 'Conoce el proyecto', text: nt.nombre, cta: 'Ver proyecto', href: D.urlProyecto(nt) }] : [])],
-      relacionadas: (D.noticias || []).filter(x => x !== nt).slice(0, 3).map(x => ({ type: 'Noticia', date: x.fechaCorta, title: x.tituloCorto, excerpt: D.extracto(x), image: x.portada || '', imageAlt: '', href: D.urlNoticia(x) }))
+      blocks: (() => {
+        // La noticia es el hito: 2 primeros bloques del texto del cliente (si el 2.º presenta una lista, la lista va completa) + "Ver proyecto"
+        const P = nt.parrafos || [], n = (typeof P[1] === 'string' && /:\s*$/.test(P[1]) && P[2] && P[2].lista) ? 3 : 2;
+        return [...P.slice(0, n).map(t => typeof t === 'string' ? { type: 'p', text: t } : { type: 'list', items: t.lista }), ...(D.urlProyecto && nt.slug ? [{ type: 'cta', label: 'Conoce el proyecto', text: nt.nombre, cta: 'Ver proyecto', href: D.urlProyecto(nt) }] : [])];
+      })(),
+      relacionadas: (D.publicaciones ? D.publicaciones() : []).filter(x => x.href !== (D.urlNoticia ? D.urlNoticia(nt) : '')).slice(0, 3)
     };
   }
 }

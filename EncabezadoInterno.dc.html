@@ -38,7 +38,7 @@
         <div style="display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:16px; font-family:Montserrat, sans-serif; letter-spacing:-0.015em;">
           <sc-if value="{{ hasTag }}" hint-placeholder-val="{{ false }}"><span style="padding:5px 10px; border-radius:6px; background:{{ tagBg }}; color:{{ tagFg }}; font-weight:600; font-size:12px; letter-spacing:0.04em; text-transform:uppercase;">{{ tag }}</span></sc-if>
           <sc-if value="{{ hasStatus }}" hint-placeholder-val="{{ true }}"><span style="display:flex; align-items:center; gap:6px; padding:5px 10px; border-radius:6px; background:{{ badgeBg }}; color:{{ badgeFg }}; font-weight:700; font-size:12px;"><sc-if value="{{ isOpenSt }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width:6px; height:6px; border-radius:50%; background:#AACC4A;"></span></sc-if>{{ statusLabel }}</span></sc-if>
-          <span style="display:flex; align-items:center; gap:6px; font-weight:500; font-size:15px; color:#4D4D4A;"><i class="ph ph-calendar-blank" aria-hidden="true" style="font-size:16px;"></i>{{ datePrefix }}<time datetime="{{ datetime }}">{{ date }}</time></span>
+          <sc-if value="{{ hasDate }}" hint-placeholder-val="{{ true }}"><span style="display:flex; align-items:center; gap:6px; font-weight:500; font-size:15px; color:#4D4D4A;"><i class="ph ph-calendar-blank" aria-hidden="true" style="font-size:16px;"></i>{{ datePrefix }}<time datetime="{{ datetime }}">{{ date }}</time></span></sc-if>
           <sc-if value="{{ hasLocation }}" hint-placeholder-val="{{ false }}"><span style="display:flex; align-items:center; gap:6px; font-weight:500; font-size:15px; color:#4D4D4A;"><i class="ph ph-map-pin" aria-hidden="true" style="font-size:16px;"></i>{{ location }}</span></sc-if>
         </div>
       </sc-if>
@@ -232,7 +232,7 @@ class Component extends DCLogic {
       hasMeta: !!(p.date || p.status || p.tag),
       hasTag: !!p.tag, tag: p.tag ?? '', tagBg: (p.tagTone === 'green' || p.tag === 'Comunicado') ? 'linear-gradient(135deg, #4C6E3B 0%, #32502A 55%, #22402A 100%)' : 'linear-gradient(135deg, #F4DC6A 0%, #ECC725 55%, #DDB71A 100%)', tagFg: (p.tagTone === 'green' || p.tag === 'Comunicado') ? '#FFFFFF' : '#17331F',
       datePrefix: p.datePrefix ?? 'Publicado el ', hasLocation: !!p.location, location: p.location ?? '', hasStatus: !!ST, statusLabel: ST ? ST[0] : '', badgeBg: ST ? ST[1] : '', badgeFg: ST ? ST[2] : '', isOpenSt: p.status === 'abierta',
-      date: p.date ?? '', datetime: p.datetime ?? '', subSize: m ? 16 : (dev === 'desktop' ? 17 : 16.5), subMax: d ? '760px' : '600px',
+      date: p.date ?? '', hasDate: !!p.date, datetime: p.datetime ?? '', subSize: m ? 16 : (dev === 'desktop' ? 17 : 16.5), subMax: d ? '760px' : '600px',
       title: p.title ?? 'Convocatorias',
       subtitle: p.subtitle ?? 'Conoce y participa en nuestros procesos de selección. Revisa las bases, las fechas clave y los resultados de cada convocatoria.',
       hasSubtitle: !!(p.subtitle ?? true),

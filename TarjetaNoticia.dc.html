@@ -22,7 +22,7 @@
       <span style="position:absolute; top:14px; left:14px; padding:5px 12px; border-radius:6px; background:linear-gradient(135deg, #F4DC6A 0%, #ECC725 55%, #DDB71A 100%); color:#17331F; font-family:Montserrat, sans-serif; font-weight:600; font-size:12px; letter-spacing:0.04em; text-transform:uppercase;">{{ type }}</span>
     </a>
     <div style="display:flex; flex-direction:column; align-items:flex-start; gap:{{ fGap }}px; padding:{{ fPad }};">
-      <span style="display:flex; align-items:center; gap:6px; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:14px; color:#707070;"><i class="ph ph-calendar-blank" aria-hidden="true" style="font-size:15px;"></i><time datetime="{{ datetime }}">{{ date }}</time></span>
+      <sc-if value="{{ hasDate }}" hint-placeholder-val="{{ true }}"><span style="display:flex; align-items:center; gap:6px; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:14px; color:#707070;"><i class="ph ph-calendar-blank" aria-hidden="true" style="font-size:15px;"></i><time datetime="{{ datetime }}">{{ date }}</time></span></sc-if>
       <h3 style="margin:0; font-family:Poppins, sans-serif; font-weight:600; font-size:{{ fTitle }}px; line-height:1.25; letter-spacing:-0.01em; color:#17331F; text-wrap:pretty;"><a href="{{ href }}" style="color:inherit; text-decoration:none;" style-hover="text-decoration:underline;" style-focus="outline:3px solid #ECC725; outline-offset:2px;">{{ title }}</a></h3>
       <p style="margin:0; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:clamp(16px, calc(15px + 0.1042vw), 17px); line-height:1.65; color:#4D4D4A; text-wrap:pretty; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;">{{ excerpt }}</p>
       <div style="margin-top:6px; display:flex;">
@@ -43,10 +43,10 @@
       </sc-if>
       <h3 style="margin:0; font-family:Poppins, sans-serif; font-weight:600; font-size:{{ cTitle }}px; line-height:1.3; color:#17331F; text-wrap:pretty;">{{ title }}</h3>
       <sc-if value="{{ isMd }}" hint-placeholder-val="{{ true }}">
-      <span style="display:flex; align-items:center; gap:6px; margin-top:4px; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:13px; color:#707070;"><i class="ph ph-calendar-blank" aria-hidden="true" style="font-size:14px;"></i><time datetime="{{ datetime }}">{{ date }}</time></span>
+      <sc-if value="{{ hasDate }}" hint-placeholder-val="{{ true }}"><span style="display:flex; align-items:center; gap:6px; margin-top:4px; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:13px; color:#707070;"><i class="ph ph-calendar-blank" aria-hidden="true" style="font-size:14px;"></i><time datetime="{{ datetime }}">{{ date }}</time></span></sc-if>
       </sc-if>
       <sc-if value="{{ isSm }}" hint-placeholder-val="{{ false }}">
-        <span style="display:flex; align-items:center; flex-wrap:wrap; gap:6px; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:13px; color:#707070;"><span style="font-weight:600; font-size:12px; letter-spacing:0.04em; text-transform:uppercase; color:#758434;">{{ type }}</span><span aria-hidden="true" style="color:#A9A9A6;">•</span><i class="ph ph-calendar-blank" aria-hidden="true" style="font-size:14px;"></i><time datetime="{{ datetime }}">{{ date }}</time></span>
+        <span style="display:flex; align-items:center; flex-wrap:wrap; gap:6px; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:13px; color:#707070;"><span style="font-weight:600; font-size:12px; letter-spacing:0.04em; text-transform:uppercase; color:#758434;">{{ type }}</span><sc-if value="{{ hasDate }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="color:#A9A9A6;">•</span><i class="ph ph-calendar-blank" aria-hidden="true" style="font-size:14px;"></i><time datetime="{{ datetime }}">{{ date }}</time></sc-if></span>
       </sc-if>
     </div>
     <sc-if value="{{ isMd }}" hint-placeholder-val="{{ true }}">
@@ -69,7 +69,7 @@ class Component extends DCLogic {
       type: p.type ?? 'Noticia',
       title: p.title ?? 'Entregamos kits escolares a estudiantes de nuestra zona de influencia',
       excerpt: p.excerpt ?? 'Más de 600 estudiantes de los centros poblados recibieron útiles para iniciar el año escolar con todo lo necesario.',
-      date: p.date ?? '24 oct 2026', datetime: p.datetime ?? '',
+      date: p.date ?? '24 oct 2026', hasDate: !!(p.date ?? '24 oct 2026'), datetime: p.datetime ?? '',
       href: p.href ?? 'Noticia%20Detalle.dc.html', ctaLabel: p.ctaLabel ?? 'Leer noticia',
       imgH: sm ? 200 : 400, fPad: sm ? '20px 12px 14px' : '28px 24px 24px', fGap: sm ? 12 : 14, fTitle: sm ? 19 : 24,
       cGap: sm ? 16 : 24, cPad: sm ? '12px' : '10px', thumb: sm ? 96 : 143, thumbMax: sm ? '96px' : 'none', thumbW: sm ? '96px' : 'clamp(143px, 36%, 240px)',
