@@ -322,6 +322,11 @@
  }
 ];
   var D = window.AFSLG_DATA = window.AFSLG_DATA || {};
+  /* Solo presentación: espacios no separables para que una cifra no se parta entre dos líneas
+     ("S/ 1 153 741", "4,1 millones", "2025 y 2026"). No cambia el texto visible. */
+  var NB = ' ';
+  D.nb = function (t) { return String(t).replace(/S\/ (?=\d)/g, 'S/' + NB).replace(/(\d) (?=\d{3}\b)/g, '$1' + NB).replace(/(\d) (millones|hectáreas|km|m³|ha|años)\b/g, '$1' + NB + '$2').replace(/(\d{4}) y (\d{4})/g, '$1 y' + NB + '$2'); };
+  (function fix(o) { for (var k in o) { if (/^(slug|carpeta|portada|num)$/.test(k)) continue; var v = o[k]; if (typeof v === 'string') o[k] = D.nb(v); else if (v && typeof v === 'object') fix(v); } })(P);
   D.proyectos = P;
   D.proyecto = function (slug) { for (var i = 0; i < P.length; i++) if (P[i].slug === slug) return P[i]; return null; };
   D.urlProyecto = function (x) { return 'Proyecto%20Detalle.dc.html?p=' + x.slug; };
