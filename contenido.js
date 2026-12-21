@@ -24,8 +24,16 @@
   "tituloCorto": "Nuevos módulos de cocina y comedor para la I.E. Ciro Guevara Pérez",
   "bajada": "Con una inversión de S/ 1 153 741, la obra beneficia a 127 estudiantes de La Granja con espacios adecuados y seguros para su alimentación escolar.",
   "carpeta": "fotos/01-alimentacion-escolar/",
-  "portada": "",
-  "fotos": [],
+  "portada": "assets/fotos/proyectos/01-alimentacion-escolar/00-portada.webp",
+  "fotos": [
+   "assets/fotos/proyectos/01-alimentacion-escolar/01.webp",
+   "assets/fotos/proyectos/01-alimentacion-escolar/02.webp",
+   "assets/fotos/proyectos/01-alimentacion-escolar/03.webp",
+   "assets/fotos/proyectos/01-alimentacion-escolar/04.webp",
+   "assets/fotos/proyectos/01-alimentacion-escolar/05.webp",
+   "assets/fotos/proyectos/01-alimentacion-escolar/06.webp",
+   "assets/fotos/proyectos/01-alimentacion-escolar/07.webp"
+  ],
   "parrafos": [
    "La Asociación Fondo Social La Granja (AFSLG) culminó la ejecución de dos módulos de infraestructura educativa destinados a mejorar las condiciones del servicio de alimentación escolar de la I.E. Ciro Guevara Pérez, beneficiando directamente a 127 estudiantes.",
    "El proyecto comprende la construcción de un módulo de cocina y un módulo de comedor – aula de usos múltiples (SUM), diseñados para brindar espacios adecuados, seguros y funcionales a la comunidad educativa.",
@@ -55,8 +63,12 @@
   "tituloCorto": "Cinco nuevos puentes peatonales para Pariamarca",
   "bajada": "La obra, con una inversión de S/ 460 578, mejora la seguridad y el acceso a servicios básicos de 1236 habitantes.",
   "carpeta": "fotos/02-puentes-pariamarca/",
-  "portada": "",
-  "fotos": [],
+  "portada": "assets/fotos/proyectos/02-puentes-pariamarca/00-portada.webp",
+  "fotos": [
+   "assets/fotos/proyectos/02-puentes-pariamarca/01.webp",
+   "assets/fotos/proyectos/02-puentes-pariamarca/02.webp",
+   "assets/fotos/proyectos/02-puentes-pariamarca/03.webp"
+  ],
   "parrafos": [
    "La Asociación Fondo Social La Granja (AFSLG) culminó la construcción de cinco puentes peatonales de madera en el centro poblado Pariamarca, una intervención orientada a mejorar las condiciones de transitabilidad, conectividad y seguridad de sus habitantes.",
    "Con una inversión total de S/ 460 578, el proyecto beneficia a 1236 habitantes, facilitando su desplazamiento cotidiano y contribuyendo a mejorar las condiciones de acceso a los servicios básicos y el desarrollo de sus actividades educativas, económicas y sociales.",
@@ -86,8 +98,15 @@
   "tituloCorto": "Culmina el proyecto de riego tecnificado en La Iraca",
   "bajada": "Ocho sistemas de riego por aspersión permitirán irrigar 82,63 hectáreas en beneficio de 188 productores, con una inversión de S/ 8 348 073,67.",
   "carpeta": "fotos/03-riego-la-iraca/",
-  "portada": "",
-  "fotos": [],
+  "portada": "assets/fotos/proyectos/03-riego-la-iraca/00-portada.webp",
+  "fotos": [
+   "assets/fotos/proyectos/03-riego-la-iraca/01.webp",
+   "assets/fotos/proyectos/03-riego-la-iraca/02.webp",
+   "assets/fotos/proyectos/03-riego-la-iraca/03.webp",
+   "assets/fotos/proyectos/03-riego-la-iraca/04.webp",
+   "assets/fotos/proyectos/03-riego-la-iraca/05.webp",
+   "assets/fotos/proyectos/03-riego-la-iraca/06.webp"
+  ],
   "parrafos": [
    "La Asociación Fondo Social La Granja (AFSLG) culminó al 100 % la ejecución del proyecto “Creación del servicio de provisión de agua para riego en La Iraca del centro poblado La Granja”, con una inversión de S/ 8 348 073,67, contribuyendo al fortalecimiento de la actividad agropecuaria y al desarrollo económico de las familias beneficiarias.",
    "El proyecto beneficia directamente a 188 productores mediante la implementación de ocho sistemas de riego tecnificado por aspersión, que permitirán irrigar 82,63 hectáreas de terrenos productivos, optimizando el aprovechamiento del recurso hídrico y mejorando las condiciones para la producción agropecuaria.",
@@ -117,8 +136,11 @@
   "tituloCorto": "Nuevas aulas y laboratorio para el Instituto Tecnológico de Querocoto",
   "bajada": "Dos módulos prefabricados con tres aulas, un laboratorio, un almacén y servicios higiénicos benefician a 116 estudiantes y docentes del IESTP Querocoto.",
   "carpeta": "fotos/04-instituto-querocoto/",
-  "portada": "",
-  "fotos": [],
+  "portada": "assets/fotos/proyectos/04-instituto-querocoto/00-portada.webp",
+  "fotos": [
+   "assets/fotos/proyectos/04-instituto-querocoto/01.webp",
+   "assets/fotos/proyectos/04-instituto-querocoto/02.webp"
+  ],
   "parrafos": [
    "La Asociación Fondo Social La Granja (AFSLG) culminó al 100 % la ejecución del proyecto de construcción de ambientes prefabricados para el Instituto de Educación Superior Tecnológico Público Querocoto, con el objetivo de mejorar las condiciones de enseñanza y aprendizaje de los estudiantes del distrito.",
    "El proyecto comprendió la construcción de dos módulos prefabricados con estructura metálica, que albergan tres aulas, un laboratorio, un almacén y servicios higiénicos. Estos espacios brindan mejores condiciones de infraestructura para el desarrollo de las actividades académicas y la formación técnica profesional.",
@@ -147,7 +169,7 @@
   "tituloCorto": "Fondo Social La Granja fortalece los servicios de salud con la construcción de un módulo prefabricado en Querocoto",
   "bajada": "",
   "carpeta": "fotos/05-centro-salud-querocoto/",
-  "portada": "",
+  "portada": "assets/fotos/proyectos/05-centro-salud-querocoto/00-portada.webp",
   "fotos": [],
   "parrafos": [
    "La Asociación Fondo Social La Granja (AFSLG) culminó al 100 % la ejecución del proyecto de construcción de un módulo prefabricado para el Centro de Salud de Querocoto, establecimiento de categoría I-3, con el objetivo de ampliar su capacidad operativa y mejorar las condiciones de atención a la población.",
@@ -177,8 +199,14 @@
   "tituloCorto": "Fondo Social La Granja fortalece la actividad ganadera y la producción lechera en La Iraca",
   "bajada": "",
   "carpeta": "fotos/06-ganaderia-la-iraca/",
-  "portada": "",
-  "fotos": [],
+  "portada": "assets/fotos/proyectos/06-ganaderia-la-iraca/00-portada.webp",
+  "fotos": [
+   "assets/fotos/proyectos/06-ganaderia-la-iraca/01.webp",
+   "assets/fotos/proyectos/06-ganaderia-la-iraca/02.webp",
+   "assets/fotos/proyectos/06-ganaderia-la-iraca/03.webp",
+   "assets/fotos/proyectos/06-ganaderia-la-iraca/04.webp",
+   "assets/fotos/proyectos/06-ganaderia-la-iraca/05.webp"
+  ],
   "parrafos": [
    "La Asociación Fondo Social La Granja (AFSLG) viene ejecutando el proyecto de mejoramiento de los servicios de apoyo al desarrollo productivo en ganado vacuno en la localidad de La Iraca, con el objetivo de fortalecer la cadena productiva de la leche, mejorar la productividad ganadera y contribuir al desarrollo económico de las familias beneficiarias.",
    "Con una inversión superior a los S/ 5,4 millones, el proyecto contempla la instalación de 99,84 hectáreas de pastos mejorados, la transferencia de embriones en 72 ejemplares de ganado vacuno, la adquisición de kits e insumos de sanidad animal y la prestación de asistencia técnica especializada a los productores locales.",
@@ -207,8 +235,16 @@
   "tituloCorto": "Becas Inspira: 65 jóvenes de Querocoto acceden a estudios superiores",
   "bajada": "Con una inversión prevista de S/ 4,1 millones, el programa promueve el acceso y la continuidad de estudios superiores de los jóvenes del distrito, registrando 65 beneficiarios de Becas Inicio entre las promociones 2025 y 2026.",
   "carpeta": "fotos/07-becas-inspira/",
-  "portada": "",
-  "fotos": [],
+  "portada": "assets/fotos/proyectos/07-becas-inspira/00-portada.webp",
+  "fotos": [
+   "assets/fotos/proyectos/07-becas-inspira/01.webp",
+   "assets/fotos/proyectos/07-becas-inspira/02.webp",
+   "assets/fotos/proyectos/07-becas-inspira/03.webp",
+   "assets/fotos/proyectos/07-becas-inspira/04.webp",
+   "assets/fotos/proyectos/07-becas-inspira/05.webp",
+   "assets/fotos/proyectos/07-becas-inspira/06.webp",
+   "assets/fotos/proyectos/07-becas-inspira/07.webp"
+  ],
   "parrafos": [
    "La Asociación Fondo Social La Granja (AFSLG), comprometida con el fortalecimiento de la educación y el desarrollo del talento local, viene implementando el programa educativo «Becas Inspira», una iniciativa que busca brindar mayores oportunidades de acceso, permanencia y culminación de estudios superiores técnicos y universitarios a los jóvenes del distrito de Querocoto.",
    "El programa contempla dos modalidades de intervención:",
@@ -250,8 +286,15 @@
   "tituloCorto": "Entregamos kits escolares a 2100 estudiantes de Querocoto",
   "bajada": "Con una inversión de S/ 687 040, la iniciativa benefició a 2100 estudiantes y 68 instituciones educativas de los niveles de inicial, primaria y secundaria del distrito.",
   "carpeta": "fotos/08-kits-escolares/",
-  "portada": "assets/fotos/home-noticia-destacada.webp",
-  "fotos": [],
+  "portada": "assets/fotos/proyectos/08-kits-escolares/00-portada.webp",
+  "fotos": [
+   "assets/fotos/proyectos/08-kits-escolares/01.webp",
+   "assets/fotos/proyectos/08-kits-escolares/02.webp",
+   "assets/fotos/proyectos/08-kits-escolares/03.webp",
+   "assets/fotos/proyectos/08-kits-escolares/04.webp",
+   "assets/fotos/proyectos/08-kits-escolares/05.webp",
+   "assets/fotos/proyectos/08-kits-escolares/06.webp"
+  ],
   "parrafos": [
    "La Asociación Fondo Social La Granja (AFSLG) culminó la entrega de kits escolares y materiales educativos a estudiantes e instituciones educativas de Educación Básica Regular (EBR) del distrito de Querocoto, con el propósito de mejorar las condiciones de enseñanza y aprendizaje de niñas, niños y adolescentes.",
    "La intervención comprendió dos componentes principales:",

@@ -25,7 +25,7 @@
   <main style="width:{{ frameW }}; flex:none; zoom:{{ scale }}; background:#FDFCF8;">
     <dc-import name="EncabezadoInterno" device="{{ device }}" variant="detalle" active="Proyectos" show-filters="false" breadcrumb="{{ breadcrumb }}" title="{{ pr.nombre }}" tag="{{ pr.categoria }}" tag-tone="green" date="{{ pr.fecha }}" date-prefix="{{ datePrefix }}" location="{{ pr.lugarCorto }}" subtitle="{{ pr.subtitulo }}" hint-size="100%,560px"></dc-import>
     <dc-import name="ProyectoContenido" device="{{ device }}" paragraphs="{{ pr.parrafos }}" data="{{ ficha }}" cover="{{ pr.portada }}" cover-alt="{{ pr.nombre }}" hint-size="100%,1000px"></dc-import>
-    <dc-import name="GaleriaProyecto" device="{{ device }}" photos="{{ photos }}" hint-size="100%,900px"></dc-import>
+    <sc-if value="{{ hasGallery }}" hint-placeholder-val="{{ true }}"><dc-import name="GaleriaProyecto" device="{{ device }}" photos="{{ photos }}" hint-size="100%,900px"></dc-import></sc-if>
     <dc-import name="CompartirSeccion" device="{{ device }}" hint-size="100%,200px"></dc-import>
     <dc-import name="OtrosProyectos" device="{{ device }}" items="{{ otros }}" hint-size="100%,700px"></dc-import>
     <dc-import name="CtaCierre" device="{{ device }}" image="assets/fotos/proyectos-cta.webp" image-alt="Equipo del Fondo Social La Granja con la comunidad" hint-size="100%,574px"></dc-import>
@@ -71,6 +71,7 @@ class Component extends DCLogic {
         { label: 'Beneficiarios', value: pr.beneficiarios },
         { label: pr.fechaEtiqueta, value: pr.fecha }
       ],
+      hasGallery: pr.fotos.length > 0 || !pr.portada,
       photos: pr.fotos.length ? pr.fotos.map(src => ({ src, alt: pr.nombre })) : [1, 2, 3, 4, 5, 6].map(() => ({ src: '', alt: '' })),
       otros: (() => { const L = D.listaProyectos || [], i = L.indexOf(pr); return [L[(i + 1) % L.length], L[(i + 2) % L.length]].filter(x => x && x !== pr).map(x => ({ title: x.nombre, place: x.lugarCorto, date: (/prevista/i.test(x.fechaEtiqueta) ? 'Prev. ' : '') + x.fechaCorta, image: x.portada || '', href: D.urlProyecto(x) })); })()
     };
