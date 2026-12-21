@@ -127,15 +127,7 @@ class Component extends DCLogic {
     const dev = isAuto ? this.state.auto : p.device;
     const m = dev === 'mobile', d = dev === 'desktop';
     const stack = m || (isAuto && this.state.stack);
-    const docs = (p.docs ?? [
-      { format: 'pdf', title: 'Términos de referencia', fileSize: '6 KB', href: 'assets/docs/conv3-terminos-de-referencia.pdf' },
-      { format: 'xls', title: 'Formato de consultas (Anexo A.3)', fileSize: '48 KB' },
-      { format: 'doc', title: 'Certificado de visita de campo (Anexo A.2)', fileSize: '36 KB' },
-      { format: 'pdf', title: 'Acta de verificación de ofertas', fileSize: '3 KB', href: 'assets/docs/conv3-acta-verificacion-ofertas.pdf' },
-      { format: 'pdf', title: 'Acta de otorgamiento de buena pro', fileSize: '3 KB', href: 'assets/docs/conv3-acta-otorgamiento-buena-pro.pdf' },
-      { format: 'pdf', title: 'Acta de consentimiento de buena pro', fileSize: '3 KB', href: 'assets/docs/conv3-acta-consentimiento-buena-pro.pdf' },
-      { format: 'pdf', title: 'Reglamento de Contrataciones vigente', fileSize: '81 KB', href: 'assets/documentos/DS-123-2010-EF-Reglamento.pdf' }
-    ]).map((x, i, a) => ({ href: x.format === 'pdf' ? 'assets/docs/comunicado-cd-26052025.pdf' : '#', ...x, last: i === a.length - 1 }));
+    const docs = (p.docs ?? []).map((x, i, a) => ({ href: '#', ...x, last: i === a.length - 1 }));
     const url = encodeURIComponent(p.shareUrl ?? location.href), txt = encodeURIComponent(p.shareText ?? document.title);
     const poster = p.poster || '';
     return {
@@ -156,8 +148,8 @@ class Component extends DCLogic {
       openPoster: e => { e.preventDefault(); window.afslgLightbox && window.afslgLightbox({ src: poster, alt: p.posterAlt ?? 'Afiche de la convocatoria' }); }, hasPoster: !!poster, noPoster: !poster, poster, posterAlt: p.posterAlt ?? 'Afiche de la convocatoria', posterHref: poster || '#', posterRatio: '1 / 1',
       docsTitle: p.docsTitle ?? 'Documentos',
       detailsTitle: p.detailsTitle ?? 'Detalles',
-      details: p.details ?? ['La Asociación Fondo Social La Granja convoca a personas jurídicas para ejecutar la obra de cobertura metálica sobre la losa deportiva de la I.E. del centro poblado El Sauce, en el distrito de Querocoto. La obra protegerá a los estudiantes del sol y la lluvia durante sus actividades escolares y deportivas.', 'Los interesados deben revisar los términos de referencia y presentar su oferta junto con los anexos completos. Las consultas se reciben por la mesa de partes virtual dentro del plazo indicado en el cronograma.'],
-      facts: p.facts ?? [{ k: 'Valor referencial', v: 'S/ 198 650,00' }, { k: 'Plazo de ejecución', v: '90 días calendario' }, { k: 'Ubicación', v: 'C.P. El Sauce, Querocoto' }, { k: 'Modalidad', v: 'Comparativo de precios' }],
+      details: p.details ?? [],
+      facts: p.facts ?? [],
       ...(() => {
         // Resultado del proceso: bloques {k, b:[{p}|{ul}], t:[tabla]} tal como vienen de la ficha del cliente
         const num = v => /^[\d.,\s]+$/.test(v);

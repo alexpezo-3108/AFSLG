@@ -55,7 +55,7 @@ class Component extends DCLogic {
     return (D.proyecto && D.proyecto(slug)) || L[0] || { nombre: 'Proyecto', categoria: '', fecha: '', fechaEtiqueta: 'Fecha', lugar: '', lugarCorto: '', subtitulo: '', estado: '', inversion: '', beneficiarios: '', parrafos: [], fotos: [], portada: '' };
   }
   componentDidUpdate() { this.setTitle(); }
-  setTitle() { const pr = this.item(); if (pr && pr.nombre) document.title = pr.nombre + ' · Fondo Social La Granja'; }
+  setTitle() { const pr = this.item(); if (pr && pr.nombre) { document.title = pr.nombre + ' · Fondo Social La Granja'; const m = document.querySelector('meta[name=description]'), d = pr.subtitulo || (typeof pr.parrafos[0] === 'string' ? pr.parrafos[0] : ''); if (m && d) m.setAttribute('content', d); } }
   renderVals() {
     const device = this.props.device ?? 'auto';
     const F = { mobile: 390, laptop: 1440, desktop: 1920 }[device];
