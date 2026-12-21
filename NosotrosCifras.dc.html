@@ -28,7 +28,7 @@
       <article style="position:relative; height:{{ h1b }}px; border-radius:20px; overflow:hidden; isolation:isolate; display:flex; flex-direction:column; justify-content:flex-end; gap:12px; padding:{{ quotePad }}; box-sizing:border-box;">
         <img src="{{ compromisoImg }}" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; z-index:-2;">
         <span aria-hidden="true" style="position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(23,51,31,0) 40%, rgba(23,51,31,0.6) 68%, rgba(23,51,31,0.92) 100%);"></span>
-        <span style="font-family:Montserrat, sans-serif; font-weight:600; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#C9E05A;">{{ eyebrow }}</span>
+        <span style="font-family:Montserrat, sans-serif; font-weight:600; font-size:clamp(12px, calc(9px + 0.2083vw), 13px); letter-spacing:0.08em; text-transform:uppercase; color:#C9E05A;">{{ eyebrow }}</span>
         <p style="margin:0; max-width:560px; font-family:Poppins, sans-serif; font-weight:600; font-size:{{ quoteSize }}px; line-height:1.25; color:#FFFFFF; text-wrap:pretty;">{{ quote }}</p>
       </article>
     </div>
@@ -53,7 +53,7 @@
       <button type="button" aria-label="Cerrar" onClick="{{ lbClose }}" style="position:absolute; top:20px; right:20px; width:48px; height:48px; border:0; border-radius:999px; background:#FFFFFF; color:#17331F; font-size:20px; display:flex; align-items:center; justify-content:center; cursor:pointer;"><i class="ph ph-x" aria-hidden="true"></i></button>
       <button type="button" aria-label="Foto anterior" onClick="{{ lbPrev }}" style="position:absolute; left:20px; top:50%; margin-top:-24px; width:48px; height:48px; border:0; border-radius:999px; background:rgba(255,255,255,0.16); color:#FFFFFF; font-size:20px; display:flex; align-items:center; justify-content:center; cursor:pointer;" style-hover="background:rgba(255,255,255,0.28);"><i class="ph ph-caret-left" aria-hidden="true"></i></button>
       <button type="button" aria-label="Foto siguiente" onClick="{{ lbNext }}" style="position:absolute; right:20px; top:50%; margin-top:-24px; width:48px; height:48px; border:0; border-radius:999px; background:rgba(255,255,255,0.16); color:#FFFFFF; font-size:20px; display:flex; align-items:center; justify-content:center; cursor:pointer;" style-hover="background:rgba(255,255,255,0.28);"><i class="ph ph-caret-right" aria-hidden="true"></i></button>
-      <span style="position:absolute; bottom:20px; left:0; right:0; text-align:center; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:14px; color:rgba(255,255,255,0.85);">{{ lbCount }}</span>
+      <span style="position:absolute; bottom:20px; left:0; right:0; text-align:center; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:clamp(14px, calc(8px + 0.4167vw), 16px); color:rgba(255,255,255,0.85);">{{ lbCount }}</span>
     </div>
   </sc-if>
   </section>
@@ -112,7 +112,7 @@ class Component extends DCLogic {
       statPad: m ? '24px' : (d ? '48px' : '48px'), smallPad: m ? '24px 20px' : '36px',
       quotePad: m ? '24px' : '40px',
       polTop: m ? -6 : -30, polRight: m ? -14 : -12, polW: m ? 'min(290px, 90%)' : (d ? 'min(472px, 62%)' : 'min(465px, 74%)'),
-      bigNum: m ? 36 : (d ? 64 : 60), midNum: m ? 36 : (d ? 64 : 56), labelSize: m ? 16 : (dev === 'desktop' ? 17 : 16.5),
+      bigNum: m ? 36 : (d ? 64 : 60), midNum: m ? 36 : (d ? 64 : 56), labelSize: m ? 16 : (dev === 'desktop' ? 18 : 16.5),
       quoteSize: m ? 20 : (d ? 28 : 24),
       orqTop: m ? 24 : (d ? 36 : 36), orqL: orqRight ? 'auto' : '36px', orqR: orqRight ? '28px' : 'auto', orqW: m ? 30 : 48,
       compromisoImg: p.compromisoImg || 'assets/fotos/nosotros-cifras-compromiso.webp', comunidadImg: p.comunidadImg || 'assets/fotos/nosotros-cifras-comunidad.webp',

@@ -32,13 +32,13 @@
         </sc-for>
         <div style="display:grid; grid-template-columns:{{ factCols }}; gap:12px; margin-top:8px;">
           <sc-for list="{{ facts }}" as="f" hint-placeholder-count="4">
-            <div style="display:flex; flex-direction:column; gap:4px; padding:16px 18px; border-radius:12px; background:#FFFFFF; box-shadow:0 1px 2px rgba(17,38,23,0.04);"><span style="font-family:Montserrat, sans-serif; font-weight:600; font-size:12px; letter-spacing:0.04em; text-transform:uppercase; color:#758434;">{{ f.k }}</span><span style="font-family:Poppins, sans-serif; font-weight:600; font-size:16px; line-height:1.35; color:#17331F;">{{ f.v }}</span></div>
+            <div style="display:flex; flex-direction:column; gap:4px; padding:16px 18px; border-radius:12px; background:#FFFFFF; box-shadow:0 1px 2px rgba(17,38,23,0.04);"><span style="font-family:Montserrat, sans-serif; font-weight:600; font-size:clamp(12px, calc(9px + 0.2083vw), 13px); letter-spacing:0.04em; text-transform:uppercase; color:#758434;">{{ f.k }}</span><span style="font-family:Poppins, sans-serif; font-weight:600; font-size:16px; line-height:1.35; color:#17331F;">{{ f.v }}</span></div>
           </sc-for>
         </div>
       </div>
       <div style="display:flex; flex-direction:{{ shareDir }}; align-items:{{ shareAlign }}; justify-content:space-between; gap:20px; padding:24px 0; border-top:1px solid #E2E2E2; border-bottom:1px solid #E2E2E2;">
         <div style="display:flex; flex-direction:{{ shareDir }}; align-items:{{ shareAlign }}; gap:{{ shareGap }}px;">
-          <span style="font-family:Montserrat, sans-serif; font-weight:700; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#758434;">Compartir</span>
+          <span style="font-family:Montserrat, sans-serif; font-weight:700; font-size:clamp(12px, calc(9px + 0.2083vw), 13px); letter-spacing:0.08em; text-transform:uppercase; color:#758434;">Compartir</span>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <sc-for list="{{ shares }}" as="s" hint-placeholder-count="6">
               <a href="{{ s.href }}" target="_blank" rel="noopener" aria-label="{{ s.label }}" style="width:44px; height:44px; border-radius:50%; background:{{ s.bg }}; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:22px; transition:filter .15s;" style-hover="filter:brightness(1.1);" style-focus="outline:3px solid #ECC725; outline-offset:2px;"><span aria-hidden="true" style="width:{{ s.sz }}px; height:{{ s.sz }}px; background:#FFFFFF; -webkit-mask:url({{ s.svg }}) center / contain no-repeat; mask:url({{ s.svg }}) center / contain no-repeat;"></span></a>
@@ -51,7 +51,7 @@
     <aside aria-label="Afiche de la convocatoria" style="order:{{ asideOrder }}; position:{{ asidePos }}; top:{{ asideTop }}px; display:flex; flex-direction:column; gap:12px; padding:12px; border-radius:20px; background:#FFFFFF; box-shadow:0 1px 2px rgba(17,38,23,0.04);">
       <div style="position:relative; aspect-ratio:{{ posterRatio }}; border-radius:12px; overflow:hidden; background:#ECECEA; display:flex; align-items:center; justify-content:center;">
         <sc-if value="{{ hasPoster }}" hint-placeholder-val="{{ false }}"><img src="{{ poster }}" alt="{{ posterAlt }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;"></sc-if>
-        <sc-if value="{{ noPoster }}" hint-placeholder-val="{{ true }}"><span style="display:flex; flex-direction:column; align-items:center; gap:8px; color:#A9A9A6; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:13px;"><i class="ph ph-image" aria-hidden="true" style="font-size:36px;"></i>Afiche de la convocatoria</span></sc-if>
+        <sc-if value="{{ noPoster }}" hint-placeholder-val="{{ true }}"><span style="display:flex; flex-direction:column; align-items:center; gap:8px; color:#A9A9A6; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:clamp(13px, calc(8.5px + 0.3125vw), 14.5px);"><i class="ph ph-image" aria-hidden="true" style="font-size:36px;"></i>Afiche de la convocatoria</span></sc-if>
       </div>
       <div style="display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px;">
         <dc-import name="Button" variant="secundario-claro" icon="magnifying-glass-plus" label="Ampliar" href="#" on-click="{{ openPoster }}" full-width="true" shadow="false" hint-size="100%,44px"></dc-import>
@@ -123,7 +123,7 @@ class Component extends DCLogic {
       detailsTitle: p.detailsTitle ?? 'Detalles',
       details: p.details ?? ['La Asociación Fondo Social La Granja convoca a personas jurídicas para ejecutar la obra de cobertura metálica sobre la losa deportiva de la I.E. del centro poblado El Sauce, en el distrito de Querocoto. La obra protegerá a los estudiantes del sol y la lluvia durante sus actividades escolares y deportivas.', 'Los interesados deben revisar los términos de referencia y presentar su oferta junto con los anexos completos. Las consultas se reciben por la mesa de partes virtual dentro del plazo indicado en el cronograma.'],
       facts: p.facts ?? [{ k: 'Valor referencial', v: 'S/ 198 650,00' }, { k: 'Plazo de ejecución', v: '90 días calendario' }, { k: 'Ubicación', v: 'C.P. El Sauce, Querocoto' }, { k: 'Modalidad', v: 'Comparativo de precios' }],
-      factCols: m ? 'minmax(0,1fr)' : 'repeat(2, minmax(0,1fr))', detSize: m ? 16 : (dev === 'desktop' ? 17 : 16.5)
+      factCols: m ? 'minmax(0,1fr)' : 'repeat(2, minmax(0,1fr))', detSize: m ? 16 : (dev === 'desktop' ? 18 : 16.5)
     };
   }
 }

@@ -120,7 +120,7 @@ class Component extends DCLogic {
     ]).map((c, i) => ({ ...T[i % 4], ...c, n: String(i + 1).padStart(2, '0') }));
     const image = (dev === 'mobile' ? p.imageMobile : p.image) || (dev === 'mobile' ? 'assets/fotos/home-pilares-imagen-fija-mobile.webp' : 'assets/fotos/home-pilares-imagen-fija.webp');
     return {
-      rootRef: this.rootRef, pillars, bodySz: m ? 16 : (d ? 17 : 16.5), hasImage: !!image, noImage: !image, image, imageAlt: p.imageAlt ?? 'Comunidad de Querocoto junto al Fondo Social La Granja',
+      rootRef: this.rootRef, pillars, bodySz: m ? 16 : (d ? 18 : 16.5), hasImage: !!image, noImage: !image, image, imageAlt: p.imageAlt ?? 'Comunidad de Querocoto junto al Fondo Social La Granja',
       mx: { mobile: 20, laptop: 56, desktop: 160 }[dev], padY: m ? 20 : 56, gap: m ? 12 : 16,
       cols: m ? '1fr' : (mid ? 'repeat(2, minmax(0,1fr))' : 'minmax(0, 2.05fr) minmax(0,1fr) minmax(0,1fr)'),
       rows: (m || mid) ? 'auto' : 'repeat(2, minmax(' + (d ? 462 : 380) + 'px, auto))',

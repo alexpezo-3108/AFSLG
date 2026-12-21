@@ -32,7 +32,7 @@
             <i class="ph-fill ph-hand-heart" aria-hidden="true" style="position:absolute; top:{{ iconTop }}px; right:{{ iconRight }}px; font-size:{{ iconSize }}px; color:rgba(255,255,255,0.1); z-index:-1;"></i>
             <span aria-hidden="true" style="font-family:Poppins, sans-serif; font-weight:700; font-style:italic; font-size:{{ quoteSize }}px; line-height:0.8; color:#ECC725;">“</span>
             <blockquote style="margin:0;"><p style="margin:0; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:{{ textSize }}px; line-height:1.65; color:#FFFFFF; text-wrap:pretty;">{{ t.quote }}</p></blockquote>
-            <sc-if value="{{ t.hasAuthor }}" hint-placeholder-val="{{ false }}"><figcaption style="font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:600; font-size:13px; color:rgba(255,255,255,0.8);">{{ t.author }}</figcaption></sc-if>
+            <sc-if value="{{ t.hasAuthor }}" hint-placeholder-val="{{ false }}"><figcaption style="font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:600; font-size:clamp(13px, calc(8.5px + 0.3125vw), 14.5px); color:rgba(255,255,255,0.8);">{{ t.author }}</figcaption></sc-if>
           </figure>
         </li>
       </sc-for>
@@ -90,7 +90,7 @@ class Component extends DCLogic {
       h2: m ? 28 : (d ? 52 : 44), h2Max: m ? '240px' : 'none',
       cardW: m ? 312 : 600, cardH: m ? 260 : 260, cardPad: m ? '28px 28px 32px' : '40px 40px 40px',
       innerGap: m ? 48 : 64, quoteSize: m ? 40 : 52,
-      iconTop: m ? 20 : 16, iconRight: m ? 24 : 32, iconSize: m ? 120 : 130, textSize: m ? 16 : (dev === 'desktop' ? 17 : 16.5),
+      iconTop: m ? 20 : 16, iconRight: m ? 24 : 32, iconSize: m ? 120 : 130, textSize: m ? 16 : (dev === 'desktop' ? 18 : 16.5),
       title: p.title ?? 'Lo que dicen los beneficiarios'
     };
   }

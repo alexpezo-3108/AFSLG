@@ -17,7 +17,7 @@
   <div style="box-sizing:border-box; padding:0 {{ mx }}px {{ padB }}px;">
     <sc-if value="{{ showHero }}" hint-placeholder-val="{{ true }}"><figure style="margin:0; position:relative; height:{{ heroH }}px; border-radius:{{ heroR }}px; overflow:hidden; background:#E2E2E2; display:flex; align-items:center; justify-content:center;">
       <sc-if value="{{ hasHero }}" hint-placeholder-val="{{ false }}"><img src="{{ hero }}" alt="{{ heroAlt }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;"></sc-if>
-      <sc-if value="{{ noHero }}" hint-placeholder-val="{{ true }}"><span style="display:flex; flex-direction:column; align-items:center; gap:8px; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:13px; color:#8A8A87;"><i class="ph ph-image" aria-hidden="true" style="font-size:44px; color:#A9A9A6;"></i>Imagen principal de la noticia</span></sc-if>
+      <sc-if value="{{ noHero }}" hint-placeholder-val="{{ true }}"><span style="display:flex; flex-direction:column; align-items:center; gap:8px; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:clamp(13px, calc(8.5px + 0.3125vw), 14.5px); color:#8A8A87;"><i class="ph ph-image" aria-hidden="true" style="font-size:44px; color:#A9A9A6;"></i>Imagen principal de la noticia</span></sc-if>
     </figure></sc-if>
     <article style="max-width:800px; margin:{{ bodyTop }}px auto 0; display:flex; flex-direction:column;">
       <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="6">
@@ -27,7 +27,7 @@
         </ul></sc-if>
         <sc-if value="{{ b.isCta }}" hint-placeholder-val="{{ false }}"><aside style="margin:16px 0 32px; display:flex; flex-direction:{{ ctaDir }}; align-items:{{ ctaAlign }}; justify-content:space-between; gap:{{ ctaGap }}px; padding:{{ ctaPad }}; border-radius:20px; background:linear-gradient(160deg, #32502A 0%, #1E3B25 60%, #17331F 100%);">
           <div style="display:flex; flex-direction:column; gap:6px; min-width:0;">
-            <span style="font-family:Montserrat, sans-serif; font-weight:700; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#AACC4A;">{{ b.label }}</span>
+            <span style="font-family:Montserrat, sans-serif; font-weight:700; font-size:clamp(12px, calc(9px + 0.2083vw), 13px); letter-spacing:0.08em; text-transform:uppercase; color:#AACC4A;">{{ b.label }}</span>
             <span style="font-family:Poppins, sans-serif; font-weight:600; font-size:{{ ctaText }}px; line-height:1.3; color:#FFFFFF; text-wrap:pretty;">{{ b.text }}</span>
           </div>
           <dc-import name="Button" variant="primario-flecha" label="{{ b.cta }}" href="{{ b.href }}" hint-size="170px,44px"></dc-import>
@@ -39,7 +39,7 @@
               <sc-if value="{{ b.hasSrc }}" hint-placeholder-val="{{ false }}"><img src="{{ b.src }}" alt="{{ b.alt }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;"></sc-if>
               <sc-if value="{{ b.noSrc }}" hint-placeholder-val="{{ true }}"><i class="ph ph-image" aria-hidden="true" style="font-size:36px; color:#A9A9A6;"></i></sc-if>
             </div>
-            <figcaption style="font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:13px; line-height:1.5; color:#707070;">{{ b.caption }}</figcaption>
+            <figcaption style="font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:clamp(13px, calc(8.5px + 0.3125vw), 14.5px); line-height:1.5; color:#707070;">{{ b.caption }}</figcaption>
           </figure>
         </sc-if>
         <sc-if value="{{ b.isDato }}" hint-placeholder-val="{{ false }}">
@@ -47,7 +47,7 @@
             <span style="flex:none; font-family:Poppins, sans-serif; font-weight:600; font-size:{{ datoNum }}px; line-height:1; letter-spacing:-0.02em; color:#32502A;">{{ b.value }}</span>
             <span aria-hidden="true" style="flex:none; width:{{ sepW }}; height:{{ sepH }}; background:rgba(50,80,42,0.3);"></span>
             <div style="display:flex; flex-direction:column; gap:6px;">
-              <span style="font-family:Montserrat, sans-serif; font-weight:700; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#32502A;">{{ b.label }}</span>
+              <span style="font-family:Montserrat, sans-serif; font-weight:700; font-size:clamp(12px, calc(9px + 0.2083vw), 13px); letter-spacing:0.08em; text-transform:uppercase; color:#32502A;">{{ b.label }}</span>
               <span style="font-family:Poppins, sans-serif; font-weight:600; font-size:{{ datoText }}px; line-height:1.3; color:#32502A; text-wrap:pretty;">{{ b.text }}</span>
             </div>
           </aside>
@@ -125,7 +125,7 @@ class Component extends DCLogic {
       rootRef: this.rootRef, blocks, docRow: m ? 'sm' : 'md', docsPad: m ? '4px 16px' : '4px 24px',
       mx: { mobile: 20, laptop: 56, desktop: 160 }[dev], padB: m ? 56 : 96,
       heroH: m ? 156 : (d ? 886 : 670), heroR: m ? 12 : 20, hasHero: !!hero, noHero: !hero, hero, heroAlt: p.heroAlt ?? '',
-      showHero: !(p.showHero === false || p.showHero === 'false'), bodyTop: !(p.showHero === false || p.showHero === 'false') ? (m ? 40 : 80) : (m ? 16 : 32), pSize: m ? 16 : (dev === 'desktop' ? 17 : 16.5), hSize: m ? 20 : 26, hTop: m ? 28 : 40,
+      showHero: !(p.showHero === false || p.showHero === 'false'), bodyTop: !(p.showHero === false || p.showHero === 'false') ? (m ? 40 : 80) : (m ? 16 : 32), pSize: m ? 16 : (dev === 'desktop' ? 18 : 16.5), hSize: m ? 20 : 26, hTop: m ? 28 : 40,
       imgRatio: m ? '16 / 9' : '800 / 440', galRatio: m ? '1 / 0.85' : '260 / 218',
       datoDir: m ? 'column' : 'row', datoAlign: m ? 'flex-start' : 'center', datoGap: m ? 14 : 28, datoPad: m ? '24px 24px 26px' : '32px 40px',
       datoNum: m ? 36 : 64, datoText: m ? 17 : 22, sepW: m ? '48px' : '1px', sepH: m ? '1px' : '72px',

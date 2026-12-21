@@ -33,12 +33,12 @@
           <sc-if value="{{ c.noImage }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position:absolute; inset:0; z-index:-2; display:flex; align-items:center; justify-content:center; padding-bottom:30%; color:rgba(255,255,255,0.28); font-size:44px;"><i class="ph ph-image"></i></span></sc-if>
           <span aria-hidden="true" style="position:absolute; inset:0; z-index:-1; background:linear-gradient(to bottom, rgba(10,22,14,0) 35%, rgba(10,22,14,0.55) 62%, rgba(10,22,14,0.92) 100%);"></span>
           <sc-if value="{{ c.hasBadge }}" hint-placeholder-val="{{ false }}">
-            <span style="position:absolute; top:28px; left:28px; display:flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px; background:#AACC4A; color:#FFFFFF; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:700; font-size:13px;"><span aria-hidden="true" style="width:6px; height:6px; border-radius:50%; background:#FFFFFF;"></span>{{ c.badge }}</span>
+            <span style="position:absolute; top:28px; left:28px; display:flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px; background:#AACC4A; color:#FFFFFF; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:700; font-size:clamp(13px, calc(8.5px + 0.3125vw), 14.5px);"><span aria-hidden="true" style="width:6px; height:6px; border-radius:50%; background:#FFFFFF;"></span>{{ c.badge }}</span>
           </sc-if>
           <span style="display:flex; flex-direction:column; gap:14px; padding:{{ cardPad }};">
             <span style="font-family:Poppins, sans-serif; font-weight:600; font-size:{{ cardTitle }}px; line-height:1.2; color:#FFFFFF;">{{ c.title }}</span>
-            <span style="font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:clamp(16px, calc(15px + 0.1042vw), 17px); line-height:1.65; color:rgba(255,255,255,0.85); text-wrap:pretty;">{{ c.text }}</span>
-            <span style="display:flex; align-items:center; gap:8px; margin-top:14px; font-family:Montserrat, sans-serif; font-weight:700; font-size:clamp(13px, calc(12px + 0.1042vw), 14px); letter-spacing:0.02em; text-transform:uppercase; color:#AACC4A;">{{ c.linkLabel }}<i data-xa="" class="ph-bold ph-arrow-right" aria-hidden="true" style="font-size:14px; transition:transform .25s cubic-bezier(.22,1,.36,1);"></i></span>
+            <span style="font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:clamp(16px, calc(12px + 0.3125vw), 18px); line-height:1.65; color:rgba(255,255,255,0.85); text-wrap:pretty;">{{ c.text }}</span>
+            <span style="display:flex; align-items:center; gap:8px; margin-top:14px; font-family:Montserrat, sans-serif; font-weight:700; font-size:clamp(13px, calc(12px + 0.1042vw), 14px); letter-spacing:0.02em; text-transform:uppercase; color:#AACC4A;">{{ c.linkLabel }}<i data-xa="" class="ph-bold ph-arrow-right" aria-hidden="true" style="font-size:clamp(14px, calc(8px + 0.4167vw), 16px); transition:transform .25s cubic-bezier(.22,1,.36,1);"></i></span>
           </span>
         </a>
       </sc-for>
@@ -81,7 +81,7 @@ class Component extends DCLogic {
       { title: 'Convocatorias', text: 'Procesos de selección y licitaciones transparentes y basados en méritos.', linkLabel: 'Ver convocatorias', href: 'Convocatorias.dc.html', image: 'assets/explora/documentos.webp', imageAlt: 'Documentos firmados sobre un escritorio', badge: open > 0 ? open + (open === 1 ? ' abierta' : ' abiertas') : '' },
       { title: 'Documentos', text: 'Reglamento de contrataciones, políticas y marco normativo.', linkLabel: 'Ver documentos', href: 'Documentos.dc.html', image: 'assets/explora/convocatorias.webp', imageAlt: 'Dos personas revisan planos en un terreno de obra' }
     ]).map(c => ({ image: '', imageAlt: '', badge: '', ...c, hasImage: !!c.image, noImage: !c.image, hasBadge: !!c.badge }));
-    return { bodySz: m ? 16 : (dev === 'desktop' ? 17 : 16.5), 
+    return { bodySz: m ? 16 : (dev === 'desktop' ? 18 : 16.5), 
       rootRef: this.rootRef, cards,
       mx: { mobile: 20, laptop: 56, desktop: 160 }[dev],
       padT: m ? 72 : 128, padB: m ? 88 : 128, headGap: m ? 32 : 72,

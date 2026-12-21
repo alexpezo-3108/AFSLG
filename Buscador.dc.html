@@ -19,31 +19,31 @@
       <i class="ph ph-magnifying-glass" aria-hidden="true" style="font-size:22px; color:#17331F;"></i>
       <input id="buscador-input" type="search" autocomplete="off" value="{{ q }}" onChange="{{ onInput }}" onKeyDown="{{ onKey }}" placeholder="{{ placeholder }}" aria-label="Buscar" style="flex:1; min-width:0; height:100%; border:0; background:transparent; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:{{ inputSize }}px; color:#17331F; caret-color:#17331F;">
       <sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
-        <kbd style="padding:5px 8px; border:1px solid #DADAD5; border-radius:6px; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-size:12px; font-weight:500; color:#4D4D4A;">Esc</kbd>
+        <kbd style="padding:5px 8px; border:1px solid #DADAD5; border-radius:6px; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-size:clamp(12px, calc(9px + 0.2083vw), 13px); font-weight:500; color:#4D4D4A;">Esc</kbd>
       </sc-if>
       <button type="button" aria-label="Cerrar búsqueda" onClick="{{ close }}" style="flex:none; width:44px; height:44px; border:0; border-radius:999px; background:#F3F3F1; color:#17331F; font-size:18px; display:flex; align-items:center; justify-content:center; cursor:pointer;" style-hover="background:#E7E7E3;"><i class="ph ph-x" aria-hidden="true"></i></button>
     </div>
     <div ref="{{ panRef }}" style="border-radius:16px; background:#FFFFFF; box-shadow:0 12px 40px rgba(10,23,14,0.25); padding:{{ panPadT }}px 16px 0;">
       <sc-if value="{{ false }}" hint-placeholder-val="{{ false }}">
-        <span style="display:block; padding:0 12px; font-weight:600; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#758434;">Búsquedas frecuentes</span>
+        <span style="display:block; padding:0 12px; font-weight:600; font-size:clamp(12px, calc(9px + 0.2083vw), 13px); letter-spacing:0.08em; text-transform:uppercase; color:#758434;">Búsquedas frecuentes</span>
         <div style="display:flex; flex-wrap:wrap; gap:8px; padding:14px 12px 0;">
           <sc-for list="{{ frequent }}" as="f" hint-placeholder-count="6">
-            <button type="button" onClick="{{ f.pick }}" style="display:flex; align-items:center; gap:8px; height:38px; padding:0 16px 0 14px; border:0; border-radius:999px; background:#F3F3F1; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:14px; color:#17331F; cursor:pointer;" style-hover="background:#E7E7E3;"><i class="ph ph-clock-counter-clockwise" aria-hidden="true" style="font-size:14px; color:#6B6B66;"></i>{{ f.label }}</button>
+            <button type="button" onClick="{{ f.pick }}" style="display:flex; align-items:center; gap:8px; height:38px; padding:0 16px 0 14px; border:0; border-radius:999px; background:#F3F3F1; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:clamp(14px, calc(8px + 0.4167vw), 16px); color:#17331F; cursor:pointer;" style-hover="background:#E7E7E3;"><i class="ph ph-clock-counter-clockwise" aria-hidden="true" style="font-size:clamp(14px, calc(8px + 0.4167vw), 16px); color:#6B6B66;"></i>{{ f.label }}</button>
           </sc-for>
         </div>
       </sc-if>
       <sc-for list="{{ groups }}" as="g" hint-placeholder-count="1">
         <div style="padding-top:{{ g.top }}px;">
-          <span style="display:block; padding:0 12px 8px; font-weight:600; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#758434;">{{ g.label }}</span>
+          <span style="display:block; padding:0 12px 8px; font-weight:600; font-size:clamp(12px, calc(9px + 0.2083vw), 13px); letter-spacing:0.08em; text-transform:uppercase; color:#758434;">{{ g.label }}</span>
           <ul role="listbox" style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px;">
             <sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="5">
               <li><a href="{{ r.href }}" role="option" aria-selected="{{ r.sel }}" onMouseEnter="{{ r.hover }}" style="display:flex; align-items:center; gap:14px; padding:12px; border-radius:10px; background:{{ r.bg }}; text-decoration:none; color:#17331F;">
                 <span aria-hidden="true" style="flex:none; width:40px; height:40px; border-radius:8px; background:{{ r.iconBg }}; color:{{ r.iconFg }}; font-size:18px; display:flex; align-items:center; justify-content:center;"><i class="ph ph-{{ r.icon }}"></i></span>
                 <span style="flex:1; min-width:0; display:flex; flex-direction:column; gap:4px;">
                   <span style="font-weight:600; font-size:16px; line-height:1.35; color:#17331F;"><sc-for list="{{ r.parts }}" as="p" hint-placeholder-count="1"><span style="text-decoration:{{ p.dec }}; text-underline-offset:3px; text-decoration-thickness:2px;">{{ p.t }}</span></sc-for></span>
-                  <sc-if value="{{ r.showMeta }}" hint-placeholder-val="{{ true }}"><span style="font-weight:500; font-size:13px; line-height:1.4; color:#6B6B66;">{{ r.meta }}</span></sc-if>
+                  <sc-if value="{{ r.showMeta }}" hint-placeholder-val="{{ true }}"><span style="font-weight:500; font-size:clamp(13px, calc(8.5px + 0.3125vw), 14.5px); line-height:1.4; color:#6B6B66;">{{ r.meta }}</span></sc-if>
                 </span>
-                <sc-if value="{{ r.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="font-weight:700; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#758434;">{{ r.badge }}</span></sc-if>
+                <sc-if value="{{ r.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="font-weight:700; font-size:clamp(12px, calc(9px + 0.2083vw), 13px); letter-spacing:0.08em; text-transform:uppercase; color:#758434;">{{ r.badge }}</span></sc-if>
                 <i class="ph ph-arrow-right" aria-hidden="true" style="flex:none; font-size:16px; color:{{ r.arrow }};"></i>
               </a></li>
             </sc-for>
@@ -51,12 +51,12 @@
         </div>
       </sc-for>
       <sc-if value="{{ hasMore }}" hint-placeholder-val="{{ false }}">
-        <a href="{{ moreHref }}" style="display:inline-flex; align-items:center; gap:8px; margin:20px 12px 0; font-weight:700; font-size:13px; letter-spacing:0.04em; text-transform:uppercase; color:#17331F; text-decoration:none;" style-hover="text-decoration:underline;">{{ moreLabel }}<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+        <a href="{{ moreHref }}" style="display:inline-flex; align-items:center; gap:8px; margin:20px 12px 0; font-weight:700; font-size:clamp(13px, calc(8.5px + 0.3125vw), 14.5px); letter-spacing:0.04em; text-transform:uppercase; color:#17331F; text-decoration:none;" style-hover="text-decoration:underline;">{{ moreLabel }}<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
       </sc-if>
       <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
         <div style="padding:8px 12px 12px; display:flex; flex-direction:column; gap:6px;">
           <span style="font-weight:600; font-size:16px; color:#17331F;">{{ emptyLabel }}</span>
-          <span style="font-weight:500; font-size:14px; color:#6B6B66;">Prueba con otra palabra o revisa la ortografía.</span>
+          <span style="font-weight:500; font-size:clamp(14px, calc(8px + 0.4167vw), 16px); color:#6B6B66;">Prueba con otra palabra o revisa la ortografía.</span>
         </div>
       </sc-if>
       

@@ -31,7 +31,7 @@
       <sc-for list="{{ stats }}" as="s" hint-placeholder-count="3">
         <li style="display:flex; flex-direction:column; align-items:center; gap:{{ statGap }}px; padding:{{ statPad }}; border-left:{{ s.bl }}; border-top:{{ s.bt }};">
           <span style="font-family:Poppins, sans-serif; font-weight:600; font-size:{{ num }}px; line-height:1.1; letter-spacing:-0.02em; color:#32502A; white-space:nowrap; font-variant-numeric:tabular-nums;" data-count="{{ s.value }}">{{ s.value }}</span>
-          <span style="font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:clamp(16px, calc(15px + 0.1042vw), 17px); line-height:1.4; color:#4D4D4A;">{{ s.label }}</span>
+          <span style="font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:clamp(16px, calc(12px + 0.3125vw), 18px); line-height:1.4; color:#4D4D4A;">{{ s.label }}</span>
         </li>
       </sc-for>
     </ul>
@@ -120,7 +120,7 @@ class Component extends DCLogic {
       { value: '+8 mil', label: 'Personas beneficiadas' },
       { value: '+200', label: 'Proyectos sociales' }
     ]).map((s, i) => ({ ...s, bl: (!m && i > 0) ? '1px solid #E2E2E2' : 'none', bt: (m && i > 0) ? '1px solid #E2E2E2' : 'none' }));
-    return { bodySz: m ? 16 : (dev === 'desktop' ? 17 : 16.5), 
+    return { bodySz: m ? 16 : (dev === 'desktop' ? 18 : 16.5), 
       leafA: this.leafA, leafB: this.leafB, rootRef: this.rootRef,
       h2Wrap: dev === 'desktop' ? 'wrap' : 'balance',
       mx: L.mx, padT: L.pt, padB: L.pb, h2: L.h2, h2Max: L.h2Max, iconW: L.icon, num: L.num,

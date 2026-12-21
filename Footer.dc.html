@@ -21,7 +21,7 @@
     <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
       <div style="display:flex; flex-direction:column; gap:16px; padding-bottom:32px;">
         <a href="{{ homeHref }}" aria-label="Fondo Social La Granja · Inicio" style="align-self:flex-start; display:flex;" style-focus="outline:3px solid #ECC725; outline-offset:4px;"><img src="assets/logo-fslg-blanco.png" alt="Asociación Fondo Social La Granja" style="height:50px; width:auto; display:block;"></a>
-        <p style="margin:0; font-weight:500; font-size:15px; line-height:1.6; color:rgba(255,255,255,0.85); text-wrap:balance;">{{ description }}</p>
+        <p style="margin:0; font-weight:500; font-size:clamp(15px, calc(9px + 0.4167vw), 17px); line-height:1.6; color:rgba(255,255,255,0.85); text-wrap:balance;">{{ description }}</p>
         <p style="margin:8px 0 0; font-family:Poppins, sans-serif; font-weight:600; font-size:22px; line-height:1.3; letter-spacing:-0.01em;">{{ quoteStart }} <span style="color:#AACC4A;">{{ quoteHighlight }}</span> {{ quoteEnd }}</p>
       </div>
     </sc-if>
@@ -29,7 +29,7 @@
       <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:40px; padding-bottom:56px;">
         <p style="margin:0; max-width:{{ quoteMax }}; font-family:Poppins, sans-serif; font-weight:600; font-size:{{ quoteSize }}px; line-height:1.35; letter-spacing:-0.01em; text-wrap:pretty;">{{ quoteStart }} <span style="color:#AACC4A;">{{ quoteHighlight }}</span> {{ quoteEnd }}</p>
         <div style="display:flex; flex-direction:column; gap:14px; flex:none;">
-          <span style="font-weight:700; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#AACC4A;">Síguenos</span>
+          <span style="font-weight:700; font-size:clamp(12px, calc(9px + 0.2083vw), 13px); letter-spacing:0.08em; text-transform:uppercase; color:#AACC4A;">Síguenos</span>
           <div style="display:flex; gap:12px;">
             <sc-for list="{{ socials }}" as="s" hint-placeholder-count="4">
               <a href="{{ s.href }}" target="_blank" rel="noopener" aria-label="{{ s.label }}" style="width:52px; height:52px; box-sizing:border-box; border-radius:50%; border:1px solid rgba(255,255,255,0.5); display:flex; align-items:center; justify-content:center; transition:background .15s;" style-hover="background:rgba(255,255,255,0.12);" style-focus="outline:3px solid #ECC725; outline-offset:3px;"><img src="{{ s.icon }}" alt="" aria-hidden="true" style="width:24px; height:24px; display:block; filter:brightness(0) invert(1);"></a>
@@ -42,43 +42,43 @@
       <sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
         <div style="padding:{{ brandPad }}; border-right:{{ brandBorder }}; display:flex; flex-direction:column; gap:20px;">
           <a href="{{ homeHref }}" aria-label="Fondo Social La Granja · Inicio" style="align-self:flex-start; display:flex;" style-focus="outline:3px solid #ECC725; outline-offset:4px;"><img src="assets/logo-fslg-blanco.png" alt="Asociación Fondo Social La Granja" style="height:52px; width:auto; display:block;"></a>
-          <p style="margin:0; max-width:360px; font-weight:500; font-size:clamp(16px, calc(15px + 0.1042vw), 17px); line-height:1.65; color:rgba(255,255,255,0.85); text-wrap:balance;">{{ description }}</p>
+          <p style="margin:0; max-width:360px; font-weight:500; font-size:clamp(16px, calc(12px + 0.3125vw), 18px); line-height:1.65; color:rgba(255,255,255,0.85); text-wrap:balance;">{{ description }}</p>
         </div>
       </sc-if>
       <div style="padding:{{ colsPad }}; display:grid; grid-template-columns:{{ linkCols }}; column-gap:{{ colGap }}px; row-gap:40px; justify-content:{{ colsJustify }};">
         <nav aria-label="Menú del pie" style="display:flex; flex-direction:column; gap:14px;">
-          <span style="font-weight:700; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#AACC4A; margin-bottom:6px;">Menú</span>
+          <span style="font-weight:700; font-size:clamp(12px, calc(9px + 0.2083vw), 13px); letter-spacing:0.08em; text-transform:uppercase; color:#AACC4A; margin-bottom:6px;">Menú</span>
           <sc-for list="{{ menu }}" as="l" hint-placeholder-count="7">
-            <a href="{{ l.href }}" style="font-weight:500; font-size:15px; line-height:1.4; color:rgba(255,255,255,0.9); text-decoration:none; min-height:21px;" style-hover="color:#FFFFFF; text-decoration:underline;" style-focus="outline:3px solid #ECC725; outline-offset:2px;">{{ l.label }}</a>
+            <a href="{{ l.href }}" style="font-weight:500; font-size:clamp(15px, calc(9px + 0.4167vw), 17px); line-height:1.4; color:rgba(255,255,255,0.9); text-decoration:none; min-height:21px;" style-hover="color:#FFFFFF; text-decoration:underline;" style-focus="outline:3px solid #ECC725; outline-offset:2px;">{{ l.label }}</a>
           </sc-for>
         </nav>
         <div style="display:flex; flex-direction:column; gap:16px;">
-          <span style="font-weight:700; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#AACC4A; margin-bottom:4px;">Contacto</span>
+          <span style="font-weight:700; font-size:clamp(12px, calc(9px + 0.2083vw), 13px); letter-spacing:0.08em; text-transform:uppercase; color:#AACC4A; margin-bottom:4px;">Contacto</span>
           <sc-for list="{{ contact }}" as="c" hint-placeholder-count="5">
             <div style="display:flex; flex-direction:column; gap:4px;">
-              <span style="font-weight:500; font-size:13px; color:rgba(255,255,255,0.6);">{{ c.label }}</span>
-              <a href="{{ c.href }}" style="font-weight:500; font-size:15px; line-height:1.45; color:#FFFFFF; text-decoration:none; white-space:pre-line;" style-hover="text-decoration:underline;" style-focus="outline:3px solid #ECC725; outline-offset:2px;">{{ c.value }}</a>
+              <span style="font-weight:500; font-size:clamp(13px, calc(8.5px + 0.3125vw), 14.5px); color:rgba(255,255,255,0.6);">{{ c.label }}</span>
+              <a href="{{ c.href }}" style="font-weight:500; font-size:clamp(15px, calc(9px + 0.4167vw), 17px); line-height:1.45; color:#FFFFFF; text-decoration:none; white-space:pre-line;" style-hover="text-decoration:underline;" style-focus="outline:3px solid #ECC725; outline-offset:2px;">{{ c.value }}</a>
             </div>
           </sc-for>
         </div>
         <div style="display:flex; flex-direction:column; gap:14px; grid-column:{{ attnCol }}; border-top:{{ attnBorder }}; padding-top:{{ attnPadT }}px;">
-          <span style="font-weight:700; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#AACC4A; margin-bottom:6px;">Atención</span>
-          <a href="Buzon.dc.html" style="font-weight:500; font-size:15px; color:rgba(255,255,255,0.9); text-decoration:none;" style-hover="color:#FFFFFF; text-decoration:underline;" style-focus="outline:3px solid #ECC725; outline-offset:2px;">Quejas y sugerencias</a>
-          <sc-if value="{{ false }}" hint-placeholder-val="{{ false }}"><a href="#" style="font-weight:500; font-size:15px; color:rgba(255,255,255,0.9); text-decoration:none;" style-hover="color:#FFFFFF; text-decoration:underline;" style-focus="outline:3px solid #ECC725; outline-offset:2px;">Libro de reclamaciones</a></sc-if>
+          <span style="font-weight:700; font-size:clamp(12px, calc(9px + 0.2083vw), 13px); letter-spacing:0.08em; text-transform:uppercase; color:#AACC4A; margin-bottom:6px;">Atención</span>
+          <a href="Buzon.dc.html" style="font-weight:500; font-size:clamp(15px, calc(9px + 0.4167vw), 17px); color:rgba(255,255,255,0.9); text-decoration:none;" style-hover="color:#FFFFFF; text-decoration:underline;" style-focus="outline:3px solid #ECC725; outline-offset:2px;">Quejas y sugerencias</a>
+          <sc-if value="{{ false }}" hint-placeholder-val="{{ false }}"><a href="#" style="font-weight:500; font-size:clamp(15px, calc(9px + 0.4167vw), 17px); color:rgba(255,255,255,0.9); text-decoration:none;" style-hover="color:#FFFFFF; text-decoration:underline;" style-focus="outline:3px solid #ECC725; outline-offset:2px;">Libro de reclamaciones</a></sc-if>
           <div style="display:flex; flex-direction:column; gap:4px; margin-top:12px;">
-            <span style="font-weight:500; font-size:15px; color:rgba(255,255,255,0.9);">¿Eres proveedor?</span>
-            <a href="https://proveedores.afslg.org/" target="_blank" rel="noopener" style="display:flex; align-items:center; gap:6px; font-weight:500; font-size:15px; color:#FFFFFF; text-decoration:underline; text-underline-offset:3px;" style-hover="color:#AACC4A;" style-focus="outline:3px solid #ECC725; outline-offset:2px;">Actualiza tus datos aquí<i class="ph ph-arrow-up-right" aria-hidden="true" style="font-size:13px;"></i></a>
+            <span style="font-weight:500; font-size:clamp(15px, calc(9px + 0.4167vw), 17px); color:rgba(255,255,255,0.9);">¿Eres proveedor?</span>
+            <a href="https://proveedores.afslg.org/" target="_blank" rel="noopener" style="display:flex; align-items:center; gap:6px; font-weight:500; font-size:clamp(15px, calc(9px + 0.4167vw), 17px); color:#FFFFFF; text-decoration:underline; text-underline-offset:3px;" style-hover="color:#AACC4A;" style-focus="outline:3px solid #ECC725; outline-offset:2px;">Actualiza tus datos aquí<i class="ph ph-arrow-up-right" aria-hidden="true" style="font-size:clamp(13px, calc(8.5px + 0.3125vw), 14.5px);"></i></a>
           </div>
-          <span style="font-weight:700; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#AACC4A; margin:20px 0 6px;">Enlaces de interés</span>
+          <span style="font-weight:700; font-size:clamp(12px, calc(9px + 0.2083vw), 13px); letter-spacing:0.08em; text-transform:uppercase; color:#AACC4A; margin:20px 0 6px;">Enlaces de interés</span>
           <sc-for list="{{ external }}" as="e" hint-placeholder-count="2">
-            <a href="{{ e.href }}" target="_blank" rel="noopener" style="display:flex; align-items:center; gap:6px; font-weight:500; font-size:15px; color:rgba(255,255,255,0.9); text-decoration:none;" style-hover="color:#FFFFFF; text-decoration:underline;" style-focus="outline:3px solid #ECC725; outline-offset:2px;">{{ e.label }}<i class="ph ph-arrow-up-right" aria-hidden="true" style="font-size:13px;"></i></a>
+            <a href="{{ e.href }}" target="_blank" rel="noopener" style="display:flex; align-items:center; gap:6px; font-weight:500; font-size:clamp(15px, calc(9px + 0.4167vw), 17px); color:rgba(255,255,255,0.9); text-decoration:none;" style-hover="color:#FFFFFF; text-decoration:underline;" style-focus="outline:3px solid #ECC725; outline-offset:2px;">{{ e.label }}<i class="ph ph-arrow-up-right" aria-hidden="true" style="font-size:clamp(13px, calc(8.5px + 0.3125vw), 14.5px);"></i></a>
           </sc-for>
         </div>
       </div>
     </div>
     <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
       <div style="border-top:1px solid rgba(255,255,255,0.14); padding:32px 0 40px; display:flex; flex-direction:column; gap:16px;">
-        <span style="font-weight:700; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#AACC4A;">Síguenos</span>
+        <span style="font-weight:700; font-size:clamp(12px, calc(9px + 0.2083vw), 13px); letter-spacing:0.08em; text-transform:uppercase; color:#AACC4A;">Síguenos</span>
         <div style="display:flex; gap:12px;">
           <sc-for list="{{ socials }}" as="s" hint-placeholder-count="3">
             <a href="{{ s.href }}" aria-label="{{ s.label }}" style="width:52px; height:52px; box-sizing:border-box; border-radius:50%; border:1px solid rgba(255,255,255,0.5); display:flex; align-items:center; justify-content:center;" style-hover="background:rgba(255,255,255,0.12);" style-focus="outline:3px solid #ECC725; outline-offset:3px;"><img src="{{ s.icon }}" alt="" aria-hidden="true" style="width:24px; height:24px; display:block; filter:brightness(0) invert(1);"></a>
@@ -88,10 +88,10 @@
     </sc-if>
   </div>
   <div role="contentinfo" aria-label="Barra legal" data-rv-no="" style="position:relative; z-index:2; box-sizing:border-box; background:transparent; border-top:{{ barBorder }}; padding:{{ barPad }}; display:flex; flex-direction:{{ barDir }}; align-items:{{ barAlign }}; justify-content:space-between; gap:{{ barGap }}px;">
-    <span style="font-weight:500; font-size:13px; color:rgba(255,255,255,0.85); order:{{ copyOrder }};">{{ copyright }}</span>
+    <span style="font-weight:500; font-size:clamp(13px, calc(8.5px + 0.3125vw), 14.5px); color:rgba(255,255,255,0.85); order:{{ copyOrder }};">{{ copyright }}</span>
     <nav aria-label="Legal" style="display:flex; flex-direction:{{ legalDir }}; gap:{{ legalGap }}px;">
       <sc-for list="{{ legal }}" as="l" hint-placeholder-count="3">
-        <a href="{{ l.href }}" style="font-weight:500; font-size:13px; color:rgba(255,255,255,0.9); text-decoration:none;" style-hover="color:#FFFFFF; text-decoration:underline;" style-focus="outline:3px solid #ECC725; outline-offset:2px;">{{ l.label }}</a>
+        <a href="{{ l.href }}" style="font-weight:500; font-size:clamp(13px, calc(8.5px + 0.3125vw), 14.5px); color:rgba(255,255,255,0.9); text-decoration:none;" style-hover="color:#FFFFFF; text-decoration:underline;" style-focus="outline:3px solid #ECC725; outline-offset:2px;">{{ l.label }}</a>
       </sc-for>
     </nav>
   </div>

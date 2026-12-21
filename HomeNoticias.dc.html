@@ -69,7 +69,7 @@ class Component extends DCLogic {
     const news = p.news ?? ((window.AFSLG_DATA || {}).publicaciones ? window.AFSLG_DATA.publicaciones().slice(0, 4) : []);
     const norm = n => ({ image: '', imageAlt: '', excerpt: '', ...n, href: (!n.href || n.href === '#') ? (n.type === 'Comunicado' ? 'Comunicado%20Detalle.dc.html' : 'Noticia%20Detalle.dc.html') : n.href });
     const rest = news.slice(1).map(norm);
-    return { bodySz: m ? 16 : (dev === 'desktop' ? 17 : 16.5), 
+    return { bodySz: m ? 16 : (dev === 'desktop' ? 18 : 16.5), 
       rootRef: this.rootRef,
       mx: { mobile: 20, laptop: 56, desktop: 160 }[dev],
       padT: m ? 88 : 128, padB: m ? 96 : 136, headGap: m ? 32 : 56, subGap: m ? 12 : 14,

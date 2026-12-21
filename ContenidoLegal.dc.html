@@ -18,17 +18,17 @@
   <div style="box-sizing:border-box; padding:{{ padT }}px {{ mx }}px {{ padB }}px; display:grid; grid-template-columns:{{ gridCols }}; column-gap:{{ colGap }}px; row-gap:24px; align-items:start;">
     <sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}"><nav aria-label="Contenido" style="position:{{ navPos }}; top:{{ navTop }}px; z-index:5; padding:{{ navPad }}; border-radius:16px; background:#FFFFFF; box-shadow:0 2px 12px rgba(17,38,23,0.06);">
       <sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
-        <span style="display:block; padding:0 0 12px; font-family:Montserrat, sans-serif; font-weight:600; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#758434;">Contenido</span>
+        <span style="display:block; padding:0 0 12px; font-family:Montserrat, sans-serif; font-weight:600; font-size:clamp(12px, calc(9px + 0.2083vw), 13px); letter-spacing:0.08em; text-transform:uppercase; color:#758434;">Contenido</span>
         <ol style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px;">
           <sc-for list="{{ toc }}" as="t" hint-placeholder-count="10">
-            <li><a href="{{ t.href }}" onClick="{{ t.go }}" aria-current="{{ t.current }}" style="display:block; padding:10px 12px; border-radius:8px; background:{{ t.bg }}; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:14px; line-height:1.4; color:{{ t.fg }}; text-decoration:none;" style-hover="background:#F3F4EC;">{{ t.label }}</a></li>
+            <li><a href="{{ t.href }}" onClick="{{ t.go }}" aria-current="{{ t.current }}" style="display:block; padding:10px 12px; border-radius:8px; background:{{ t.bg }}; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:clamp(14px, calc(8px + 0.4167vw), 16px); line-height:1.4; color:{{ t.fg }}; text-decoration:none;" style-hover="background:#F3F4EC;">{{ t.label }}</a></li>
           </sc-for>
         </ol>
       </sc-if>
       <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
         <label style="position:relative; display:flex; flex-direction:column; gap:2px;">
-          <span style="font-family:Montserrat, sans-serif; font-weight:600; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#758434;">Contenido</span>
-          <select value="{{ activeId }}" onChange="{{ pick }}" style="appearance:none; -webkit-appearance:none; width:100%; padding:2px 28px 0 0; border:0; background:transparent; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:15px; color:#17331F; cursor:pointer;">
+          <span style="font-family:Montserrat, sans-serif; font-weight:600; font-size:clamp(11px, calc(8px + 0.2083vw), 12px); letter-spacing:0.08em; text-transform:uppercase; color:#758434;">Contenido</span>
+          <select value="{{ activeId }}" onChange="{{ pick }}" style="appearance:none; -webkit-appearance:none; width:100%; padding:2px 28px 0 0; border:0; background:transparent; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:clamp(15px, calc(9px + 0.4167vw), 17px); color:#17331F; cursor:pointer;">
             <sc-for list="{{ toc }}" as="t" hint-placeholder-count="10"><option value="{{ t.id }}">{{ t.label }}</option></sc-for>
           </select>
           <i class="ph ph-caret-down" aria-hidden="true" style="position:absolute; right:0; bottom:2px; font-size:16px; color:#17331F; pointer-events:none;"></i>
@@ -62,7 +62,7 @@
     </article>
   </div>
   <sc-if value="{{ showFab }}" hint-placeholder-val="{{ false }}">
-    <button type="button" data-rv-no="" onClick="{{ openSheet }}" aria-haspopup="dialog" aria-expanded="{{ sheetOpenStr }}" style="position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:900; display:flex; align-items:center; gap:10px; height:48px; max-width:calc(100vw - 40px); box-sizing:border-box; padding:0 20px 0 16px; border:0; border-radius:999px; background:linear-gradient(150deg, #32502A 0%, #17331F 100%); color:#FFFFFF; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:600; font-size:14px; box-shadow:0 8px 24px rgba(17,38,23,0.28); cursor:pointer;" style-focus="outline:3px solid #ECC725; outline-offset:2px;"><i class="ph ph-list-bullets" aria-hidden="true" style="font-size:18px; flex:none;"></i><span>Índice</span></button>
+    <button type="button" data-rv-no="" onClick="{{ openSheet }}" aria-haspopup="dialog" aria-expanded="{{ sheetOpenStr }}" style="position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:900; display:flex; align-items:center; gap:10px; height:48px; max-width:calc(100vw - 40px); box-sizing:border-box; padding:0 20px 0 16px; border:0; border-radius:999px; background:linear-gradient(150deg, #32502A 0%, #17331F 100%); color:#FFFFFF; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:600; font-size:clamp(14px, calc(8px + 0.4167vw), 16px); box-shadow:0 8px 24px rgba(17,38,23,0.28); cursor:pointer;" style-focus="outline:3px solid #ECC725; outline-offset:2px;"><i class="ph ph-list-bullets" aria-hidden="true" style="font-size:18px; flex:none;"></i><span>Índice</span></button>
   </sc-if>
   <sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
     <div data-rv-no="" onClick="{{ closeSheet }}" data-lenis-prevent="true" style="position:fixed; inset:0; z-index:10050; background:rgba(17,38,23,0.45); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); display:flex; align-items:flex-end;">
@@ -74,7 +74,7 @@
         </div>
         <ol style="list-style:none; margin:0; padding:0 12px; overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:2px;">
           <sc-for list="{{ toc }}" as="t" hint-placeholder-count="10">
-            <li><a href="{{ t.href }}" onClick="{{ t.goSheet }}" aria-current="{{ t.current }}" style="display:flex; align-items:center; min-height:48px; box-sizing:border-box; padding:10px 12px; border-radius:10px; background:{{ t.bg }}; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:15px; line-height:1.4; color:{{ t.fg }}; text-decoration:none;">{{ t.label }}</a></li>
+            <li><a href="{{ t.href }}" onClick="{{ t.goSheet }}" aria-current="{{ t.current }}" style="display:flex; align-items:center; min-height:48px; box-sizing:border-box; padding:10px 12px; border-radius:10px; background:{{ t.bg }}; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:clamp(15px, calc(9px + 0.4167vw), 17px); line-height:1.4; color:{{ t.fg }}; text-decoration:none;">{{ t.label }}</a></li>
           </sc-for>
         </ol>
       </div>
@@ -124,7 +124,7 @@ class Component extends DCLogic {
       h3: m ? 17 : 19,
       cols: stack ? '1fr' : (d ? '352px minmax(0,1fr)' : '320px minmax(0,1fr)'), colGap: d ? 68 : 78,
       navPos: 'sticky', navTop: stack ? 84 : 112, padBm: 0, navPad: m ? '12px 16px' : '16px 16px 20px',
-      introSize: m ? 16 : (dev === 'desktop' ? 17 : 16.5), secGap: m ? 36 : 48, h2: m ? 18 : 26, pSize: m ? 16 : (dev === 'desktop' ? 17 : 16.5), scrollM: stack ? 160 : 112,
+      introSize: m ? 16 : (dev === 'desktop' ? 18 : 16.5), secGap: m ? 36 : 48, h2: m ? 18 : 26, pSize: m ? 16 : (dev === 'desktop' ? 18 : 16.5), scrollM: stack ? 160 : 112,
       intro: p.intro ?? 'Colocar aquí texto de ejemplo. Introducción breve: quién es la Asociación Fondo Social La Granja, por qué recopila datos personales a través de este sitio web y el compromiso de protegerlos.'
     };
   }

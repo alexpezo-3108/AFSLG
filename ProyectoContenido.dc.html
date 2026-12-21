@@ -33,18 +33,18 @@
               <span aria-hidden="true" style="flex:none; width:{{ avatar }}px; height:{{ avatar }}px; border-radius:50%; background:#17331F; border:1px solid rgba(255,255,255,0.4);"></span>
               <span style="min-width:0; display:flex; flex-direction:column; gap:2px;">
                 <span style="font-family:Poppins, sans-serif; font-weight:600; font-size:{{ capSize }}px; color:#FFFFFF; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ videoTitle }}</span>
-                <span style="font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:12px; color:rgba(255,255,255,0.8);">{{ channel }}</span>
+                <span style="font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:clamp(12px, calc(9px + 0.2083vw), 13px); color:rgba(255,255,255,0.8);">{{ channel }}</span>
               </span>
             </span>
             <span aria-hidden="true" style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:68px; height:48px; border-radius:12px; background:#FF0000; display:flex; align-items:center; justify-content:center; color:#FFFFFF; font-size:26px;"><i class="ph-fill ph-play"></i></span>
           </button>
-          <a href="{{ watchUrl }}" target="_blank" rel="noopener" style="position:absolute; left:{{ capLeft }}px; bottom:{{ capLeft }}px; display:flex; align-items:center; gap:8px; height:36px; padding:0 14px; border-radius:6px; background:rgba(23,23,23,0.8); color:#FFFFFF; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:{{ ytSize }}px; text-decoration:none;" style-hover="background:rgba(23,23,23,0.95);" style-focus="outline:3px solid #ECC725; outline-offset:2px;">Ver en YouTube<i class="ph ph-arrow-up-right" aria-hidden="true" style="font-size:14px;"></i></a>
+          <a href="{{ watchUrl }}" target="_blank" rel="noopener" style="position:absolute; left:{{ capLeft }}px; bottom:{{ capLeft }}px; display:flex; align-items:center; gap:8px; height:36px; padding:0 14px; border-radius:6px; background:rgba(23,23,23,0.8); color:#FFFFFF; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:{{ ytSize }}px; text-decoration:none;" style-hover="background:rgba(23,23,23,0.95);" style-focus="outline:3px solid #ECC725; outline-offset:2px;">Ver en YouTube<i class="ph ph-arrow-up-right" aria-hidden="true" style="font-size:clamp(14px, calc(8px + 0.4167vw), 16px);"></i></a>
         </sc-if>
       </div>
       </sc-if>
       <sc-if value="{{ showCover }}" hint-placeholder-val="{{ false }}"><figure style="margin:0; position:relative; aspect-ratio:16 / 9; border-radius:{{ vidR }}px; overflow:hidden; background:#E2E2E2; display:flex; align-items:center; justify-content:center;">
         <sc-if value="{{ hasCover }}" hint-placeholder-val="{{ false }}"><img src="{{ cover }}" alt="{{ coverAlt }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;"></sc-if>
-        <sc-if value="{{ noCover }}" hint-placeholder-val="{{ true }}"><span style="display:flex; flex-direction:column; align-items:center; gap:8px; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:13px; color:#8A8A87;"><i class="ph ph-image" aria-hidden="true" style="font-size:44px; color:#A9A9A6;"></i>Foto principal del proyecto</span></sc-if>
+        <sc-if value="{{ noCover }}" hint-placeholder-val="{{ true }}"><span style="display:flex; flex-direction:column; align-items:center; gap:8px; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:clamp(13px, calc(8.5px + 0.3125vw), 14.5px); color:#8A8A87;"><i class="ph ph-image" aria-hidden="true" style="font-size:44px; color:#A9A9A6;"></i>Foto principal del proyecto</span></sc-if>
       </figure></sc-if>
       <sc-for list="{{ paragraphs }}" as="t" hint-placeholder-count="2">
         <sc-if value="{{ t.isP }}" hint-placeholder-val="{{ true }}"><p style="margin:0; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:{{ bodySz }}px; line-height:1.72; color:#4D4D4A; text-wrap:pretty;">{{ t.text }}</p></sc-if>
@@ -55,11 +55,11 @@
     </div>
     <aside aria-labelledby="datos-proyecto" style="position:{{ asidePos }}; top:{{ asideTop }}px; overflow:hidden; isolation:isolate; padding:{{ asidePad }}; border-radius:20px; background:linear-gradient(160deg, #32502A 0%, #1E3B25 60%, #17331F 100%); margin-top:{{ asideTop }}px;">
       <img src="assets/isotipo-orquidea.png" alt="" aria-hidden="true" style="position:absolute; right:-16px; bottom:-24px; width:150px; opacity:0.12; z-index:-1; pointer-events:none;">
-      <h2 id="datos-proyecto" style="margin:0 0 8px; font-family:Montserrat, sans-serif; font-weight:700; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#AACC4A;">{{ dataTitle }}</h2>
+      <h2 id="datos-proyecto" style="margin:0 0 8px; font-family:Montserrat, sans-serif; font-weight:700; font-size:clamp(12px, calc(9px + 0.2083vw), 13px); letter-spacing:0.08em; text-transform:uppercase; color:#AACC4A;">{{ dataTitle }}</h2>
       <dl style="margin:0;">
         <sc-for list="{{ data }}" as="d" hint-placeholder-count="4">
           <div style="padding:18px 0; border-bottom:{{ d.border }}; display:flex; flex-direction:column; gap:6px;">
-            <dt style="font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:13px; color:rgba(255,255,255,0.75);">{{ d.label }}</dt>
+            <dt style="font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:clamp(13px, calc(8.5px + 0.3125vw), 14.5px); color:rgba(255,255,255,0.75);">{{ d.label }}</dt>
             <dd style="margin:0; font-family:Poppins, sans-serif; font-weight:600; font-size:{{ ddSize }}px; line-height:1.35; color:#FFFFFF;">{{ d.value }}</dd>
           </div>
         </sc-for>
@@ -108,7 +108,7 @@ class Component extends DCLogic {
     ]).filter(x => x && x.value).map((x, i, a) => ({ ...x, border: i === a.length - 1 ? 'none' : '1px solid rgba(255,255,255,0.12)' }));
     const playing = this.state.playing && !!id;
     const hasVideo = !!(id || p.videoUrl), cover = p.cover || '';
-    return { bodySz: m ? 16 : (dev === 'desktop' ? 17 : 16.5), 
+    return { bodySz: m ? 16 : (dev === 'desktop' ? 18 : 16.5), 
       rootRef: this.rootRef, data,
       maxW: d ? '1522px' : (stack ? 'none' : '1296px'), mx: m ? 20 : 56, padT: m ? 48 : 96, padB: m ? 64 : 120,
       cols: stack ? '1fr' : 'minmax(0, 1.84fr) minmax(0, 1fr)', gap: m ? 24 : 32,

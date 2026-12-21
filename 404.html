@@ -43,14 +43,14 @@
         <dc-import name="Button" variant="primario-flecha" label="Ir al inicio" href="Home.dc.html" hint-size="160px,44px"></dc-import>
         <dc-import name="Button" variant="secundario-oscuro" label="Ver noticias" href="Noticias.dc.html" hint-size="142px,44px"></dc-import>
       </div>
-      <span style="margin-top:{{ eyeTop }}px; font-family:Montserrat, sans-serif; font-weight:700; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#AACC4A;">Quizás buscabas</span>
+      <span style="margin-top:{{ eyeTop }}px; font-family:Montserrat, sans-serif; font-weight:700; font-size:clamp(12px, calc(9px + 0.2083vw), 13px); letter-spacing:0.08em; text-transform:uppercase; color:#AACC4A;">Quizás buscabas</span>
       <ul style="list-style:none; margin:20px 0 0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:10px; max-width:{{ chipsMax }};">
         <sc-for list="{{ links }}" as="l" hint-placeholder-count="4">
-          <li><a href="{{ l.href }}" style="display:flex; align-items:center; gap:10px; min-height:44px; box-sizing:border-box; padding:0 20px; border-radius:999px; border:1px solid rgba(255,255,255,0.16); background:rgba(255,255,255,0.08); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:15px; color:#FFFFFF; text-decoration:none; transition:background .2s;" style-hover="background:rgba(255,255,255,0.16); color:#FFFFFF;">{{ l.label }}<i class="ph ph-arrow-up-right" aria-hidden="true" style="font-size:14px; color:#AACC4A;"></i></a></li>
+          <li><a href="{{ l.href }}" style="display:flex; align-items:center; gap:10px; min-height:44px; box-sizing:border-box; padding:0 20px; border-radius:999px; border:1px solid rgba(255,255,255,0.16); background:rgba(255,255,255,0.08); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:clamp(15px, calc(9px + 0.4167vw), 17px); color:#FFFFFF; text-decoration:none; transition:background .2s;" style-hover="background:rgba(255,255,255,0.16); color:#FFFFFF;">{{ l.label }}<i class="ph ph-arrow-up-right" aria-hidden="true" style="font-size:clamp(14px, calc(8px + 0.4167vw), 16px); color:#AACC4A;"></i></a></li>
         </sc-for>
       </ul>
     </section>
-    <p style="position:relative; z-index:1; margin:0; padding:0 {{ mx }}px 24px; text-align:center; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:13px; color:rgba(255,255,255,0.85);">© 2026 Asociación Fondo Social La Granja</p>
+    <p style="position:relative; z-index:1; margin:0; padding:0 {{ mx }}px 24px; text-align:center; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:clamp(13px, calc(8.5px + 0.3125vw), 14.5px); color:rgba(255,255,255,0.85);">© 2026 Asociación Fondo Social La Granja</p>
   <dc-import name="CookieBanner" style="position:absolute; width:0; height:0;" hint-size="0px,0px"></dc-import>
   </main>
 </div>
@@ -74,7 +74,7 @@ class Component extends DCLogic {
       minH: fixedH ? fixedH + 'px' : '100vh',
       mx: m ? 20 : d ? 160 : 56, padT: m ? 24 : 40, padB: m ? 40 : 56,
       big: m ? 64 : d ? 120 : 96, h1: m ? 32 : d ? 64 : 56, hGap: m ? 12 : 20,
-      pTop: m ? 20 : 24, pSize: m ? 16 : (dev === 'desktop' ? 17 : 16.5), btnTop: m ? 28 : 48, eyeTop: m ? 56 : 72,
+      pTop: m ? 20 : 24, pSize: m ? 16 : (dev === 'desktop' ? 18 : 16.5), btnTop: m ? 28 : 48, eyeTop: m ? 56 : 72,
       chipsMax: m ? '340px' : 'none',
       waveW: m ? 160 : d ? 640 : 520,
       leafTopW: m ? 64 : d ? 320 : 240, leafTopY: m ? 70 : 90,
