@@ -112,7 +112,7 @@ class Component extends DCLogic {
       headGap: m ? 24 : 40, headDir: m ? 'column' : 'row', headAlign: m ? 'flex-start' : 'center', headInner: m ? 10 : 40,
       h2: m ? 28 : (d ? 52 : 44), subMax: m ? 'none' : '400px', subSize: m ? 16 : (dev === 'desktop' ? 18 : 16.5),
       cols: 'repeat(' + cols + ', minmax(0, 1fr))', gridGap: m ? 16 : 24,
-      imgH: m ? 220 : (d ? 300 : 260), bodyPad: m ? '20px 20px 24px' : (d ? '24px 28px 28px' : '20px 24px 24px'), titleSize: m ? 15 : (d ? 18 : 16),
+      imgH: m ? 220 : (d ? 300 : 260), bodyPad: m ? '20px 20px 24px' : (d ? '24px 28px 28px' : '20px 24px 24px'), titleSize: m ? 15 : (d ? 19 : 16),
       page, totalPages, hasPages: totalPages > 1, pagTop: m ? 24 : 40,
       onPage: n => { this.setState({ page: n }); const el = this.rootRef.current; if (el) { const y = el.getBoundingClientRect().top + window.scrollY - 16; window.__lenis ? window.__lenis.scrollTo(y) : window.scrollTo({ top: y, behavior: 'smooth' }); } },
       titleStart: p.titleStart ?? 'Más', titleHighlight: p.titleHighlight ?? 'noticias',
