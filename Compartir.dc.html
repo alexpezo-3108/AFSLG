@@ -42,7 +42,6 @@ class Component extends DCLogic {
         { label: 'Compartir en Facebook', icon: 'facebook-logo', svg: 'assets/social/facebook.svg', sz: 22, bg: '#1877F2', href: 'https://www.facebook.com/sharer/sharer.php?u=' + url },
         { label: 'Compartir en LinkedIn', icon: 'linkedin-logo', svg: 'assets/social/linkedin.svg', sz: 20, bg: '#0A66C2', href: 'https://www.linkedin.com/sharing/share-offsite/?url=' + url },
         { label: 'Compartir en X', icon: 'x-logo', svg: 'assets/social/x.svg', sz: 16, bg: '#000000', href: 'https://twitter.com/intent/tweet?url=' + url + '&text=' + txt },
-        { label: 'Compartir en Telegram', icon: 'telegram-logo', svg: 'assets/social/telegram.svg', sz: 22, bg: '#2AABEE', href: 'https://t.me/share/url?url=' + url + '&text=' + txt },
         { label: 'Compartir por correo', icon: 'envelope-simple', svg: 'assets/social/email.svg', sz: 22, bg: '#32502A', href: 'mailto:?subject=' + txt + '&body=' + url }
       ],
       copyLabel: this.state.copied ? '¡Enlace copiado!' : 'Copiar enlace', copyIcon: this.state.copied ? 'check' : 'link',
