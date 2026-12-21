@@ -1,0 +1,7 @@
+/* Estilos globales de las páginas (antes repetidos en cada página). */
+html { scrollbar-gutter: stable; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { margin: 0; background: #E2E2E2; overflow-x: clip; }
+a { color: #32502A; }
+a:hover { color: #17331F; }

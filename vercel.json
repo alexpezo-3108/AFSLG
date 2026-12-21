@@ -45,6 +45,18 @@
     {
       "source": "/antisoborno",
       "destination": "/Antisoborno.dc.html"
+    },
+    {
+      "source": "/noticia",
+      "destination": "/Noticia Detalle.dc.html"
+    },
+    {
+      "source": "/proyecto",
+      "destination": "/Proyecto Detalle.dc.html"
+    },
+    {
+      "source": "/convocatoria",
+      "destination": "/Convocatoria Detalle.dc.html"
     }
   ],
   "headers": [
@@ -58,7 +70,7 @@
       ]
     },
     {
-      "source": "/(.*)\\.(js|html)",
+      "source": "/(.*)\\.(js|css|html)",
       "headers": [
         {
           "key": "Cache-Control",
