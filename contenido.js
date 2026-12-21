@@ -21,6 +21,8 @@
   "inversion": "S/ 1 153 741",
   "beneficiarios": "127 estudiantes",
   "noticia": true,
+  "tituloCorto": "Nuevos módulos de cocina y comedor para la I.E. Ciro Guevara Pérez",
+  "bajada": "Con una inversión de S/ 1 153 741, la obra beneficia a 127 estudiantes de La Granja con espacios adecuados y seguros para su alimentación escolar.",
   "carpeta": "fotos/01-alimentacion-escolar/",
   "portada": "",
   "fotos": [],
@@ -50,6 +52,8 @@
   "inversion": "S/ 460 578",
   "beneficiarios": "1236 habitantes",
   "noticia": true,
+  "tituloCorto": "Cinco nuevos puentes peatonales para Pariamarca",
+  "bajada": "La obra, con una inversión de S/ 460 578, mejora la seguridad y el acceso a servicios básicos de 1236 habitantes.",
   "carpeta": "fotos/02-puentes-pariamarca/",
   "portada": "",
   "fotos": [],
@@ -79,6 +83,8 @@
   "inversion": "S/ 8 348 073,67",
   "beneficiarios": "188 productores",
   "noticia": true,
+  "tituloCorto": "Culmina el proyecto de riego tecnificado en La Iraca",
+  "bajada": "Ocho sistemas de riego por aspersión permitirán irrigar 82,63 hectáreas en beneficio de 188 productores, con una inversión de S/ 8 348 073,67.",
   "carpeta": "fotos/03-riego-la-iraca/",
   "portada": "",
   "fotos": [],
@@ -108,6 +114,8 @@
   "inversion": "",
   "beneficiarios": "116 estudiantes y docentes",
   "noticia": true,
+  "tituloCorto": "Nuevas aulas y laboratorio para el Instituto Tecnológico de Querocoto",
+  "bajada": "Dos módulos prefabricados con tres aulas, un laboratorio, un almacén y servicios higiénicos benefician a 116 estudiantes y docentes del IESTP Querocoto.",
   "carpeta": "fotos/04-instituto-querocoto/",
   "portada": "",
   "fotos": [],
@@ -136,6 +144,8 @@
   "inversion": "Superior a los S/ 570 000",
   "beneficiarios": "Aproximadamente 8500 habitantes",
   "noticia": false,
+  "tituloCorto": "Fondo Social La Granja fortalece los servicios de salud con la construcción de un módulo prefabricado en Querocoto",
+  "bajada": "",
   "carpeta": "fotos/05-centro-salud-querocoto/",
   "portada": "",
   "fotos": [],
@@ -164,6 +174,8 @@
   "inversion": "Superior a los S/ 5,4 millones",
   "beneficiarios": "206 familias",
   "noticia": false,
+  "tituloCorto": "Fondo Social La Granja fortalece la actividad ganadera y la producción lechera en La Iraca",
+  "bajada": "",
   "carpeta": "fotos/06-ganaderia-la-iraca/",
   "portada": "",
   "fotos": [],
@@ -192,6 +204,8 @@
   "inversion": "S/ 4,1 millones (prevista)",
   "beneficiarios": "65 beneficiarios de Becas Inicio (promociones 2025 y 2026)",
   "noticia": true,
+  "tituloCorto": "Becas Inspira: 65 jóvenes de Querocoto acceden a estudios superiores",
+  "bajada": "Con una inversión prevista de S/ 4,1 millones, el programa promueve el acceso y la continuidad de estudios superiores de los jóvenes del distrito, registrando 65 beneficiarios de Becas Inicio entre las promociones 2025 y 2026.",
   "carpeta": "fotos/07-becas-inspira/",
   "portada": "",
   "fotos": [],
@@ -233,6 +247,8 @@
   "inversion": "S/ 687 040",
   "beneficiarios": "2100 estudiantes y 68 instituciones educativas",
   "noticia": true,
+  "tituloCorto": "Entregamos kits escolares a 2100 estudiantes de Querocoto",
+  "bajada": "Con una inversión de S/ 687 040, la iniciativa benefició a 2100 estudiantes y 68 instituciones educativas de los niveles de inicial, primaria y secundaria del distrito.",
   "carpeta": "fotos/08-kits-escolares/",
   "portada": "assets/fotos/home-noticia-destacada.webp",
   "fotos": [],
@@ -263,7 +279,7 @@
   D.urlNoticia = function (x) { return 'Noticia%20Detalle.dc.html?n=' + x.slug; };
   /* Noticias: el hito de cada proyecto marcado como noticia, de la más reciente a la más antigua */
   D.noticias = P.filter(function (x) { return x.noticia; }).slice().sort(function (a, b) { return b.orden - a.orden; });
-  D.extracto = function (x) { if (x.subtitulo) return x.subtitulo; var t = x.parrafos[0]; return typeof t === 'string' ? t : ''; };
+  D.extracto = function (x) { if (x.bajada) return x.bajada; if (x.subtitulo) return x.subtitulo; var t = x.parrafos[0]; return typeof t === 'string' ? t : ''; };
   /* Proyectos: primero los que están en ejecución, luego del más reciente al más antiguo */
   D.listaProyectos = P.slice().sort(function (a, b) { var ea = /ejecuci/i.test(a.estado) ? 1 : 0, eb = /ejecuci/i.test(b.estado) ? 1 : 0; return (eb - ea) || (b.orden - a.orden); });
 })();

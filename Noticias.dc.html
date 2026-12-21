@@ -54,7 +54,7 @@ class Component extends DCLogic {
       device, frameW: F ? F + 'px' : '100%', scale: F ? Math.min(1, this.state.vw / F) : 1,
       breadcrumb: [{ label: 'Noticias' }], chips: ['Todas', 'Noticias', 'Comunicados'], onFilter: f => this.setState({ filter: f }), filter: this.state.filter || {}, years: [...new Set([...((window.AFSLG_DATA || {}).noticias || []).map(x => x.anio), '2025'])].sort().reverse(), onTotal: n => this.setState({ total: n }), resultLabel: 'Ver ' + (this.state.total ?? ((window.AFSLG_DATA || {}).noticias || []).length) + ((this.state.total ?? ((window.AFSLG_DATA || {}).noticias || []).length) === 1 ? ' noticia' : ' noticias'), filterLabel: this.state.vw < 768 ? 'Busca o filtra las noticias' : 'Filtra por tipo y año',
       showFeatured: (() => { const f = this.state.filter || {}; return !((f.status && f.status !== 'Todas') || (f.year && f.year !== 'todos') || (f.query || '').trim()); })(),
-      featured: (() => { const D = window.AFSLG_DATA || {}, x = (D.noticias || [])[0]; return x ? { type: 'Noticia', date: x.fechaCorta, year: x.anio, title: x.titulo, excerpt: D.extracto(x), image: x.portada || '', imageAlt: x.titulo, href: D.urlNoticia(x) } : null; })()
+      featured: (() => { const D = window.AFSLG_DATA || {}, x = (D.noticias || [])[0]; return x ? { type: 'Noticia', date: x.fechaCorta, year: x.anio, title: x.tituloCorto, excerpt: D.extracto(x), image: x.portada || '', imageAlt: x.titulo, href: D.urlNoticia(x) } : null; })()
     };
   }
 }
