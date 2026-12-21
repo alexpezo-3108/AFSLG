@@ -24,7 +24,7 @@
     <div style="display:flex; flex-direction:column; align-items:flex-start; gap:{{ fGap }}px; padding:{{ fPad }};">
       <span style="display:flex; align-items:center; gap:6px; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:14px; color:#707070;"><i class="ph ph-calendar-blank" aria-hidden="true" style="font-size:15px;"></i><time datetime="{{ datetime }}">{{ date }}</time></span>
       <h3 style="margin:0; font-family:Poppins, sans-serif; font-weight:600; font-size:{{ fTitle }}px; line-height:1.25; letter-spacing:-0.01em; color:#17331F; text-wrap:pretty;"><a href="{{ href }}" style="color:inherit; text-decoration:none;" style-hover="text-decoration:underline;" style-focus="outline:3px solid #ECC725; outline-offset:2px;">{{ title }}</a></h3>
-      <p style="margin:0; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:clamp(16px, calc(15px + 0.1042vw), 17px); line-height:1.65; color:#4D4D4A; text-wrap:pretty; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden;">{{ excerpt }}</p>
+      <p style="margin:0; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:clamp(16px, calc(15px + 0.1042vw), 17px); line-height:1.65; color:#4D4D4A; text-wrap:pretty; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;">{{ excerpt }}</p>
       <div style="margin-top:6px; display:flex;">
         <dc-import name="Button" variant="secundario-claro" label="{{ ctaLabel }}" href="{{ href }}" hint-size="140px,44px"></dc-import>
       </div>
@@ -71,9 +71,9 @@ class Component extends DCLogic {
       excerpt: p.excerpt ?? 'Más de 600 estudiantes de los centros poblados recibieron útiles para iniciar el año escolar con todo lo necesario.',
       date: p.date ?? '24 oct 2026', datetime: p.datetime ?? '',
       href: p.href ?? 'Noticia%20Detalle.dc.html', ctaLabel: p.ctaLabel ?? 'Leer noticia',
-      imgH: sm ? 200 : 400, fPad: sm ? '20px 12px 14px' : '28px 24px 24px', fGap: sm ? 12 : 14, fTitle: sm ? 20 : 26,
+      imgH: sm ? 200 : 400, fPad: sm ? '20px 12px 14px' : '28px 24px 24px', fGap: sm ? 12 : 14, fTitle: sm ? 19 : 24,
       cGap: sm ? 16 : 24, cPad: sm ? '12px' : '10px', thumb: sm ? 96 : 143, thumbMax: sm ? '96px' : 'none', thumbW: sm ? '96px' : 'clamp(143px, 36%, 240px)',
-      phIcon: sm ? 26 : 32, cInner: sm ? 8 : 8, cTitle: sm ? 15 : 18,
+      phIcon: sm ? 26 : 32, cInner: sm ? 8 : 8, cTitle: sm ? 15 : 17,
       arrow: sm ? 32 : 40, arrowIcon: sm ? 14 : 16, arrowMr: sm ? 4 : 22
     };
   }
