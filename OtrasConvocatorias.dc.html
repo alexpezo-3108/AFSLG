@@ -21,7 +21,7 @@
     <ul style="list-style:none; margin:0; padding:0; display:grid; grid-template-columns:{{ cols }}; gap:16px;">
       <sc-for list="{{ items }}" as="c" hint-placeholder-count="3">
         <li style="display:flex;">
-          <dc-import name="TarjetaConvocatoria" size="{{ cardSize }}" status="{{ c.status }}" status-label="{{ c.statusLabel }}" title="{{ c.title }}" date="{{ c.date }}" image="{{ c.image }}" cover="{{ c.cover }}" kind="{{ c.kind }}" number="{{ c.number }}" href="{{ c.href }}" style="width:100%;" hint-size="100%,680px"></dc-import>
+          <dc-import name="TarjetaConvocatoria" size="{{ cardSize }}" status="{{ c.status }}" status-label="{{ c.statusLabel }}" meta-label="{{ c.metaLabel }}" meta-value="{{ c.metaValue }}" title="{{ c.title }}" date="{{ c.date }}" image="{{ c.image }}" cover="{{ c.cover }}" kind="{{ c.kind }}" number="{{ c.number }}" href="{{ c.href }}" style="width:100%;" hint-size="100%,680px"></dc-import>
         </li>
       </sc-for>
     </ul>

@@ -1586,6 +1586,6 @@
   D.convocatoria = function (slug) { for (var i = 0; i < C.length; i++) if (C[i].slug === slug) return C[i]; return null; };
   D.urlConvocatoria = function (x) { return 'Convocatoria%20Detalle.dc.html?c=' + x.slug; };
   D.convAbiertas = function () { return C.filter(function (x) { return x.status === 'abierta'; }).length; };
-  D.tarjetaConvocatoria = function (x) { return { status: x.status, statusLabel: x.estadoEtiqueta, title: x.nombre, date: x.publicacionCorta, year: x.anio, kind: x.kind, number: x.numero, cover: true, image: '', href: D.urlConvocatoria(x), search: x.titulo + ' ' + x.numero + ' ' + x.adjudicado }; };
+  D.tarjetaConvocatoria = function (x) { return { status: x.status, statusLabel: x.estadoEtiqueta, title: x.nombre, date: x.publicacionCorta, year: x.anio, kind: x.kind, number: x.numero, cover: true, image: '', metaLabel: x.status === 'adjudicada' && x.adjudicado ? 'Adjudicado a' : '', metaValue: x.status === 'adjudicada' ? x.adjudicado : '', href: D.urlConvocatoria(x), search: x.titulo + ' ' + x.numero + ' ' + x.adjudicado }; };
   D.listaProyectos = P.slice().sort(function (a, b) { var ea = /ejecuci/i.test(a.estado) ? 1 : 0, eb = /ejecuci/i.test(b.estado) ? 1 : 0; return (eb - ea) || (b.orden - a.orden); });
 })();
