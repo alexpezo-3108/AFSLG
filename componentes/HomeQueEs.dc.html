@@ -23,7 +23,7 @@
   <div style="position:relative; box-sizing:border-box; padding:{{ padT }}px {{ mx }}px {{ padB }}px; display:flex; flex-direction:column; align-items:center; text-align:center;">
     <img src="assets/isotipo-orquidea.png" alt="" aria-hidden="true" style="width:{{ iconW }}px; height:auto; display:block;">
     <h2 id="que-es-titulo" style="margin:{{ h2Top }}px 0 0; font-family:Poppins, sans-serif; font-weight:700; font-size:{{ h2 }}; line-height:1.15; letter-spacing:-0.02em; color:#17331F; max-width:{{ h2Max }}; text-wrap:{{ h2Wrap }};">{{ titleStart }} <span style="color:#758434;">{{ titleHighlight }}</span>{{ titleEnd }}</h2>
-    <p style="margin:{{ pTop }}px 0 0; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:{{ bodySz }}px; line-height:1.65; color:#4D4D4A; max-width:760px; text-wrap:balance;">{{ body }}</p>
+    <p style="margin:{{ pTop }}px 0 0; font-family:Montserrat, sans-serif; letter-spacing:-0.015em; font-weight:500; font-size:{{ bodySz }}px; line-height:1.65; color:#4D4D4A; max-width:760px; text-wrap:balance;">{{ bodyA }}<strong style="font-weight:600; color:#758434;">{{ bodyMark }}</strong>{{ bodyB }}</p>
     <div style="margin-top:{{ btnTop }}px; display:flex;">
       <dc-import name="Button" variant="primario" label="{{ ctaLabel }}" href="{{ ctaHref }}" size="md" hint-size="158px,44px"></dc-import>
     </div>
@@ -120,7 +120,10 @@ class Component extends DCLogic {
       { value: '+8 mil', label: 'Personas beneficiadas' },
       { value: '+200', label: 'Proyectos sociales' }
     ]).map((s, i) => ({ ...s, bl: (!m && i > 0) ? '1px solid #E2E2E2' : 'none', bt: (m && i > 0) ? '1px solid #E2E2E2' : 'none' }));
-    return { bodySz: m ? 16 : (dev === 'desktop' ? 18 : 16.5), 
+    const __bt = p.body ?? 'Somos una asociación civil sin fines de lucro que, en el marco del Decreto Legislativo N.° 996, financia proyectos sociales para la zona de influencia del distrito de Querocoto con los aportes de Minera La Granja S.A.C. Trabajamos de la mano con las comunidades, autoridades e instituciones para reducir brechas, fortalecer capacidades y generar oportunidades de desarrollo para las familias.';
+    const __bm = p.bodyMark ?? 'Minera La Granja S.A.C.', __bi = __bm ? __bt.indexOf(__bm) : -1;
+    const __bv = __bi < 0 ? { bodyA: __bt, bodyMark: '', bodyB: '' } : { bodyA: __bt.slice(0, __bi), bodyMark: __bm, bodyB: __bt.slice(__bi + __bm.length) };
+    return { bodySz: m ? 16 : (dev === 'desktop' ? 18 : 16.5), ...__bv,
       leafA: this.leafA, leafB: this.leafB, rootRef: this.rootRef,
       h2Wrap: dev === 'desktop' ? 'wrap' : 'balance',
       mx: L.mx, padT: L.pt, padB: L.pb, h2: L.h2, h2Max: L.h2Max, iconW: L.icon, num: L.num,
