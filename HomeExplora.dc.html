@@ -75,7 +75,7 @@ class Component extends DCLogic {
     const dev = (p.device && p.device !== 'auto') ? p.device : this.state.auto;
     const m = dev === 'mobile', d = dev === 'desktop';
     const stack = m || ((!p.device || p.device === 'auto') && this.state.stack);
-    const open = p.openCalls ?? (window.afslgConv ? (window.afslgConv.get() === 'abierta' ? 1 : 0) : 1);
+    const open = p.openCalls ?? ((window.AFSLG_DATA || {}).convAbiertas ? window.AFSLG_DATA.convAbiertas() : 0);
     const cards = (p.cards ?? [
       { title: 'Proyectos', text: 'Iniciativas con enfoque territorial y participativo para la comunidad.', linkLabel: 'Ver proyectos', href: 'Proyectos.dc.html', image: 'assets/explora/proyectos.webp', imageAlt: 'Obreros instalando el techo de una nueva edificación' },
       { title: 'Convocatorias', text: 'Procesos de selección y licitaciones transparentes y basados en méritos.', linkLabel: 'Ver convocatorias', href: 'Convocatorias.dc.html', image: 'assets/explora/documentos.webp', imageAlt: 'Documentos firmados sobre un escritorio', badge: open > 0 ? open + (open === 1 ? ' abierta' : ' abiertas') : '' },

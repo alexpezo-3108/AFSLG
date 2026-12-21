@@ -21,7 +21,7 @@
     <ul style="list-style:none; margin:0; padding:0; display:grid; grid-template-columns:{{ cols }}; gap:16px;">
       <sc-for list="{{ items }}" as="c" hint-placeholder-count="3">
         <li style="display:flex;">
-          <dc-import name="TarjetaConvocatoria" size="{{ cardSize }}" status="{{ c.status }}" title="{{ c.title }}" date="{{ c.date }}" image="{{ c.image }}" href="{{ c.href }}" style="width:100%;" hint-size="100%,680px"></dc-import>
+          <dc-import name="TarjetaConvocatoria" size="{{ cardSize }}" status="{{ c.status }}" status-label="{{ c.statusLabel }}" title="{{ c.title }}" date="{{ c.date }}" image="{{ c.image }}" cover="{{ c.cover }}" kind="{{ c.kind }}" number="{{ c.number }}" href="{{ c.href }}" style="width:100%;" hint-size="100%,680px"></dc-import>
         </li>
       </sc-for>
     </ul>
@@ -57,11 +57,8 @@ class Component extends DCLogic {
     const dev = isAuto ? this.state.auto : p.device;
     const m = dev === 'mobile', d = dev === 'desktop';
     const cols = isAuto ? (this.state.cols ?? 3) : (m ? 1 : 3);
-    const all = (p.items ?? [
-      { status: 'abierta', title: 'Licitación pública N.° 013-2026 – Mejoramiento del camino vecinal La Granja – Checos', date: '18 oct 2026' },
-      { status: 'abierta', title: 'Comparativo de precios N.° 004-2026 – Materiales para invernaderos comunales', date: '15 oct 2026' },
-      { status: 'en-evaluacion', title: 'Licitación pública N.° 012-2026 – Tuberías PVC-U para 29 canales de regadío', date: '18 ago 2026' }
-    ]).map(x => ({ image: '', ...x, href: (!x.href || x.href === '#') ? 'Convocatoria%20Detalle.dc.html' : x.href }));
+    const D = window.AFSLG_DATA || {};
+    const all = (p.items ?? (D.convocatorias || []).map(D.tarjetaConvocatoria)).map(x => ({ image: '', ...x, href: (!x.href || x.href === '#') ? 'Convocatoria%20Detalle.dc.html' : x.href }));
     const max = m ? 2 : (cols === 2 ? 2 : 3);
     return {
       rootRef: this.rootRef, items: all.slice(0, max),

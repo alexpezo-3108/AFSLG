@@ -20,7 +20,7 @@
       <ul style="list-style:none; margin:0; padding:0; display:grid; grid-template-columns:{{ cols }}; gap:16px;">
         <sc-for list="{{ items }}" as="c" hint-placeholder-count="6">
           <li style="display:flex;">
-            <dc-import name="TarjetaConvocatoria" size="{{ cardSize }}" status="{{ c.status }}" title="{{ c.title }}" date="{{ c.date }}" image="{{ c.image }}" cover="{{ c.cover }}" kind="{{ c.kind }}" number="{{ c.number }}" href="{{ c.href }}" style="width:100%;" hint-size="100%,680px"></dc-import>
+            <dc-import name="TarjetaConvocatoria" size="{{ cardSize }}" status="{{ c.status }}" status-label="{{ c.statusLabel }}" title="{{ c.title }}" date="{{ c.date }}" image="{{ c.image }}" cover="{{ c.cover }}" kind="{{ c.kind }}" number="{{ c.number }}" href="{{ c.href }}" style="width:100%;" hint-size="100%,680px"></dc-import>
           </li>
         </sc-for>
       </ul>
@@ -70,19 +70,16 @@ class Component extends DCLogic {
     const dev = isAuto ? this.state.auto : p.device;
     const m = dev === 'mobile';
     const cols = isAuto ? (this.state.cols ?? 3) : (m ? 1 : 3);
-    const all = p.items ?? [
-      { status: (window.afslgConv ? window.afslgConv.get() : 'abierta'), title: 'Comparativo de precios – 3.ª convocatoria – Creación de cobertura metálica sobre losa deportiva de la I.E. El Sauce', date: '24 set 2026', year: '2026', pin: true },
-      { status: 'en-evaluacion', title: 'Convocatoria 2', date: '10 set 2026', year: '2026' },
-      { status: 'finalizada', title: 'Convocatoria 3', date: '28 ago 2026', year: '2026' }
-    ];
+    const D = window.AFSLG_DATA || {};
+    const all = p.items ?? (D.convocatorias || []).map(D.tarjetaConvocatoria);
     const f = p.filter || {};
-    const map = { 'Abiertas': 'abierta', 'En evaluación': 'en-evaluacion', 'Finalizadas': 'finalizada' };
+    const map = { 'Abiertas': 'abierta', 'En evaluación': 'en-evaluacion', 'Finalizadas': 'finalizada', 'Adjudicadas': 'adjudicada' };
     const q = (f.query || '').trim().toLowerCase();
-    const order = { 'abierta': 0, 'en-evaluacion': 1, 'finalizada': 2 };
-    const list = all.filter(x => (!map[f.status] || x.status === map[f.status]) && (!f.year || f.year === 'todos' || x.year === f.year) && (!q || x.title.toLowerCase().includes(q)) && (!f.kind || f.kind === 'Todos' || (x.kind || x.title).toLowerCase().includes(f.kind.toLowerCase())))
-      .sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || order[a.status] - order[b.status]);
+    const order = { 'abierta': 0, 'en-evaluacion': 1, 'finalizada': 2, 'adjudicada': 2 };
+    const list = all.filter(x => (!map[f.status] || x.status === map[f.status]) && (!f.year || f.year === 'todos' || x.year === f.year) && (!q || (x.title + ' ' + (x.search || '')).toLowerCase().includes(q)) && (!f.kind || f.kind === 'Todos' || (x.kind || x.title).toLowerCase().includes(f.kind.toLowerCase())))
+      ;
     if (p.onTotal && this._tot !== list.length) { this._tot = list.length; const n = list.length; setTimeout(() => p.onTotal(n)); }
-    const per = +(p.perPage ?? 6);
+    const per = +(p.perPage ?? 9);
     const key = JSON.stringify(f);
     if (key !== this.state.key) setTimeout(() => this.setState({ key, page: 1 }));
     const totalPages = Math.max(1, Math.ceil(list.length / per));
@@ -92,7 +89,7 @@ class Component extends DCLogic {
       rootRef: this.rootRef, isMobile: m, items, hasItems: items.length > 0, isEmpty: items.length === 0,
       mx: { mobile: 16, laptop: 56, desktop: 160 }[dev], padT: m ? 24 : 40, padB: m ? 64 : 120, gapA: m ? 20 : 24,
       countSize: m ? 12 : 14, countAlign: m ? 'center' : 'left',
-      countText: 'Mostrando ' + items.length + ' de ' + list.length + ' convocatorias · Abiertas primero',
+      countText: 'Mostrando ' + items.length + ' de ' + list.length + ' convocatorias' + (list.some(x => x.status === 'abierta') ? ' · Abiertas primero' : ''),
       cols: 'repeat(' + cols + ', minmax(0, 1fr))', cardSize: m ? 'sm' : 'md',
       page, totalPages, hasPages: totalPages > 1, pagTop: m ? 32 : 48,
       onPage: n => { this.setState({ page: n }); const el = this.rootRef.current; if (el) { const y = el.getBoundingClientRect().top + window.scrollY - 16; window.__lenis ? window.__lenis.scrollTo(y) : window.scrollTo({ top: y, behavior: 'smooth' }); } }

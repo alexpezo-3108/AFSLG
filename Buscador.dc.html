@@ -72,7 +72,6 @@ const DATA = [
   { g: 'Documentos', t: "Reglamento Interno de Seguridad y Salud en el Trabajo (RISST) 2026", meta: 'Reglamentos y políticas · PDF · 1,0 MB', pdf: true, href: 'Documentos.dc.html?tipo=reglamentos' },
   { g: 'Documentos', t: "D.L. N.º 996 – Aprueba el uso de fondos de PROINVERSIÓN (2008)", meta: 'Marco normativo · PDF · 52 KB', pdf: true, href: 'Documentos.dc.html?tipo=marco' },
   { g: 'Documentos', t: "Organigrama institucional AFSLG", meta: 'Organigrama · PDF · 108 KB', pdf: true, href: 'Documentos.dc.html?tipo=organigrama' },
-  { g: 'Convocatorias', t: 'Comparativo de precios – 3.ª convocatoria: Cobertura metálica, I.E. El Sauce', meta: 'Finalizada · Incluye el Reglamento de Contrataciones vigente', kw: 'reglamento', icon: 'megaphone-simple', href: 'Convocatorias.dc.html' },
   { g: 'Páginas', t: 'Documentos › Reglamentos y políticas', meta: 'Ir a la sección de documentos', icon: 'folder-simple', href: 'Documentos.dc.html' },
   { g: 'Páginas', t: 'Contacto › Horario de atención', meta: 'Lunes a viernes, 8:00 a. m. – 5:00 p. m.', icon: 'phone', href: 'Contacto.dc.html' },
   { g: 'Páginas', t: 'Mesa de partes virtual', meta: 'Envía documentos al Fondo', icon: 'envelope-simple', href: 'Contacto.dc.html#mesa-de-partes' },
@@ -123,7 +122,7 @@ class Component extends DCLogic {
     if (!q) return null;
     const words = q.split(/\s+/);
     const C = window.AFSLG_DATA || {};
-    const extra = [...(C.noticias || []).map(x => ({ g: 'Noticias', t: x.tituloCorto, meta: x.noticiaFechaCorta ? 'Noticia · ' + x.noticiaFechaCorta : 'Noticia', kw: x.nombre + ' ' + x.titulo + ' ' + x.lugar, icon: 'newspaper', href: C.urlNoticia(x) })), ...(C.listaProyectos || []).map(x => ({ g: 'Proyectos', t: x.nombre, meta: x.categoria + ' · ' + x.estado, kw: x.titulo + ' ' + x.lugar, icon: 'map-pin', href: C.urlProyecto(x) }))];
+    const extra = [...(C.noticias || []).map(x => ({ g: 'Noticias', t: x.tituloCorto, meta: x.noticiaFechaCorta ? 'Noticia · ' + x.noticiaFechaCorta : 'Noticia', kw: x.nombre + ' ' + x.titulo + ' ' + x.lugar, icon: 'newspaper', href: C.urlNoticia(x) })), ...(C.convocatorias || []).map(x => ({ g: 'Convocatorias', t: x.nombre, meta: x.numero + ' · ' + x.estadoEtiqueta, kw: x.titulo + ' ' + x.adjudicado + ' ' + x.kind, icon: 'megaphone-simple', href: C.urlConvocatoria(x) })), ...(C.listaProyectos || []).map(x => ({ g: 'Proyectos', t: x.nombre, meta: x.categoria + ' · ' + x.estado, kw: x.titulo + ' ' + x.lugar, icon: 'map-pin', href: C.urlProyecto(x) }))];
     return [...DATA, ...extra].filter(d => { const h = norm(d.t + ' ' + d.meta + ' ' + d.g + ' ' + (d.kw || '')); return words.every(w => h.includes(w)); });
   }
   parts(t) {

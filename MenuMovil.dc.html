@@ -98,7 +98,7 @@ class Component extends DCLogic {
   }
   close() { this.props.onClose && this.props.onClose(); }
   renderVals() {
-    const n = this.props.openCalls ?? (window.afslgConv ? (window.afslgConv.get() === 'abierta' ? 1 : 0) : 1);
+    const n = this.props.openCalls ?? ((window.AFSLG_DATA || {}).convAbiertas ? window.AFSLG_DATA.convAbiertas() : 0);
     return {
       dlgRef: this.dlgRef,
       onClose: () => this.close(),

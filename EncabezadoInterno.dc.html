@@ -213,7 +213,7 @@ class Component extends DCLogic {
     const cur = this.status();
     const det = p.variant === 'detalle';
     const sel = (p.filterLayout === 'docs') || p.filterLayout === 'selects';
-    const ST = { 'abierta': ['Abierta', 'linear-gradient(100deg, #5E8A2E 0%, #32502A 100%)', '#FFFFFF'], 'en-evaluacion': ['En evaluación', '#ECC725', '#17331F'], 'finalizada': ['Finalizada', '#E2E2E2', '#4D4D4A'] }[p.status];
+    const ST = { 'abierta': ['Abierta', 'linear-gradient(100deg, #5E8A2E 0%, #32502A 100%)', '#FFFFFF'], 'en-evaluacion': ['En evaluación', '#ECC725', '#17331F'], 'finalizada': ['Finalizada', '#E2E2E2', '#4D4D4A'], 'adjudicada': ['Adjudicada', '#F1F5E4', '#32502A'] }[p.status];
     const years = p.years ?? ['2026', '2025', '2024'];
     const crumbs = (p.breadcrumb ?? [{ label: p.title ?? 'Convocatorias' }]).map((c, i, a) => {
       const last = i === a.length - 1;
@@ -233,7 +233,7 @@ class Component extends DCLogic {
       hasHl: !!p.titleHighlight, titleHighlight: p.titleHighlight ?? '', titleEnd: p.titleEnd ?? '',
       hasMeta: !!(p.date || p.location || ((p.status || p.tag) && !(det && m))),
       tagTop: !!p.tag && det && m, tagInline: !!p.tag && !(det && m), statusTop: !!ST && det && m, statusInline: !!ST && !(det && m), hasTag: !!p.tag, tag: p.tag ?? '', tagBg: (p.tagTone === 'green' || p.tag === 'Comunicado') ? 'linear-gradient(135deg, #4C6E3B 0%, #32502A 55%, #22402A 100%)' : 'linear-gradient(135deg, #F4DC6A 0%, #ECC725 55%, #DDB71A 100%)', tagFg: (p.tagTone === 'green' || p.tag === 'Comunicado') ? '#FFFFFF' : '#17331F',
-      datePrefix: p.datePrefix ?? 'Publicado el ', hasLocation: !!p.location, location: p.location ?? '', hasStatus: !!ST, statusLabel: ST ? ST[0] : '', badgeBg: ST ? ST[1] : '', badgeFg: ST ? ST[2] : '', isOpenSt: p.status === 'abierta',
+      datePrefix: p.datePrefix ?? 'Publicado el ', hasLocation: !!p.location, location: p.location ?? '', hasStatus: !!ST, statusLabel: ST ? (p.statusLabel || ST[0]) : '', badgeBg: ST ? ST[1] : '', badgeFg: ST ? ST[2] : '', isOpenSt: p.status === 'abierta',
       date: p.date ?? '', hasDate: !!p.date, datetime: p.datetime ?? '', subSize: m ? 16 : (dev === 'desktop' ? 18 : 16.5), subMax: d ? '760px' : '600px',
       title: p.title ?? 'Convocatorias',
       subtitle: p.subtitle ?? 'Conoce y participa en nuestros procesos de selección. Revisa las bases, las fechas clave y los resultados de cada convocatoria.',

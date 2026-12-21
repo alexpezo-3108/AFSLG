@@ -131,7 +131,7 @@ class Component extends DCLogic {
   renderVals() {
     const p = this.props;
     const device = (p.device ?? 'laptop') === 'mobile' || this.state.narrow ? 'mobile' : (p.device ?? 'laptop');
-    const n = p.openCalls ?? (window.afslgConv ? (window.afslgConv.get() === 'abierta' ? 1 : 0) : 1);
+    const n = p.openCalls ?? ((window.AFSLG_DATA || {}).convAbiertas ? window.AFSLG_DATA.convAbiertas() : 0);
     const stuck = this.state.stuck || this.state.menu;
     return {
       rootRef: this.rootRef,

@@ -23,7 +23,7 @@
 </helmet>
 <div style="display:flex; justify-content:center; width:100%;">
   <main style="width:{{ frameW }}; flex:none; zoom:{{ scale }}; background:#FDFCF8;">
-    <dc-import name="EncabezadoInterno" device="{{ device }}" active="Convocatorias" sheet-title="Filtrar convocatorias" years="{{ years }}" kinds="{{ kinds }}" kinds-title="Tipo de proceso" result-label="{{ resultLabel }}" on-filter-change="{{ onFilter }}" hint-size="100%,640px"></dc-import>
+    <dc-import name="EncabezadoInterno" device="{{ device }}" active="Convocatorias" filters="{{ chips }}" sheet-title="Filtrar convocatorias" years="{{ years }}" kinds="{{ kinds }}" kinds-title="Tipo de proceso" result-label="{{ resultLabel }}" on-filter-change="{{ onFilter }}" hint-size="100%,640px"></dc-import>
     <dc-import name="GrillaConvocatorias" device="{{ device }}" filter="{{ filter }}" on-total="{{ onTotal }}" hint-size="100%,1540px"></dc-import>
     <dc-import name="CtaCierre" device="{{ device }}" image="assets/fotos/convocatorias-cta.webp" image-alt="Equipo del Fondo Social La Granja con la comunidad" hint-size="100%,574px"></dc-import>
     <dc-import name="Footer" device="{{ device }}" hint-size="100%,804px"></dc-import>
@@ -49,7 +49,9 @@ class Component extends DCLogic {
   renderVals() {
     const device = this.props.device ?? 'auto';
     const F = { mobile: 390, laptop: 1440, desktop: 1920 }[device];
-    return { device, filter: this.state.filter, onFilter: f => this.setState({ filter: f }), years: ['2026', '2025', '2024', '2023'], kinds: ['Licitación pública', 'Comparativo de precios'], onTotal: n => this.setState({ total: n }), resultLabel: 'Ver ' + (this.state.total ?? 0) + ((this.state.total ?? 0) === 1 ? ' convocatoria' : ' convocatorias'), frameW: F ? F + 'px' : '100%', scale: F ? Math.min(1, this.state.vw / F) : 1 };
+    return { device, filter: this.state.filter, onFilter: f => this.setState({ filter: f }), chips: (() => { const L = (window.AFSLG_DATA || {}).convocatorias || []; return ['Todas', ...[['Abiertas', 'abierta'], ['En evaluación', 'en-evaluacion'], ['Finalizadas', 'finalizada'], ['Adjudicadas', 'adjudicada']].filter(([, s]) => L.some(x => x.status === s)).map(([c]) => c)]; })(),
+      years: [...new Set(((window.AFSLG_DATA || {}).convocatorias || []).map(x => x.anio))].sort().reverse(),
+      kinds: ['Licitación pública', 'Comparativo de precios'].filter(k => ((window.AFSLG_DATA || {}).convocatorias || []).some(x => x.kind === k)), onTotal: n => this.setState({ total: n }), resultLabel: 'Ver ' + (this.state.total ?? 0) + ((this.state.total ?? 0) === 1 ? ' convocatoria' : ' convocatorias'), frameW: F ? F + 'px' : '100%', scale: F ? Math.min(1, this.state.vw / F) : 1 };
   }
 }
 </script>

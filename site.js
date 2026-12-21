@@ -13,6 +13,7 @@
   addEventListener('storage', function (e) { if (e.key === 'afslg-conv-estado') window.dispatchEvent(new CustomEvent('afslg-conv', { detail: e.newValue })); });
   (function () {
     var pth = decodeURIComponent(location.pathname);
+    return; // Modo demo desactivado: el estado de cada convocatoria viene de contenido.js
     if (!/Convocatoria Detalle/i.test(pth) || /Contacto|Buzon/i.test(pth) || window.name === 'afslg-pre') return;
     var panel = null, mount = function (keepOpen) {
       if (!window.afslgDemoPanel) return;
